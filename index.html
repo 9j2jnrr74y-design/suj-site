@@ -49,7 +49,9 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;g
 nav.main ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.2rem 1.1rem}
 nav.main a{text-decoration:none;color:var(--ink);font-weight:500;font-size:1.02rem}
 nav.main a:hover{color:var(--navy)}
-nav.main a.join{color:var(--red)}
+nav.main a.join{color:#fff!important;background:var(--red);padding:.45rem .9rem;border-radius:4px;font-weight:600}
+nav.main a.join:hover{background:#a50d26}
+#adherer h2{color:var(--red)}
 
 /* Ouverture */
 .hero{background:#1D3C6E;color:#fff;position:relative;overflow:hidden;isolation:isolate}
@@ -323,8 +325,7 @@ address{font-style:normal}
   <section class="block" id="actualites">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Actualités</h2>
-        <p>Une sélection de faits marquants pour la profession.</p>
+        <h2>Actualité de la profession</h2>
       </div>
       <ul class="wire">
         <li>
@@ -362,7 +363,7 @@ address{font-style:normal}
         <p>La carte de la Société atteste l'appartenance à la Société unie des journalistes. Elle ne remplace pas les cartes d'identité des journalistes délivrées dans chaque pays par les commissions compétentes, telles que la Commission de la carte d'identité des journalistes professionnels en France, le Service public fédéral Intérieur en Belgique, le Registre des professionnels des médias en Suisse ou le Conseil de presse au Luxembourg.</p>
       </div>
       <div>
-        <div class="specimen" aria-label="Spécimen de la carte de membre, recto et verso, titulaire fictif">
+        <div class="specimen" aria-label="Spécimen de la carte de membre, titulaire fictif">
           <div class="sc sc-recto">
             <div class="sc-body">
               <div class="sc-photo"><img src="specimen.jpg" alt="" width="360" height="480"></div>
@@ -377,22 +378,6 @@ address{font-style:normal}
               <svg class="sc-logo" aria-hidden="true"><use href="#logo"/></svg>
             </div>
             <div class="sc-band">PRESSE · PRESS</div>
-            <span class="sc-stamp">Spécimen</span>
-          </div>
-          <div class="sc sc-verso">
-            <div class="sc-head">SOCIÉTÉ UNIE DES JOURNALISTES</div>
-            <div class="sc-text">
-              <p class="fr">Le titulaire de cette carte est membre de la Société unie des journalistes. Les autorités sont priées de lui faciliter l'exercice de sa profession.</p>
-              <p>The holder is a member of the Société unie des journalistes. Authorities are kindly requested to assist the holder in his work.</p>
-              <p>Se ruega a las autoridades facilitar el trabajo del titular.</p>
-              <dl>
-                <dt>Nationalité :</dt><dd>Française</dd>
-                <dt>Né(e) le :</dt><dd>16/01/1985 à Lyon (Rhône)</dd>
-                <dt>Domicile :</dt><dd>10, rue de l'Imprimerie, 75001 Paris, France</dd>
-                <dt>Contact d'urgence :</dt><dd>+33 6 69 42 41 XX</dd>
-              </dl>
-              <p class="sc-seat">Siège SUJ : 1, rue du Pré-de-la-Bichette — 1201 Genève — Suisse<br><span class="sc-web">www.suj-presse.ch</span></p>
-            </div>
             <span class="sc-stamp">Spécimen</span>
           </div>
           <p class="hint">Spécimen : titulaire et données fictifs.</p>
@@ -458,21 +443,8 @@ address{font-style:normal}
           <p class="err" id="err" role="alert" hidden></p>
           <button class="btn primary submit" type="submit">Continuer : joindre ma photo</button>
         </form>
-        <aside class="preview" aria-label="Aperçu de votre carte">
-          <p class="eyebrow">Aperçu de votre carte</p>
-          <div class="mcard">
-            <div class="mcard-body">
-              <div class="mphoto"><span>Photo</span></div>
-              <div class="minfo">
-                <strong id="pv-name">Prénom NOM</strong>
-                <span class="morg">Société unie<br>des journalistes</span>
-                <span class="mrow"><em>Validité :</em> <b id="pv-valid">—</b></span>
-                <span class="mrow"><em>N° :</em> <b>attribué à la validation</b></span>
-              </div>
-              <svg class="mlogo" aria-hidden="true"><use href="#logo"/></svg>
-            </div>
-            <div class="mband">PRESSE · PRESS</div>
-          </div>
+        <aside class="preview" aria-label="Étapes après votre demande">
+          <p class="eyebrow">Après votre demande</p>
           <ol class="after">
             <li>Envoi de votre demande et de votre photo.</li>
             <li>Confirmation par vos trois parrains, par e-mail.</li>
@@ -534,11 +506,10 @@ address{font-style:normal}
 <script>
 (function(){
   var f=document.getElementById('joinform'),$=function(i){return document.getElementById(i)};
-  function name(){var p=$('prenom').value.trim(),n=$('nom').value.trim().toUpperCase();$('pv-name').textContent=(p||n)?(p+' '+n).trim():'Prénom NOM';}
-  $('prenom').addEventListener('input',name);$('nom').addEventListener('input',name);
+  
+  
   var m16=new Date();m16.setFullYear(m16.getFullYear()-16);$('naissance').max=m16.toISOString().slice(0,10);
   var d=new Date();d.setFullYear(d.getFullYear()+2);
-  $('pv-valid').textContent=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
   f.addEventListener('submit',function(e){
     e.preventDefault();var bad=[];
     Array.prototype.forEach.call(f.querySelectorAll('[required]'),function(el){
