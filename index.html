@@ -82,7 +82,11 @@ section.block{padding-block:clamp(2.5rem,6vw,4rem);border-bottom:1px solid var(-
 .timeline .yr{font-family:var(--mono);font-size:.85rem;color:var(--navy)}
 
 .missions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-.missions article{background:var(--surface);padding:1.3rem;display:grid;gap:.45rem;align-content:start}
+.missions article{background:var(--surface);display:flex;flex-direction:column}
+.missions a.mcard{overflow:visible;flex:1 0 auto;display:flex;flex-direction:column;gap:.45rem;padding:1.3rem;color:inherit;text-decoration:none}
+.missions a.mcard:hover{background:#fff}
+.missions a.mcard:hover h3{text-decoration:underline;text-underline-offset:4px}
+.missions .more{color:var(--red);font-weight:600;font-size:.95rem;margin-top:auto;padding-top:.4rem}
 .missions p{color:var(--muted);font-size:.98rem}
 @media (max-width:900px){.missions{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.missions{grid-template-columns:minmax(0,1fr)}}
@@ -292,12 +296,12 @@ address{font-style:normal}
         <h2>Missions</h2>
       </div>
       <div class="missions">
-        <article><h3>Défense juridique</h3><p>Conseil et accompagnement en cas de litige avec un employeur, de procédure en diffamation ou d'atteinte au secret des sources. Le service juridique est assuré par Maître Virginie Feuz, avocate au barreau de Draguignan.</p></article>
-        <article><h3>Sécurité sur le terrain</h3><p>Partage d'alertes, contacts d'urgence, préparation des départs en zone sensible, mise en relation avec des fixeurs et des contacts locaux, conseils de sécurité, brassard presse et carte de membre.</p></article>
-        <article><h3>Pigistes et indépendants</h3><p>Barèmes de référence, modèles de factures et de contrats, aide au recouvrement des sommes dues.</p></article>
-        <article><h3>Indépendance éditoriale</h3><p>Soutien aux rédactions face aux pressions des individus, des associations, des actionnaires, des annonceurs ou des pouvoirs publics.</p></article>
-        <article><h3>Formation</h3><p>Ateliers entre pairs sur la sécurité, les techniques de tournage, l'écriture et le droit de la presse.</p></article>
-        <article><h3>Solidarité internationale</h3><p>Relais des journalistes menacés, détenus ou exilés, en lien avec les organisations de défense de la liberté de la presse.</p></article>
+        <article><a class="mcard" href="mission-defense-juridique.html"><h3>Défense juridique</h3><p>Conseil et accompagnement en cas de litige avec un employeur, de procédure en diffamation ou d'atteinte au secret des sources. Le service juridique est assuré par Maître Virginie Feuz, avocate au barreau de Draguignan.</p><span class="more">Voir les services&nbsp;→</span></a></article>
+        <article><a class="mcard" href="mission-securite.html"><h3>Sécurité sur le terrain</h3><p>Partage d'alertes, contacts d'urgence, préparation des départs en zone sensible, mise en relation avec des fixeurs et des contacts locaux, conseils de sécurité, brassard presse et carte de membre.</p><span class="more">Voir les services&nbsp;→</span></a></article>
+        <article><a class="mcard" href="mission-pigistes.html"><h3>Pigistes et indépendants</h3><p>Barèmes de référence, modèles de factures et de contrats, aide au recouvrement des sommes dues.</p><span class="more">Voir les services&nbsp;→</span></a></article>
+        <article><a class="mcard" href="mission-independance.html"><h3>Indépendance éditoriale</h3><p>Soutien aux rédactions face aux pressions des individus, des associations, des actionnaires, des annonceurs ou des pouvoirs publics.</p><span class="more">Voir les services&nbsp;→</span></a></article>
+        <article><a class="mcard" href="mission-formation.html"><h3>Formation</h3><p>Ateliers entre pairs sur la sécurité, les techniques de tournage, l'écriture et le droit de la presse.</p><span class="more">Voir les services&nbsp;→</span></a></article>
+        <article><a class="mcard" href="mission-solidarite.html"><h3>Solidarité internationale</h3><p>Relais des journalistes menacés, détenus ou exilés, en lien avec les organisations de défense de la liberté de la presse.</p><span class="more">Voir les services&nbsp;→</span></a></article>
       </div>
     </div>
   </section>
