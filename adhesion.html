@@ -365,6 +365,10 @@ header.top .wrap{flex-wrap:nowrap}
             <p class="hint">Indiquez un proche joignable si vous êtes blessé ou retenu, pas votre propre numéro.</p>
           </fieldset>
           <fieldset>
+            <legend>Votre activité</legend>
+            <div class="f"><label for="activite">Vos métiers dans le journalisme et les médias ou plateformes avec lesquels vous collaborez</label><textarea id="activite" name="activite" rows="4" maxlength="800" required placeholder="Exemple : journaliste reporter d'images et rédacteur ; collaborations avec …"></textarea><span class="hint">800 caractères au plus.</span></div>
+          </fieldset>
+          <fieldset>
             <legend>Vos trois parrains</legend>
             <p class="hint">Indiquez trois membres de la Société qui vous connaissent personnellement. Chacun recevra un e-mail lui demandant de confirmer qu'il se porte garant de vous, selon la <a href="charte.html" target="_blank" rel="noopener">charte de la Société</a>.</p>
             <div class="row"><div class="f"><label for="p1nom">Parrain 1 : nom et prénom</label><input id="p1nom" required></div><div class="f"><label for="p1mail">Parrain 1 : adresse électronique</label><input id="p1mail" type="email" required></div></div>
@@ -444,7 +448,7 @@ header.top .wrap{flex-wrap:nowrap}
       prenom:v('prenom'),nom:v('nom'),naissance:v('naissance'),lieu:v('lieu'),nationalite:v('nationalite'),carteoff:v('carteoff'),
       pays:v('pays'),adresse:v('adresse'),cp:v('cp'),ville:v('ville'),email:v('email'),
       tel:v('telind')+' '+v('tel'),urgnom:v('urgprenom')+' '+v('urgnom').toUpperCase(),urgtel:v('urgind')+' '+v('urgtel'),
-      p1_nom:v('p1nom'),p1_email:v('p1mail'),p2_nom:v('p2nom'),p2_email:v('p2mail'),p3_nom:v('p3nom'),p3_email:v('p3mail'),
+      activite:v('activite'),p1_nom:v('p1nom'),p1_email:v('p1mail'),p2_nom:v('p2nom'),p2_email:v('p2mail'),p3_nom:v('p3nom'),p3_email:v('p3mail'),
       engagements:'Charte de la Société (dont Déclaration de Munich, 1971) et utilisation des données : acceptées'},
       onSubmit:function(){setTimeout(function(){location.href='merci.html';},2600);}});
   });
