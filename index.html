@@ -197,7 +197,11 @@ input.bad,select.bad,textarea.bad{border-color:var(--red)}
 @media (max-width:860px){.join-grid{grid-template-columns:minmax(0,1fr)}.preview{position:static;order:-1}}
 
 /* Pied */
-footer{padding-block:2.5rem;color:var(--muted);font-size:.92rem}
+footer{padding-block:3rem;color:#DCE4F2;font-size:.92rem;position:relative;isolation:isolate;overflow:hidden;background:#16233A}
+footer::before{content:"";position:absolute;inset:0;background:url(footer.jpg) center 40%/cover no-repeat;z-index:-2}
+footer::after{content:"";position:absolute;inset:0;background:rgba(22,35,58,.68);z-index:-1}
+footer h3{color:#fff}
+footer a{color:#fff}
 footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.5rem}
 footer h3{font-size:1rem;margin-bottom:.4rem}
 address{font-style:normal}
