@@ -434,9 +434,10 @@ address{font-style:normal}
             </div>
             <p class="hint">Indiquez un proche joignable si vous êtes blessé ou retenu, pas votre propre numéro.</p>
           </fieldset>
-          <p class="hint">L'adhésion se fait par cooptation. À l'étape suivante, vous joindrez le courrier de recommandation signé par un membre du syndicat, et votre photo d'identité.</p>
+          <p class="hint">L'adhésion se fait par parrainage : le membre qui vous recommande se porte garant de vous, selon la <a href="charte.html" target="_blank" rel="noopener">charte de parrainage et de confiance</a>. À l'étape suivante, vous joindrez le courrier de recommandation signé par un membre du syndicat, et votre photo d'identité.</p>
           <fieldset class="checks">
             <legend>Engagements</legend>
+            <label class="ck"><input type="checkbox" id="c0" name="charte" value="oui" required> J'ai pris connaissance de la <a href="charte.html" target="_blank" rel="noopener">charte de parrainage et de confiance</a> et je l'accepte.</label>
             <label class="ck"><input type="checkbox" id="c1" name="engagement_munich" value="oui" required> J'adhère à la Déclaration des devoirs et des droits des journalistes (Munich, 1971).</label>
             <label class="ck"><input type="checkbox" id="c2" name="consentement_donnees" value="oui" required> J'accepte que mes données et ma photo soient utilisées pour gérer mon adhésion et imprimer ma carte. Elles ne sont transmises qu'à l'imprimeur et sont conservées par le syndicat.</label>
           </fieldset>
@@ -482,6 +483,10 @@ address{font-style:normal}
       <p>contact@suj-presse.ch</p>
     </div>
     <div>
+      <h3>Charte</h3>
+      <p><a href="charte.html">Charte de parrainage et de confiance</a></p>
+    </div>
+    <div>
       <h3>Mentions légales</h3>
       <p>Éditeur : Syndicat unitaire des journalistes, Genève. Responsable de la publication : Olivier Azpitarte. Hébergeur : GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
     </div>
@@ -514,7 +519,7 @@ address{font-style:normal}
       prenom:v('prenom'),nom:v('nom'),naissance:v('naissance'),lieu:v('lieu'),nationalite:v('nationalite'),carteoff:v('carteoff'),
       pays:v('pays'),adresse:v('adresse'),cp:v('cp'),ville:v('ville'),email:v('email'),
       tel:v('telind')+' '+v('tel'),urgnom:v('urgnom'),urgtel:v('urgind')+' '+v('urgtel'),
-      engagements:'Déclaration de Munich (1971) et utilisation des données : acceptées'},
+      engagements:'Charte de parrainage et de confiance, Déclaration de Munich (1971) et utilisation des données : acceptées'},
       onSubmit:function(){setTimeout(function(){location.href='merci.html';},2600);}});
   });
 
