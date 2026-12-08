@@ -263,6 +263,15 @@ header.top .wrap{flex-wrap:nowrap}
 .more-link:hover{text-decoration:underline;text-underline-offset:4px}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem;margin-top:1.4rem}
 .cta .btn{font-size:1.08rem;padding:.8rem 1.6rem}
+
+/* présentation homogène des liens de lecture : encadré */
+.more-link,.missions .more,.ucard .more,.btn.ghost-dark{display:inline-block;align-self:flex-start;border:1.5px solid currentColor;border-radius:4px;padding:.5rem 1rem;font-weight:600;font-size:.95rem;text-decoration:none;background:transparent;line-height:1.2}
+.more-link,.missions .more,.btn.ghost-dark{color:var(--navy)}
+.more-link:hover,.missions a.mcard:hover .more,.btn.ghost-dark:hover{background:var(--navy);color:#fff;text-decoration:none}
+.ucard .more,.gleizes .more-link{color:#fff}
+.ucard:hover .more,.gleizes:hover .more-link{background:#fff;color:var(--navy)}
+.wire p a.wl::after{content:none}
+.wire .lire{margin-top:.7rem}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">

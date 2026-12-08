@@ -276,6 +276,15 @@ header.top .wrap{flex-wrap:nowrap}
 .gleizes span{color:#DCE4F2}.gleizes b{color:#fff}
 .gleizes .more-link{color:#FF8A99;margin-left:auto}
 .gleizes:hover strong{text-decoration:underline;text-underline-offset:5px}
+
+/* présentation homogène des liens de lecture : encadré */
+.more-link,.missions .more,.ucard .more,.btn.ghost-dark{display:inline-block;align-self:flex-start;border:1.5px solid currentColor;border-radius:4px;padding:.5rem 1rem;font-weight:600;font-size:.95rem;text-decoration:none;background:transparent;line-height:1.2}
+.more-link,.missions .more,.btn.ghost-dark{color:var(--navy)}
+.more-link:hover,.missions a.mcard:hover .more,.btn.ghost-dark:hover{background:var(--navy);color:#fff;text-decoration:none}
+.ucard .more,.gleizes .more-link{color:#fff}
+.ucard:hover .more,.gleizes:hover .more-link{background:#fff;color:var(--navy)}
+.wire p a.wl::after{content:none}
+.wire .lire{margin-top:.7rem}
 </style>
 <svg aria-hidden="true" height="0" style="position:absolute" width="0">
 <symbol id="logo" viewbox="0 0 100 100">
@@ -342,13 +351,13 @@ header.top .wrap{flex-wrap:nowrap}
 <p class="ukind">Statement · Freedom to report · <time datetime="2026-12-08">08.12.2026</time></p>
 <h3>A member of the Société prevented from filming outside the Paris courthouse</h3>
 <p>Ordered to give his name by organisers of a rally in support of Omar Alsoumi, then his camera covered with flags: the Société denounces an obstruction of the freedom to report.</p>
-<span class="more">Read the statement →</span>
+<span class="more">Read more →</span>
 </a>
 <a class="ucard" href="actu-communique-bfmtv-en.html">
 <p class="ukind">Statement · <time datetime="2026-12-08">08.12.2026</time></p>
 <h3>Violence against BFMTV crews: the Société condemns</h3>
 <p>After the attacks in Lyon on 14 November and in Nantes on 21 November, the Société calls for the perpetrators to be prosecuted and for reporters’ safety to be guaranteed.</p>
-<span class="more">Read the statement →</span>
+<span class="more">Read more →</span>
 </a>
 </div>
 </div>
@@ -380,7 +389,7 @@ header.top .wrap{flex-wrap:nowrap}
 <p class="kind">Schools · Belgium</p>
 <h3><a class="wl" href="actu-ihecs-albert-londres.html">Albert Londres Prize 2026 winners visit IHECS</a></h3>
 <p><a class="wl" href="actu-ihecs-albert-londres.html">The three 2026 winners met students of the press and information master’s programme at the Institut des hautes études des communications sociales in Brussels to talk about their careers and their work in the field. (Article in French.)</a></p>
-<p class="src"><a href="https://www.ihecs.be/" rel="noopener" target="_blank">Source: IHECS</a></p>
+<p class="lire"><a class="more-link" href="actu-ihecs-albert-londres.html">Read more →</a></p>
 </div>
 </li>
 <li>
@@ -389,7 +398,7 @@ header.top .wrap{flex-wrap:nowrap}
 <p class="kind">Schools · Switzerland</p>
 <h3><a class="wl" href="actu-ajm-neuchatel.html">Neuchâtel: applications for the journalism master’s open until 30 April</a></h3>
 <p><a class="wl" href="actu-ajm-neuchatel.html">The Académie du journalisme et des médias trains French-speaking Swiss journalists in two years, in partnership with the Centre de formation au journalisme et aux médias. (Article in French.)</a></p>
-<p class="src"><a href="https://www.unine.ch/ajm" rel="noopener" target="_blank">Source: University of Neuchâtel</a></p>
+<p class="lire"><a class="more-link" href="actu-ajm-neuchatel.html">Read more →</a></p>
 </div>
 </li>
 </ul>

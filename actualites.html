@@ -254,6 +254,15 @@ header.top .wrap{flex-wrap:nowrap}
 .more-link:hover{text-decoration:underline;text-underline-offset:4px}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem;margin-top:1.4rem}
 .cta .btn{font-size:1.08rem;padding:.8rem 1.6rem}
+
+/* présentation homogène des liens de lecture : encadré */
+.more-link,.missions .more,.ucard .more,.btn.ghost-dark{display:inline-block;align-self:flex-start;border:1.5px solid currentColor;border-radius:4px;padding:.5rem 1rem;font-weight:600;font-size:.95rem;text-decoration:none;background:transparent;line-height:1.2}
+.more-link,.missions .more,.btn.ghost-dark{color:var(--navy)}
+.more-link:hover,.missions a.mcard:hover .more,.btn.ghost-dark:hover{background:var(--navy);color:#fff;text-decoration:none}
+.ucard .more,.gleizes .more-link{color:#fff}
+.ucard:hover .more,.gleizes:hover .more-link{background:#fff;color:var(--navy)}
+.wire p a.wl::after{content:none}
+.wire .lire{margin-top:.7rem}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -307,6 +316,7 @@ header.top .wrap{flex-wrap:nowrap}
             <p class="kind own">Communiqué · Liberté d'informer</p>
             <h3><a class="wl" href="actu-communique-entrave-tribunal.html">Un membre de la Société empêché de filmer devant le tribunal de Paris</a></h3>
             <p><a class="wl" href="actu-communique-entrave-tribunal.html">Sommé de décliner son identité par des organisateurs d'un rassemblement de soutien à Omar Alsoumi, puis caméra masquée par des drapeaux : la Société dénonce une entrave à la liberté d'informer.</a></p>
+            <p class="lire"><a class="more-link" href="actu-communique-entrave-tribunal.html">Lire la suite&nbsp;→</a></p>
           </div>
         </li>
         <li>
@@ -315,6 +325,7 @@ header.top .wrap{flex-wrap:nowrap}
             <p class="kind own">Communiqué</p>
             <h3><a class="wl" href="actu-communique-bfmtv.html">Violences contre des équipes de BFMTV : la Société condamne</a></h3>
             <p><a class="wl" href="actu-communique-bfmtv.html">Après les agressions de Lyon, le 14 novembre, et de Nantes, le 21 novembre, la Société demande que les auteurs soient poursuivis et que la sécurité des reporters soit garantie.</a></p>
+            <p class="lire"><a class="more-link" href="actu-communique-bfmtv.html">Lire la suite&nbsp;→</a></p>
           </div>
         </li>
         <li>
@@ -323,7 +334,7 @@ header.top .wrap{flex-wrap:nowrap}
             <p class="kind">Liberté d'informer</p>
             <h3><a class="wl" href="actu-gleizes.html">Libérez Christophe Gleizes</a></h3>
             <p><a class="wl" href="actu-gleizes.html">Journaliste sportif, collaborateur de So Foot et Society, il est emprisonné en Algérie depuis le 29 juin 2025 et condamné à sept ans de prison.</a></p>
-            <p class="src"><a href="https://www.diplomatie.gouv.fr/en/presse-et-ressources/decouvrir-et-informer/actualites/algerie-confirmation-de-la-condamnation-en-appel-du-journaliste-christophe-gleizes" target="_blank" rel="noopener">Source : ministère français des Affaires étrangères</a></p>
+            <p class="lire"><a class="more-link" href="actu-gleizes.html">Lire la suite&nbsp;→</a></p>
           </div>
         </li>
         <li>
@@ -332,7 +343,7 @@ header.top .wrap{flex-wrap:nowrap}
             <p class="kind">Écoles · Suisse</p>
             <h3><a class="wl" href="actu-ajm-neuchatel.html">Neuchâtel : le master en journalisme reçoit les candidatures jusqu'au 30 avril</a></h3>
             <p><a class="wl" href="actu-ajm-neuchatel.html">L'Académie du journalisme et des médias forme en deux ans les journalistes de Suisse romande, en partenariat avec le Centre de formation au journalisme et aux médias.</a></p>
-            <p class="src"><a href="https://www.unine.ch/ajm" target="_blank" rel="noopener">Source : Université de Neuchâtel</a></p>
+            <p class="lire"><a class="more-link" href="actu-ajm-neuchatel.html">Lire la suite&nbsp;→</a></p>
           </div>
         </li>
         <li>
@@ -341,7 +352,7 @@ header.top .wrap{flex-wrap:nowrap}
             <p class="kind">Écoles · Belgique</p>
             <h3><a class="wl" href="actu-ihecs-albert-londres.html">Les lauréats du prix Albert-Londres 2026 reçus à l'IHECS</a></h3>
             <p><a class="wl" href="actu-ihecs-albert-londres.html">Les trois lauréats 2026 ont rencontré les étudiants du master Presse et information de l'Institut des hautes études des communications sociales, à Bruxelles, pour parler de leur parcours et de leur travail de terrain.</a></p>
-            <p class="src"><a href="https://www.ihecs.be/" target="_blank" rel="noopener">Source : IHECS</a></p>
+            <p class="lire"><a class="more-link" href="actu-ihecs-albert-londres.html">Lire la suite&nbsp;→</a></p>
           </div>
         </li>
         <li>
@@ -350,7 +361,7 @@ header.top .wrap{flex-wrap:nowrap}
             <p class="kind">Recherche · France</p>
             <h3><a class="wl" href="actu-ger-journalismes-metz.html">Les chercheurs en journalisme réunis à Metz</a></h3>
             <p><a class="wl" href="actu-ger-journalismes-metz.html">Le Groupe d'études et de recherche Journalismes tient ses deuxièmes Rencontres les 26 et 27 novembre à Metz. Parmi les thèmes retenus : la plateformisation de l'information, l'éthique et la déontologie des journalistes.</a></p>
-            <p class="src"><a href="https://www.crem.univ-lorraine.fr/sites/default/files/AAC_Les%202e%20Rencontres_GER%20Journalismes_%2026-27%20nov_Metz.pdf" target="_blank" rel="noopener">Source : Centre de recherche sur les médiations, Université de Lorraine</a></p>
+            <p class="lire"><a class="more-link" href="actu-ger-journalismes-metz.html">Lire la suite&nbsp;→</a></p>
           </div>
         </li>
         <li>
@@ -359,7 +370,7 @@ header.top .wrap{flex-wrap:nowrap}
             <p class="kind">Écoles · France</p>
             <h3><a class="wl" href="actu-esj-paris-mardis.html">Les Mardis de l'ESJ Paris : Roland Cayrol et Margot Haddad invités</a></h3>
             <p><a class="wl" href="actu-esj-paris-mardis.html">Chaque semaine, l'école reçoit une personnalité des médias. Les anciens élèves peuvent y assister sur demande, et vingt places sont réservées aux moins de 23 ans.</a></p>
-            <p class="src"><a href="https://www.esj-paris.fr/mardis-esj-paris/" target="_blank" rel="noopener">Source : ESJ Paris</a></p>
+            <p class="lire"><a class="more-link" href="actu-esj-paris-mardis.html">Lire la suite&nbsp;→</a></p>
           </div>
         </li>
         <li>
@@ -368,7 +379,7 @@ header.top .wrap{flex-wrap:nowrap}
             <p class="kind">Écoles · France</p>
             <h3><a class="wl" href="actu-esj-lille-concours-2027.html">ESJ Lille : les inscriptions au concours 2027 sont ouvertes</a></h3>
             <p><a class="wl" href="actu-esj-lille-concours-2027.html">Les candidats ont jusqu'au 4 février 2027. Trois formations sont accessibles sur concours : le diplôme généraliste au grade de master, la licence professionnelle Journalisme de proximité et la licence professionnelle Journalisme de sport.</a></p>
-            <p class="src"><a href="https://esj-lille.fr/2026/11/20/concours-ecole-journalisme-2027/" target="_blank" rel="noopener">Source : ESJ Lille</a></p>
+            <p class="lire"><a class="more-link" href="actu-esj-lille-concours-2027.html">Lire la suite&nbsp;→</a></p>
           </div>
         </li>
         <li>
@@ -377,7 +388,7 @@ header.top .wrap{flex-wrap:nowrap}
             <p class="kind">Formation · France</p>
             <h3><a class="wl" href="actu-cfpj-devenir-journaliste.html">CFPJ : les résultats du parcours « Devenir journaliste »</a></h3>
             <p><a class="wl" href="actu-cfpj-devenir-journaliste.html">98 % de réussite à la certification sur les sessions 2023 à 2026, et 68 % des certifiés en poste de journaliste deux ans après, selon le centre.</a></p>
-            <p class="src"><a href="https://www.cfpj.com/formation/devenir-journaliste" target="_blank" rel="noopener">Source : CFPJ</a></p>
+            <p class="lire"><a class="more-link" href="actu-cfpj-devenir-journaliste.html">Lire la suite&nbsp;→</a></p>
           </div>
         </li>
         <li>
@@ -386,7 +397,7 @@ header.top .wrap{flex-wrap:nowrap}
             <p class="kind">Écoles · France</p>
             <h3><a class="wl" href="actu-cfj-promotion-81.html">Pierre Haski ouvre l'année de la 81e promotion du CFJ</a></h3>
             <p><a class="wl" href="actu-cfj-promotion-81.html">Le Centre de formation des journalistes, à Paris, a confié la leçon inaugurale à Pierre Haski. L'école a aussi lancé à cette rentrée un bachelor Information, médias et journalisme, de niveau bac + 3.</a></p>
-            <p class="src"><a href="https://cfjparis.com/" target="_blank" rel="noopener">Source : CFJ</a></p>
+            <p class="lire"><a class="more-link" href="actu-cfj-promotion-81.html">Lire la suite&nbsp;→</a></p>
           </div>
         </li>
         <li>
@@ -395,7 +406,7 @@ header.top .wrap{flex-wrap:nowrap}
             <p class="kind">Thèse · France</p>
             <h3><a class="wl" href="actu-these-janon.html">Les caricatures de Mahomet dans la presse canadienne et québécoise</a></h3>
             <p><a class="wl" href="actu-these-janon.html">Antoine Janon a soutenu à l'université Bordeaux Montaigne une thèse sur le traitement des caricatures de Mahomet par la presse canadienne et québécoise après les attentats contre Charlie Hebdo, sous la direction de Nathalie Pinède.</a></p>
-            <p class="src"><a href="https://mica.u-bordeaux-montaigne.fr/theses-soutenues/" target="_blank" rel="noopener">Source : Laboratoire MICA, Bordeaux Montaigne</a></p>
+            <p class="lire"><a class="more-link" href="actu-these-janon.html">Lire la suite&nbsp;→</a></p>
           </div>
         </li>
         <li>
@@ -404,7 +415,7 @@ header.top .wrap{flex-wrap:nowrap}
             <p class="kind">Formation · France</p>
             <h3><a class="wl" href="actu-esj-lille-formation-continue.html">L'ESJ Lille forme au reportage en zones dangereuses</a></h3>
             <p><a class="wl" href="actu-esj-lille-formation-continue.html">Le programme de formation continue du second semestre 2026, à Lille et à Paris, comprend le reportage en zones dangereuses, la série documentaire et le podcast.</a></p>
-            <p class="src"><a href="https://presseagence.fr/lille-journalisme-lesj-devoile-son-catalogue-de-formations-specialisees-pour-2026/" target="_blank" rel="noopener">Source : Presse Agence</a></p>
+            <p class="lire"><a class="more-link" href="actu-esj-lille-formation-continue.html">Lire la suite&nbsp;→</a></p>
           </div>
         </li>
         <li>
@@ -413,7 +424,7 @@ header.top .wrap{flex-wrap:nowrap}
             <p class="kind">Écoles · Suisse</p>
             <h3><a class="wl" href="actu-cfjm-passerelle.html">Le CFJM ouvre une passerelle vers le diplôme de journaliste</a></h3>
             <p><a class="wl" href="actu-cfjm-passerelle.html">Le Centre de formation au journalisme et aux médias, à Lausanne, a créé en 2026 une « Passerelle journalisme ». Elle s'adresse aux professionnels de l'éditorial qui travaillent depuis au moins quatre ans, à 80 % au minimum, dans un média reconnu.</a></p>
-            <p class="src"><a href="https://www.cfjm.ch/la-formation-initiale" target="_blank" rel="noopener">Source : CFJM</a></p>
+            <p class="lire"><a class="more-link" href="actu-cfjm-passerelle.html">Lire la suite&nbsp;→</a></p>
           </div>
         </li>
         <li>
@@ -422,7 +433,7 @@ header.top .wrap{flex-wrap:nowrap}
             <p class="kind">Écoles · France</p>
             <h3><a class="wl" href="actu-cpnej-metz.html">Un seizième cursus de journalisme reconnu par la profession</a></h3>
             <p><a class="wl" href="actu-cpnej-metz.html">La Commission paritaire nationale de l'emploi des journalistes a ajouté le master de l'université de Lorraine, à Metz, à la liste des formations reconnues. Il est reconnu pour quatre ans.</a></p>
-            <p class="src"><a href="https://www.letudiant.fr/etudes/3es-cycles-et-masters/une-16e-ecole-de-journalisme-entre-dans-la-liste-des-cursus-reconnues-par-la-profession.html" target="_blank" rel="noopener">Source : L'Etudiant</a></p>
+            <p class="lire"><a class="more-link" href="actu-cpnej-metz.html">Lire la suite&nbsp;→</a></p>
           </div>
         </li>
         <li>
@@ -431,7 +442,7 @@ header.top .wrap{flex-wrap:nowrap}
             <p class="kind">Thèse · France</p>
             <h3><a class="wl" href="actu-these-nouailles.html">Les journalistes dans l'éducation aux médias</a></h3>
             <p><a class="wl" href="actu-these-nouailles.html">Nathalie Nouailles a soutenu à l'université de Toulouse une thèse sur la construction du problème public de l'éducation aux médias et à l'information en France depuis 2016, sous la direction de Franck Bousquet et Brigitte Sebbah.</a></p>
-            <p class="src"><a href="https://theses.fr/s294312" target="_blank" rel="noopener">Source : theses.fr</a></p>
+            <p class="lire"><a class="more-link" href="actu-these-nouailles.html">Lire la suite&nbsp;→</a></p>
           </div>
         </li>
         <li>
@@ -440,7 +451,7 @@ header.top .wrap{flex-wrap:nowrap}
             <p class="kind">Veille · Droit européen</p>
             <h3><a class="wl" href="actu-reglement-liberte-medias.html">Le règlement européen sur la liberté des médias s'applique pleinement</a></h3>
             <p><a class="wl" href="actu-reglement-liberte-medias.html">Il encadre la surveillance des journalistes, y compris par logiciel espion, protège l'indépendance des rédactions et impose plus de transparence sur la propriété des médias.</a></p>
-            <p class="src"><a href="https://blog.landot-avocats.net/2025/08/27/entree-en-vigueur-du-nouveau-reglement-europeen-sur-la-liberte-des-medias-dans-lue/" target="_blank" rel="noopener">Source : Landot &amp; associés</a></p>
+            <p class="lire"><a class="more-link" href="actu-reglement-liberte-medias.html">Lire la suite&nbsp;→</a></p>
           </div>
         </li>
         <li>
@@ -449,7 +460,7 @@ header.top .wrap{flex-wrap:nowrap}
             <p class="kind">Veille · France</p>
             <h3><a class="wl" href="actu-etats-generaux-information.html">Les États généraux de l'information rendent leurs 15 propositions</a></h3>
             <p><a class="wl" href="actu-etats-generaux-information.html">Éducation aux médias, révision des règles de concentration selon l'influence réelle des groupes, information de la rédaction avant toute nomination de directeur par un actionnaire.</a></p>
-            <p class="src"><a href="https://www.cbnews.fr/node/86982" target="_blank" rel="noopener">Source : CB News</a></p>
+            <p class="lire"><a class="more-link" href="actu-etats-generaux-information.html">Lire la suite&nbsp;→</a></p>
           </div>
         </li>
       </ul>
