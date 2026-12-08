@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Société unie des journalistes</title>
 <meta name="description" content="Société unie des journalistes : défense juridique, sécurité sur le terrain, carte de membre. Siège à Genève.">
@@ -12,16 +13,13 @@
 <link rel="stylesheet" href="fonts.css">
 <style>
 /* Mise en page : bandeau institutionnel bleu, colonne de lecture étroite, dépêches datées façon fil d'agence */
-:root{
+:root{color-scheme:light;
   --paper:#F6F7F9; --surface:#FFFFFF; --ink:#16233A; --muted:#55627A; --line:#D9DEE7;
   --navy:#1D3C6E; --red:#C8102E; --on-navy:#FFFFFF; --navy-soft:#E8EDF5;
   --display:"Newsreader",Georgia,"Times New Roman",serif;
   --body:"Inter","Segoe UI",Helvetica,Arial,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#0F1726; --surface:#16213A; --ink:#E7ECF4; --muted:#A3AFC4; --line:#2A3856;
-  --navy:#8FB0E6; --red:#FF5A6E; --on-navy:#0F1726; --navy-soft:#1C2A47; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#0F1726; --surface:#16213A; --ink:#E7ECF4; --muted:#A3AFC4; --line:#2A3856;
   --navy:#8FB0E6; --red:#FF5A6E; --on-navy:#0F1726; --navy-soft:#1C2A47; color-scheme:dark}
