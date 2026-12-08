@@ -253,7 +253,7 @@ address{font-style:normal}
         <h1>Défendre celles et ceux qui informent.</h1>
         <p class="lead">Le Syndicat unitaire des journalistes réunit des reporters, des journalistes reporters d'images, des pigistes et des rédacteurs, salariés ou indépendants, pour protéger leur métier, leur sécurité et leur indépendance.</p>
         <div class="actions">
-          <a class="btn primary" href="#adherer">Adhérer au syndicat</a>
+          <a class="btn primary" href="#adherer">Adhérer</a>
           <a class="btn ghost" href="#syndicat">Qui nous sommes</a>
         </div>
       </div>
@@ -504,6 +504,7 @@ address{font-style:normal}
   var f=document.getElementById('joinform'),$=function(i){return document.getElementById(i)};
   function name(){var p=$('prenom').value.trim(),n=$('nom').value.trim().toUpperCase();$('pv-name').textContent=(p||n)?(p+' '+n).trim():'Prénom NOM';}
   $('prenom').addEventListener('input',name);$('nom').addEventListener('input',name);
+  var m16=new Date();m16.setFullYear(m16.getFullYear()-16);$('naissance').max=m16.toISOString().slice(0,10);
   var d=new Date();d.setFullYear(d.getFullYear()+2);
   $('pv-valid').textContent=String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
   f.addEventListener('submit',function(e){
@@ -514,6 +515,8 @@ address{font-style:normal}
       el.classList.toggle('bad',!ok);if(!ok)bad.push(el);
     });
     var err=$('err');
+    if(!bad.length){var nb=new Date($('naissance').value),lim=new Date();lim.setFullYear(lim.getFullYear()-16);
+      if(isNaN(nb)||nb>lim){$('naissance').classList.add('bad');err.textContent="L'adhésion est réservée aux personnes âgées d'au moins 16 ans.";err.hidden=false;$('naissance').focus();return;}}
     if(bad.length){err.textContent='Il manque '+bad.length+(bad.length>1?' informations':' information')+' : les champs concernés sont encadrés en rouge.';err.hidden=false;bad[0].focus();return;}
     if(!window.Tally||!Tally.openPopup){err.textContent="L'étape suivante n'a pas pu se charger. Vérifiez votre connexion puis réessayez, ou écrivez à contact@suj-presse.ch.";err.hidden=false;return;}
     err.hidden=true;
