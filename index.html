@@ -96,6 +96,9 @@ section.block{padding-block:clamp(2.5rem,6vw,4rem);border-bottom:1px solid var(-
 .wire .kind.own{color:var(--navy)}
 .wire h3{margin-top:.15rem}
 .wire p{margin-top:.35rem;color:var(--muted);max-width:44rem}
+.wire a.wl{color:inherit;text-decoration:none}
+.wire h3 a.wl:hover{text-decoration:underline;text-underline-offset:3px}
+.wire p a.wl:hover{color:var(--ink)}
 .wire .src{margin-top:.4rem;font-size:.9rem}
 .wire li.featured{background:var(--navy-soft);padding-inline:1rem;margin-inline:-1rem;border-radius:4px;border-top-color:transparent}
 .note{margin-top:1rem;font-size:.92rem;color:var(--muted)}
@@ -126,12 +129,12 @@ section.block{padding-block:clamp(2.5rem,6vw,4rem);border-bottom:1px solid var(-
 .sc-band{background:#1D3C6E;color:#fff;text-align:center;font-weight:700;letter-spacing:.12em;font-size:6.4cqw;padding:1.8cqw 0;border-bottom:5cqw solid #C8102E;font-family:"Inter",system-ui,sans-serif}
 .sc-verso{grid-template-rows:auto 1fr;border-bottom:14px solid #C8102E}
 .sc-head{background:#1D3C6E;color:#fff;text-align:center;font-weight:700;letter-spacing:.06em;font-size:3.6cqw;padding:2cqw 0;font-family:"Inter",system-ui,sans-serif}
-.sc-text{padding:1.6cqw 5cqw 0;display:grid;gap:.4cqw;align-content:start;font-family:"Inter",system-ui,sans-serif}
+.sc-text{padding:1.6cqw 5cqw 1.4cqw;display:flex;flex-direction:column;gap:.4cqw;font-family:"Inter",system-ui,sans-serif}
 .sc-text p{font-size:2.15cqw;line-height:1.25;margin:0}
 .sc-text p.fr{font-size:2.45cqw}
-.sc-text dl{display:grid;grid-template-columns:auto 1fr;gap:0 2.5cqw;margin:.6cqw 0 0;padding-top:.8cqw;border-top:.25cqw solid #D8D0B8;font-size:2.45cqw;line-height:1.35}
+.sc-text dl{display:grid;grid-template-columns:auto 1fr;gap:0 2.5cqw;margin:.6cqw 0 0;padding-top:.8cqw;border-top:.25cqw solid #D8D0B8;font-size:2.45cqw;line-height:1.7}
 .sc-text dt{font-weight:700}.sc-text dd{margin:0}
-.sc-seat{text-align:center;color:#1D3C6E;font-weight:700;padding-top:.8cqw;line-height:1.3!important;border-top:.25cqw solid #D8D0B8;margin-top:.5cqw!important}
+.sc-seat{text-align:center;color:#1D3C6E;font-weight:700;padding-top:.8cqw;line-height:1.3!important;border-top:.25cqw solid #D8D0B8;margin-top:auto!important}
 .sc-web{font-weight:600;letter-spacing:.04em}
 .sc-stamp{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-18deg);font-family:"IBM Plex Mono",monospace;font-size:7cqw;letter-spacing:.25em;text-transform:uppercase;color:rgba(200,16,46,.5);border:.6cqw solid rgba(200,16,46,.45);padding:.6cqw 3cqw;pointer-events:none}
 
@@ -220,11 +223,11 @@ address{font-style:normal}
     <circle cx="50" cy="50" r="46" fill="#FFFFFF" stroke="#1D3C6E" stroke-width="3"/>
     <circle cx="50" cy="50" r="41" fill="none" stroke="#1D3C6E" stroke-width="0.8"/>
     <text x="50" y="52" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-weight="600" font-size="27" fill="#1D3C6E" letter-spacing="1">SUJ</text>
-    <line x1="30" y1="68" x2="41" y2="68" stroke="#1D3C6E" stroke-width="0.9"/>
-    <line x1="59" y1="68" x2="70" y2="68" stroke="#1D3C6E" stroke-width="0.9"/>
-    <rect x="44" y="62" width="12" height="12" fill="#DA291C"/>
-    <rect x="48.875" y="64.25" width="2.25" height="7.5" fill="#FFFFFF"/>
-    <rect x="46.25" y="66.875" width="7.5" height="2.25" fill="#FFFFFF"/>
+    <line x1="27" y1="70" x2="39" y2="70" stroke="#1D3C6E" stroke-width="0.9"/>
+    <line x1="61" y1="70" x2="73" y2="70" stroke="#1D3C6E" stroke-width="0.9"/>
+    <rect x="41" y="61" width="18" height="18" fill="#DA291C"/>
+    <rect x="48.3125" y="64.375" width="3.375" height="11.25" fill="#FFFFFF"/>
+    <rect x="44.375" y="68.3125" width="11.25" height="3.375" fill="#FFFFFF"/>
   </symbol>
 </svg>
 
@@ -311,8 +314,8 @@ address{font-style:normal}
           <time datetime="2026-11-27">27.11.2026</time>
           <div>
             <p class="kind">Écoles · Belgique</p>
-            <h3>Les lauréats du prix Albert-Londres 2026 reçus à l'IHECS</h3>
-            <p>Les trois lauréats 2026 ont rencontré les étudiants du master Presse et information de l'Institut des hautes études des communications sociales, à Bruxelles, pour parler de leur parcours et de leur travail de terrain.</p>
+            <h3><a class="wl" href="actu-ihecs-albert-londres.html">Les lauréats du prix Albert-Londres 2026 reçus à l'IHECS</a></h3>
+            <p><a class="wl" href="actu-ihecs-albert-londres.html">Les trois lauréats 2026 ont rencontré les étudiants du master Presse et information de l'Institut des hautes études des communications sociales, à Bruxelles, pour parler de leur parcours et de leur travail de terrain.</a></p>
             <p class="src"><a href="https://www.ihecs.be/" target="_blank" rel="noopener">Source : IHECS</a></p>
           </div>
         </li>
@@ -320,8 +323,8 @@ address{font-style:normal}
           <time datetime="2026-11-26">26.11.2026</time>
           <div>
             <p class="kind">Recherche · France</p>
-            <h3>Les chercheurs en journalisme réunis à Metz</h3>
-            <p>Le Groupe d'études et de recherche Journalismes tient ses deuxièmes Rencontres les 26 et 27 novembre à Metz. Parmi les thèmes retenus : la plateformisation de l'information, l'éthique et la déontologie des journalistes.</p>
+            <h3><a class="wl" href="actu-ger-journalismes-metz.html">Les chercheurs en journalisme réunis à Metz</a></h3>
+            <p><a class="wl" href="actu-ger-journalismes-metz.html">Le Groupe d'études et de recherche Journalismes tient ses deuxièmes Rencontres les 26 et 27 novembre à Metz. Parmi les thèmes retenus : la plateformisation de l'information, l'éthique et la déontologie des journalistes.</a></p>
             <p class="src"><a href="https://www.crem.univ-lorraine.fr/sites/default/files/AAC_Les%202e%20Rencontres_GER%20Journalismes_%2026-27%20nov_Metz.pdf" target="_blank" rel="noopener">Source : Centre de recherche sur les médiations, Université de Lorraine</a></p>
           </div>
         </li>
@@ -329,8 +332,8 @@ address{font-style:normal}
           <time datetime="2026-11-20">20.11.2026</time>
           <div>
             <p class="kind">Écoles · France</p>
-            <h3>ESJ Lille : les inscriptions au concours 2027 sont ouvertes</h3>
-            <p>Les candidats ont jusqu'au 4 février 2027. Trois formations sont accessibles sur concours : le diplôme généraliste au grade de master, la licence professionnelle Journalisme de proximité et la licence professionnelle Journalisme de sport.</p>
+            <h3><a class="wl" href="actu-esj-lille-concours-2027.html">ESJ Lille : les inscriptions au concours 2027 sont ouvertes</a></h3>
+            <p><a class="wl" href="actu-esj-lille-concours-2027.html">Les candidats ont jusqu'au 4 février 2027. Trois formations sont accessibles sur concours : le diplôme généraliste au grade de master, la licence professionnelle Journalisme de proximité et la licence professionnelle Journalisme de sport.</a></p>
             <p class="src"><a href="https://esj-lille.fr/2026/11/20/concours-ecole-journalisme-2027/" target="_blank" rel="noopener">Source : ESJ Lille</a></p>
           </div>
         </li>
@@ -338,8 +341,8 @@ address{font-style:normal}
           <time datetime="2026-09-10">10.09.2026</time>
           <div>
             <p class="kind">Écoles · France</p>
-            <h3>Pierre Haski ouvre l'année de la 81e promotion du CFJ</h3>
-            <p>Le Centre de formation des journalistes, à Paris, a confié la leçon inaugurale à Pierre Haski. L'école a aussi lancé à cette rentrée un bachelor Information, médias et journalisme, de niveau bac + 3.</p>
+            <h3><a class="wl" href="actu-cfj-promotion-81.html">Pierre Haski ouvre l'année de la 81e promotion du CFJ</a></h3>
+            <p><a class="wl" href="actu-cfj-promotion-81.html">Le Centre de formation des journalistes, à Paris, a confié la leçon inaugurale à Pierre Haski. L'école a aussi lancé à cette rentrée un bachelor Information, médias et journalisme, de niveau bac + 3.</a></p>
             <p class="src"><a href="https://cfjparis.com/" target="_blank" rel="noopener">Source : CFJ</a></p>
           </div>
         </li>
@@ -347,8 +350,8 @@ address{font-style:normal}
           <time datetime="2026-07-03">03.07.2026</time>
           <div>
             <p class="kind">Thèse · France</p>
-            <h3>Les caricatures de Mahomet dans la presse canadienne et québécoise</h3>
-            <p>Antoine Janon a soutenu à l'université Bordeaux Montaigne une thèse sur le traitement des caricatures de Mahomet par la presse canadienne et québécoise après l'attentat contre Charlie Hebdo, sous la direction de Nathalie Pinède.</p>
+            <h3><a class="wl" href="actu-these-janon.html">Les caricatures de Mahomet dans la presse canadienne et québécoise</a></h3>
+            <p><a class="wl" href="actu-these-janon.html">Antoine Janon a soutenu à l'université Bordeaux Montaigne une thèse sur le traitement des caricatures de Mahomet par la presse canadienne et québécoise après les attentats contre Charlie Hebdo, sous la direction de Nathalie Pinède.</a></p>
             <p class="src"><a href="https://mica.u-bordeaux-montaigne.fr/theses-soutenues/" target="_blank" rel="noopener">Source : Laboratoire MICA, Bordeaux Montaigne</a></p>
           </div>
         </li>
@@ -356,8 +359,8 @@ address{font-style:normal}
           <time datetime="2026-06">06.2026</time>
           <div>
             <p class="kind">Formation · France</p>
-            <h3>L'ESJ Lille forme au reportage en zones dangereuses</h3>
-            <p>Le programme de formation continue du second semestre 2026, à Lille et à Paris, comprend le reportage en zones dangereuses, la série documentaire et le podcast.</p>
+            <h3><a class="wl" href="actu-esj-lille-formation-continue.html">L'ESJ Lille forme au reportage en zones dangereuses</a></h3>
+            <p><a class="wl" href="actu-esj-lille-formation-continue.html">Le programme de formation continue du second semestre 2026, à Lille et à Paris, comprend le reportage en zones dangereuses, la série documentaire et le podcast.</a></p>
             <p class="src"><a href="https://presseagence.fr/lille-journalisme-lesj-devoile-son-catalogue-de-formations-specialisees-pour-2026/" target="_blank" rel="noopener">Source : Presse Agence</a></p>
           </div>
         </li>
@@ -365,8 +368,8 @@ address{font-style:normal}
           <time datetime="2026">2026</time>
           <div>
             <p class="kind">Écoles · Suisse</p>
-            <h3>Le CFJM ouvre une passerelle vers le diplôme de journaliste</h3>
-            <p>Le Centre de formation au journalisme et aux médias, à Lausanne, a créé en 2026 une « Passerelle journalisme ». Elle s'adresse aux professionnels de l'éditorial qui travaillent depuis au moins quatre ans, à 80 % au minimum, dans un média reconnu.</p>
+            <h3><a class="wl" href="actu-cfjm-passerelle.html">Le CFJM ouvre une passerelle vers le diplôme de journaliste</a></h3>
+            <p><a class="wl" href="actu-cfjm-passerelle.html">Le Centre de formation au journalisme et aux médias, à Lausanne, a créé en 2026 une « Passerelle journalisme ». Elle s'adresse aux professionnels de l'éditorial qui travaillent depuis au moins quatre ans, à 80 % au minimum, dans un média reconnu.</a></p>
             <p class="src"><a href="https://www.cfjm.ch/la-formation-initiale" target="_blank" rel="noopener">Source : CFJM</a></p>
           </div>
         </li>
@@ -374,8 +377,8 @@ address{font-style:normal}
           <time datetime="2026-01-13">13.01.2026</time>
           <div>
             <p class="kind">Écoles · France</p>
-            <h3>Un seizième cursus de journalisme reconnu par la profession</h3>
-            <p>La Commission paritaire nationale de l'emploi des journalistes a ajouté le master de l'université de Lorraine, à Metz, à la liste des formations reconnues. Il est reconnu pour quatre ans.</p>
+            <h3><a class="wl" href="actu-cpnej-metz.html">Un seizième cursus de journalisme reconnu par la profession</a></h3>
+            <p><a class="wl" href="actu-cpnej-metz.html">La Commission paritaire nationale de l'emploi des journalistes a ajouté le master de l'université de Lorraine, à Metz, à la liste des formations reconnues. Il est reconnu pour quatre ans.</a></p>
             <p class="src"><a href="https://www.letudiant.fr/etudes/3es-cycles-et-masters/une-16e-ecole-de-journalisme-entre-dans-la-liste-des-cursus-reconnues-par-la-profession.html" target="_blank" rel="noopener">Source : L'Etudiant</a></p>
           </div>
         </li>
@@ -383,8 +386,8 @@ address{font-style:normal}
           <time datetime="2025-11-14">14.11.2025</time>
           <div>
             <p class="kind">Thèse · France</p>
-            <h3>Les journalistes dans l'éducation aux médias</h3>
-            <p>Nathalie Nouailles a soutenu à l'université de Toulouse une thèse sur la construction du problème public de l'éducation aux médias et à l'information en France depuis 2016, sous la direction de Franck Bousquet et Brigitte Sebbah.</p>
+            <h3><a class="wl" href="actu-these-nouailles.html">Les journalistes dans l'éducation aux médias</a></h3>
+            <p><a class="wl" href="actu-these-nouailles.html">Nathalie Nouailles a soutenu à l'université de Toulouse une thèse sur la construction du problème public de l'éducation aux médias et à l'information en France depuis 2016, sous la direction de Franck Bousquet et Brigitte Sebbah.</a></p>
             <p class="src"><a href="https://theses.fr/s294312" target="_blank" rel="noopener">Source : theses.fr</a></p>
           </div>
         </li>
@@ -392,8 +395,8 @@ address{font-style:normal}
           <time datetime="2025-08-08">08.08.2025</time>
           <div>
             <p class="kind">Veille · Droit européen</p>
-            <h3>Le règlement européen sur la liberté des médias s'applique pleinement</h3>
-            <p>Il encadre la surveillance des journalistes, y compris par logiciel espion, protège l'indépendance des rédactions et impose plus de transparence sur la propriété des médias.</p>
+            <h3><a class="wl" href="actu-reglement-liberte-medias.html">Le règlement européen sur la liberté des médias s'applique pleinement</a></h3>
+            <p><a class="wl" href="actu-reglement-liberte-medias.html">Il encadre la surveillance des journalistes, y compris par logiciel espion, protège l'indépendance des rédactions et impose plus de transparence sur la propriété des médias.</a></p>
             <p class="src"><a href="https://blog.landot-avocats.net/2025/08/27/entree-en-vigueur-du-nouveau-reglement-europeen-sur-la-liberte-des-medias-dans-lue/" target="_blank" rel="noopener">Source : Landot &amp; associés</a></p>
           </div>
         </li>
@@ -401,8 +404,8 @@ address{font-style:normal}
           <time datetime="2024-09-12">12.09.2024</time>
           <div>
             <p class="kind">Veille · France</p>
-            <h3>Les États généraux de l'information rendent leurs 15 propositions</h3>
-            <p>Éducation aux médias, révision des règles de concentration selon l'influence réelle des groupes, information de la rédaction avant toute nomination de directeur par un actionnaire.</p>
+            <h3><a class="wl" href="actu-etats-generaux-information.html">Les États généraux de l'information rendent leurs 15 propositions</a></h3>
+            <p><a class="wl" href="actu-etats-generaux-information.html">Éducation aux médias, révision des règles de concentration selon l'influence réelle des groupes, information de la rédaction avant toute nomination de directeur par un actionnaire.</a></p>
             <p class="src"><a href="https://www.cbnews.fr/node/86982" target="_blank" rel="noopener">Source : CB News</a></p>
           </div>
         </li>
