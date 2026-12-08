@@ -81,9 +81,11 @@ section.block{padding-block:clamp(2.5rem,6vw,4rem);border-bottom:1px solid var(-
 .timeline li::before{content:"";position:absolute;left:calc(-1.2rem - 7px);top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--navy)}
 .timeline .yr{font-family:var(--mono);font-size:.85rem;color:var(--navy)}
 
-.missions{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.missions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .missions article{background:var(--surface);padding:1.3rem;display:grid;gap:.45rem;align-content:start}
 .missions p{color:var(--muted);font-size:.98rem}
+@media (max-width:900px){.missions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.missions{grid-template-columns:minmax(0,1fr)}}
 
 /* Actualités : dépêches datées */
 .wire{list-style:none;margin:0;padding:0;display:grid}
@@ -241,7 +243,7 @@ address{font-style:normal}
         <li><a href="#missions">Missions</a></li>
         <li><a href="#actualites">Actualités</a></li>
         <li><a href="#carte">Carte de membre</a></li>
-        <li><a href="#instances">Instances</a></li>
+        <li><a href="#instances">Bureau</a></li>
         <li><a class="join" href="#adherer">Adhérer</a></li>
       </ul>
     </nav>
@@ -266,8 +268,7 @@ address{font-style:normal}
   <section class="block" id="syndicat">
     <div class="wrap two">
       <div class="prose">
-        <p class="eyebrow">La Société</p>
-        <h2>Une société née du terrain</h2>
+        <h2>La Société</h2>
         <p>La Société unie des journalistes est issue d'un groupe d'échange créé en 2018 entre journalistes. Plusieurs centaines de confrères y partagent des informations de sécurité, des contacts, des conseils juridiques et des offres de travail.</p>
         <p>En 2026, ce collectif a décidé de se constituer en association pour parler d'une seule voix, négocier et défendre ses membres devant les employeurs et les autorités.</p>
         <p>Elle est <strong>unie</strong> : ouverte à tous les journalistes, quels que soient leur statut, leur média, leur support ou leur sensibilité, dès lors qu'ils respectent la déontologie de la profession, telle que la fixe la Déclaration des devoirs et des droits des journalistes adoptée à Munich en 1971.</p>
@@ -286,8 +287,7 @@ address{font-style:normal}
   <section class="block" id="missions">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">Missions</p>
-        <h2>Ce que la Société fait pour ses membres</h2>
+        <h2>Missions</h2>
       </div>
       <div class="missions">
         <article><h3>Défense juridique</h3><p>Conseil et accompagnement en cas de litige avec un employeur, de procédure en diffamation ou d'atteinte au secret des sources. Le service juridique est assuré par Maître Virginie Feuz, avocate au barreau de Draguignan.</p></article>
@@ -303,8 +303,7 @@ address{font-style:normal}
   <section class="block" id="actualites">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">Actualités</p>
-        <h2>Veille et communiqués</h2>
+        <h2>Actualités</h2>
         <p>Une sélection de faits marquants pour la profession.</p>
       </div>
       <ul class="wire">
@@ -448,8 +447,7 @@ address{font-style:normal}
   <section class="block" id="carte">
     <div class="wrap two">
       <div class="prose">
-        <p class="eyebrow">Carte de membre</p>
-        <h2>Une carte pour le terrain</h2>
+        <h2>Carte de membre</h2>
         <p>Chaque adhérent reçoit une carte de membre nominative, avec photo et numéro, valable deux ans. Son verso demande, en français, en anglais et en espagnol, aux autorités de faciliter le travail du titulaire, et indique un contact d'urgence.</p>
         <p>La carte de la Société atteste l'appartenance à la Société unie des journalistes. Elle ne remplace pas les cartes d'identité des journalistes délivrées dans chaque pays par les commissions compétentes, telles que la Commission de la carte d'identité des journalistes professionnels en France, le Service public fédéral Intérieur en Belgique, le Registre des professionnels des médias en Suisse ou le Conseil de presse au Luxembourg.</p>
       </div>
@@ -496,8 +494,7 @@ address{font-style:normal}
   <section class="block" id="instances">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">Instances</p>
-        <h2>Le bureau</h2>
+        <h2>Bureau</h2>
         <p>Les membres du bureau sont élus par l'assemblée générale des adhérents.</p>
       </div>
       <div class="board">
@@ -511,8 +508,7 @@ address{font-style:normal}
   <section class="block" id="adherer">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">Adhérer</p>
-        <h2>Rejoindre la Société</h2>
+        <h2>Adhérer</h2>
         <p>L'adhésion est ouverte aux journalistes qui tirent l'essentiel de leurs revenus de l'exercice du journalisme, salariés ou indépendants, en France, en Suisse ou ailleurs. Elle se fait par parrainage : trois membres de la Société doivent confirmer qu'ils se portent garants de vous.</p>
       </div>
       <div class="fee">
