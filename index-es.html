@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<title>Société unie des journalistes · Red de profesionales de confianza</title>
+<meta content="La Société unie des journalistes es una red de profesionales de confianza: periodistas cooptados por sus colegas, un carné de miembro, defensa jurídica y apoyo sobre el terreno. Sede en Ginebra." name="description"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style id="lire-hors-cadre">
+.lire .more-link,.ucard .more,.gleizes .more-link{border:0!important;padding:0!important;background:none!important;border-radius:0!important;font-weight:700;font-size:1rem;text-decoration:underline!important;text-underline-offset:5px;text-decoration-thickness:2px}
+.lire .more-link{color:var(--navy)!important}
+.lire .more-link:hover{color:var(--red)!important}
+.ucard .more,.ucard:hover .more{color:#fff!important}
+.ucard:hover .more{text-decoration-color:#FF8A99!important}
+.gleizes{background:#F3EBDD!important;color:#16233A!important;border-top:5px solid var(--red);border-bottom:5px solid var(--red)!important}
+.gleizes strong{color:var(--red)}
+.gleizes span{color:#3A4559!important}
+.gleizes b{color:var(--red)!important}
+.gleizes .more-link{color:#16233A!important;align-self:center!important}
+.gleizes:hover .more-link{color:var(--red)!important}
+.gleizes:hover{background:#EFE3D0!important}
+</style>
+<style id="burger-fix">.burger{align-items:center!important;color:#000}.burger span{width:22px!important;min-width:22px;height:2px!important;background:#000!important;flex:none}</style>
+<link rel="alternate" hreflang="fr" href="https://suj-presse.ch/"><link rel="alternate" hreflang="en" href="https://suj-presse.ch/index-en.html"><link rel="alternate" hreflang="de" href="https://suj-presse.ch/index-de.html"><link rel="alternate" hreflang="es" href="https://suj-presse.ch/index-es.html"><style>
+details.lang{position:relative;flex:none;margin-left:.6rem}
+details.lang>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 10px;border:1px solid var(--line,#dde3ec);border-radius:4px;background:#fff;cursor:pointer}
+details.lang>summary::-webkit-details-marker{display:none}
+details.lang svg{display:block;width:26px;height:17px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+details.lang>summary i{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #44546E;transition:transform .15s}
+details.lang[open]>summary i{transform:rotate(180deg)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:10.5rem;background:#fff;border:1px solid var(--line,#dde3ec);border-radius:6px;box-shadow:0 12px 24px rgba(22,35,58,.15);padding:.35rem}
+.lang-menu a{display:flex;align-items:center;gap:.6rem;padding:.55rem .6rem;border-radius:4px;color:#16233A;text-decoration:none;font-size:.95rem;font-weight:600}
+.lang-menu a:hover,.lang-menu a:focus{background:#EEF1F6}
+.top .hright{display:flex!important;margin-left:auto}.top:not(.compact) .hright .join-mini,.top:not(.compact) .hright .burger{display:none!important}.hright details.lang{margin-left:0}header.top .wrap{max-width:76rem}
+@media(max-width:480px){details.lang>summary{padding:0 7px;gap:4px}details.lang svg{width:22px;height:15px}.top .hright{gap:.35rem!important}.top .brand{gap:.45rem}.top .brand svg{width:40px;height:40px}}@media(max-width:400px){details.lang>summary i{display:none}.top .join-mini{padding:.5rem .65rem!important;font-size:.9rem!important}.top .brand span{font-size:.92rem}.top .wrap{gap:.5rem}}
+header>details.lang{position:absolute;right:1rem;top:50%;transform:translateY(-50%);margin:0}header{position:relative}header:has(>details.lang){padding-right:5.5rem!important}
+</style><!--seo-->
+<link rel="canonical" href="https://suj-presse.ch/index-es.html">
+<meta property="og:site_name" content="Société unie des journalistes">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Société unie des journalistes · Red de profesionales de confianza">
+<meta property="og:description" content="La Société unie des journalistes es una red de profesionales de confianza: periodistas cooptados por sus colegas, un carné de miembro, defensa jurídica y apoyo sobre el terreno. Sede en Ginebra.">
+<meta property="og:url" content="https://suj-presse.ch/index-es.html">
+<meta property="og:image" content="https://suj-presse.ch/partage.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@type": "Organization", "name": "Société unie des journalistes", "url": "https://suj-presse.ch/", "logo": "https://suj-presse.ch/logo-suj.png", "email": "contact@suj-presse.ch", "address": {"@type": "PostalAddress", "streetAddress": "1, rue du Pré-de-la-Bichette", "postalCode": "1201", "addressLocality": "Genève", "addressCountry": "CH"}, "@context": "https://schema.org"}</script>
+<!--/seo-->
+</head>
+<body>
+<link href="fonts.css" rel="stylesheet"/>
+<style>
+/* Mise en page : bandeau institutionnel bleu, colonne de lecture étroite, dépêches datées façon fil d'agence */
+:root{color-scheme:light;
+  --paper:#F6F7F9; --surface:#FFFFFF; --ink:#16233A; --muted:#55627A; --line:#D9DEE7;
+  --navy:#1D3C6E; --red:#C8102E; --on-navy:#FFFFFF; --navy-soft:#E8EDF5;
+  --display:"Newsreader",Georgia,"Times New Roman",serif;
+  --body:"Inter","Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+:root[data-theme="dark"]{
+  --paper:#0F1726; --surface:#16213A; --ink:#E7ECF4; --muted:#A3AFC4; --line:#2A3856;
+  --navy:#8FB0E6; --red:#FF5A6E; --on-navy:#0F1726; --navy-soft:#1C2A47; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:68rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.01em;text-wrap:balance;line-height:1.15;margin:0;color:var(--ink)}
+h2{font-size:clamp(1.6rem,3vw,2.1rem)}
+h3{font-size:1.2rem}
+p{margin:0}
+a{color:var(--navy);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.eyebrow{font-family:var(--mono);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+
+/* En-tête */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.6rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink)}
+.brand svg{width:54px;height:54px;flex:none}
+.brand span{font-family:var(--display);font-weight:600;letter-spacing:-.01em;font-size:clamp(1.2rem,2.2vw,1.45rem);line-height:1.15}
+nav.main ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.2rem 1.1rem}
+nav.main a{text-decoration:none;color:var(--ink);font-weight:500;font-size:1.02rem}
+nav.main a:hover{color:var(--navy)}
+nav.main a.join{color:#fff!important;background:var(--red);padding:.45rem .9rem;border-radius:4px;font-weight:600}
+nav.main a.join:hover{background:#a50d26}
+#adherer h2{color:var(--red)}
+
+/* Ouverture */
+.hero{background:#1D3C6E;color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;background:url(hero.jpg) center center/cover no-repeat;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,40,75,.85) 0%,rgba(22,40,75,.55) 50%,rgba(22,40,75,.2) 100%);z-index:-1}
+.hero .wrap{padding-block:clamp(2.5rem,7vw,4.5rem);display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+.hero .wrap>div{max-width:44rem}
+.hero h1{color:#fff;font-size:clamp(1.75rem,3.8vw,2.5rem)}
+.hero p.lead{margin-top:1rem;max-width:36rem;font-size:1.05rem;color:#DCE4F2}
+.hero .eyebrow{color:#FFB3BD}
+.hero .actions{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-block;padding:.7rem 1.2rem;border-radius:4px;font-weight:700;text-decoration:none;font-size:1rem}
+.btn.primary{background:#C8102E;color:#fff}
+.btn.ghost{border:1.5px solid #fff;color:#fff}
+.dispatch{background:#fff;color:#16233A;border-radius:4px;padding:1.3rem 1.4rem;border-top:6px solid #C8102E;min-width:0}
+.dispatch .eyebrow{color:#C8102E}
+.dispatch h3{color:#16233A;margin-top:.4rem;font-size:1.15rem}
+.dispatch p{margin-top:.5rem;font-size:.98rem;color:#3B4760}
+
+/* Sections */
+section.block{padding-block:clamp(2.5rem,6vw,4rem);border-bottom:1px solid var(--line)}
+.sec-head{display:grid;gap:.5rem;margin-bottom:1.8rem;max-width:44rem}
+.sec-head p{color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem}
+.prose{display:grid;gap:1rem;max-width:40rem;align-content:start}
+
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem;border-left:2px solid var(--line);padding-left:1.2rem}
+.timeline li{position:relative;display:grid;gap:.2rem}
+.timeline li::before{content:"";position:absolute;left:calc(-1.2rem - 7px);top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--navy)}
+.timeline .yr{font-family:var(--mono);font-size:.85rem;color:var(--navy)}
+
+.missions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.missions article{background:var(--surface);display:flex;flex-direction:column}
+.missions a.mcard{overflow:visible;flex:1 0 auto;display:flex;flex-direction:column;gap:.45rem;padding:1.3rem;color:inherit;text-decoration:none}
+.missions a.mcard:hover{background:#fff}
+.missions a.mcard:hover h3{text-decoration:underline;text-underline-offset:4px}
+.missions .more{color:var(--red);font-weight:600;font-size:.95rem;margin-top:auto;padding-top:.4rem}
+.missions p{color:var(--muted);font-size:.98rem}
+@media (max-width:900px){.missions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.missions{grid-template-columns:minmax(0,1fr)}}
+
+/* Actualités : dépêches datées */
+.wire{list-style:none;margin:0;padding:0;display:grid}
+.wire li{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1.2rem;padding-block:1.1rem;border-top:1px solid var(--line)}
+.wire li:last-child{border-bottom:1px solid var(--line)}
+.wire time{font-family:var(--mono);font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:.15rem}
+.wire .kind{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.wire .kind.own{color:var(--navy)}
+.wire h3{margin-top:.15rem}
+.wire p{margin-top:.35rem;color:var(--muted);max-width:44rem}
+.wire a.wl{color:inherit;text-decoration:none;cursor:pointer}
+.wire h3 a.wl{color:var(--navy);text-decoration:underline;text-decoration-color:rgba(29,60,110,.25);text-underline-offset:4px;text-decoration-thickness:1px}
+.wire h3 a.wl:hover{text-decoration-color:currentColor}
+.wire p a.wl:hover{color:var(--ink)}
+.wire p a.wl::after{content:" Lire la suite\00a0\2192";color:var(--red);font-weight:600;white-space:nowrap}
+.wire .src{margin-top:.4rem;font-size:.9rem}
+.wire li.featured{background:var(--navy-soft);padding-inline:1rem;margin-inline:-1rem;border-radius:4px;border-top-color:transparent}
+.note{margin-top:1rem;font-size:.92rem;color:var(--muted)}
+
+/* Carte */
+.card-demo{background:var(--surface);border:1px solid var(--line);border-radius:12px;aspect-ratio:85.6/54;max-width:100%;width:26rem;display:grid;grid-template-rows:1fr auto;overflow:hidden;box-shadow:0 10px 30px rgba(22,35,58,.12)}
+.card-demo .top{display:grid;grid-template-columns:30% 1fr;gap:5%;padding:6% 6% 3%}
+.card-demo .photo{background:var(--navy-soft);border:1px solid var(--line);border-radius:3px}
+.card-demo .lines{display:grid;align-content:start;gap:.45rem}
+.card-demo .lines i{display:block;height:.55rem;background:var(--line);border-radius:2px}
+.card-demo .band{background:#1D3C6E;color:#fff;text-align:center;font-weight:700;letter-spacing:.2em;font-size:clamp(.9rem,2.5vw,1.2rem);padding:3% 0;border-bottom:8px solid #C8102E}
+
+/* Spécimen de carte */
+.specimen{display:grid;gap:1.2rem;justify-items:center}
+.sc{position:relative;aspect-ratio:85.6/54;width:100%;max-width:27rem;background:#FAF8F2 repeating-linear-gradient(170deg,transparent 0 9px,rgba(200,170,100,.07) 9px 10px);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(22,35,58,.15);color:#16233A;container-type:inline-size;display:grid}
+.sc-recto{grid-template-rows:1fr auto}
+.sc-body{display:grid;grid-template-columns:29% 1fr 21%;gap:3.5%;padding:4.5% 4.5% 2.5%;align-items:start}
+.sc-photo{aspect-ratio:3/4;border:.4cqw solid #333;overflow:hidden;background:#E9ECEF}
+.sc-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.sc-id{display:grid;gap:1.1cqw;min-width:0;font-family:"Inter",system-ui,sans-serif}
+.sc-name{font-size:5.4cqw;line-height:1.05;font-weight:700}
+.sc-org{font-size:3.5cqw;font-weight:700;line-height:1.15}
+.sc-sig-l{font-size:2.6cqw;margin-top:.8cqw}
+.sc-sig{font-family:"Brush Script MT","Segoe Script",cursive;font-size:5cqw;color:#2A3550;line-height:1}
+.sc-kv{font-size:2.9cqw;display:grid;grid-template-columns:auto 1fr;gap:2cqw}
+.sc-kv b{font-weight:700}
+.sc-logo{width:100%;aspect-ratio:1;align-self:end;margin-bottom:2cqw}
+.sc-band{background:#1D3C6E;color:#fff;text-align:center;font-weight:700;letter-spacing:.12em;font-size:6.4cqw;padding:1.8cqw 0;border-bottom:5cqw solid #C8102E;font-family:"Inter",system-ui,sans-serif}
+.sc-verso{grid-template-rows:auto 1fr;border-bottom:14px solid #C8102E}
+.sc-head{background:#1D3C6E;color:#fff;text-align:center;font-weight:700;letter-spacing:.06em;font-size:3.6cqw;padding:2cqw 0;font-family:"Inter",system-ui,sans-serif}
+.sc-text{padding:1.6cqw 5cqw 1.4cqw;display:flex;flex-direction:column;gap:.4cqw;font-family:"Inter",system-ui,sans-serif}
+.sc-text p{font-size:2.15cqw;line-height:1.25;margin:0}
+.sc-text p.fr{font-size:2.45cqw}
+.sc-text dl{display:grid;grid-template-columns:auto 1fr;gap:0 2.5cqw;margin:.6cqw 0 0;padding-top:.8cqw;border-top:.25cqw solid #D8D0B8;font-size:2.45cqw;line-height:1.7}
+.sc-text dt{font-weight:700}.sc-text dd{margin:0}
+.sc-seat{text-align:center;color:#1D3C6E;font-weight:700;padding-top:.8cqw;line-height:1.3!important;border-top:.25cqw solid #D8D0B8;margin-top:auto!important}
+.sc-web{font-weight:600;letter-spacing:.04em}
+.sc-stamp{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-18deg);font-family:"IBM Plex Mono",monospace;font-size:7cqw;letter-spacing:.25em;text-transform:uppercase;color:rgba(200,16,46,.5);border:.6cqw solid rgba(200,16,46,.45);padding:.6cqw 3cqw;pointer-events:none}
+
+/* Instances */
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,20rem));gap:1rem}
+.seat{border:1px solid var(--line);border-radius:4px;padding:1rem;display:grid;gap:.2rem;background:var(--surface)}
+.seat .role{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.seat .who{color:var(--ink);font-family:var(--display);font-weight:600;font-size:1.15rem}
+
+/* Adhérer */
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:1rem}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:.8rem;align-items:start}
+.steps li::before{content:counter(s);font-family:var(--display);font-weight:700;font-size:1.1rem;color:var(--on-navy);background:var(--navy);width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center}
+.copybox{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.4rem}
+.copybox code{font-family:var(--mono);background:var(--navy-soft);padding:.35rem .6rem;border-radius:3px;user-select:all;word-break:break-all}
+.copybox button{font:inherit;font-size:.9rem;font-weight:600;padding:.35rem .8rem;border-radius:3px;border:1.5px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer}
+.copybox .ok{font-size:.85rem;color:var(--muted)}
+
+
+/* Formulaire d'adhésion */
+.fee{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.6rem;background:var(--navy-soft);border-radius:4px;padding:1rem 1.2rem;margin-bottom:1.8rem}
+.fee-amount{font-family:var(--display);font-size:2.2rem;font-weight:700;color:var(--navy);line-height:1}
+.fee-unit{margin-left:.4rem;color:var(--muted);font-weight:600}
+.fee p{flex:1 1 18rem;min-width:0}
+.join-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2.5rem;align-items:start}
+form{display:grid;gap:1.4rem;min-width:0}
+fieldset{border:1px solid var(--line);border-radius:4px;padding:1rem 1.1rem 1.2rem;margin:0;display:grid;gap:.9rem;background:var(--surface);min-width:0}
+legend{font-family:var(--display);font-weight:600;padding:0 .4rem;color:var(--ink)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+@media (max-width:560px){.row{grid-template-columns:minmax(0,1fr)}}
+.f{display:grid;gap:.3rem;min-width:0}
+label{font-weight:600;font-size:.92rem}
+input,select,textarea{font:inherit;font-size:1rem;padding:.55rem .65rem;border:1.5px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);width:100%;min-width:0}
+input[type=file]{padding:.4rem}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy)}
+input.bad,select.bad,textarea.bad{border-color:var(--red)}
+.hint{font-size:.85rem;color:var(--muted)}
+.sub{font-family:var(--display);font-weight:600;font-size:1.02rem;margin:.6rem 0 -.3rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.phone{display:grid;grid-template-columns:6.8rem minmax(0,1fr);gap:.5rem}
+.ac{position:relative}
+.ac-list{position:absolute;z-index:20;left:0;right:0;top:4.6rem;margin:0;padding:.25rem 0;list-style:none;background:var(--surface);border:1.5px solid var(--navy);border-radius:4px;box-shadow:0 8px 24px rgba(22,35,58,.15);max-height:16rem;overflow:auto}
+.ac-list li{padding:.5rem .7rem;cursor:pointer;font-size:.95rem}
+.ac-list li[aria-selected=true],.ac-list li:hover{background:var(--navy-soft)}
+.ac-list li.none{color:var(--muted);cursor:default}
+
+.checks .ck{display:grid;grid-template-columns:1.2rem minmax(0,1fr);gap:.6rem;font-weight:400;align-items:start}
+.checks input{width:1.1rem;height:1.1rem;margin-top:.2rem;padding:0}
+.err{color:var(--red);font-weight:600}
+.demo-note{font-size:.88rem;color:var(--muted);border-left:3px solid var(--red);padding-left:.7rem}
+.submit{border:0;cursor:pointer;justify-self:start}
+.done{border:1.5px solid var(--navy);border-radius:4px;padding:1rem 1.1rem;display:grid;gap:.4rem}
+.preview{position:sticky;top:calc(env(safe-area-inset-top,0px) + 5rem);display:grid;gap:1rem;min-width:0}
+.mcard{aspect-ratio:85.6/54;width:100%;max-width:26rem;background:#FAF8F2;border-radius:12px;overflow:hidden;display:grid;grid-template-rows:1fr auto;box-shadow:0 10px 30px rgba(22,35,58,.15);color:#16233A;container-type:inline-size}
+.mcard-body{display:grid;grid-template-columns:27% 1fr 24%;gap:4%;padding:5% 5% 2%;align-items:start}
+.mphoto{aspect-ratio:3/4;background:#E3E8F0 center/cover no-repeat;border:1px solid #333;display:grid;place-items:center;color:#7A869C;font-size:3cqw}
+.minfo{display:grid;gap:1.6cqw;min-width:0}
+.minfo strong{font-size:4.6cqw;line-height:1.1;word-break:break-word}
+.morg{font-size:3.1cqw;font-weight:700;line-height:1.15}
+.mrow{font-size:2.7cqw}
+.mrow em{font-style:normal;color:#55627A}
+.mlogo{width:100%;aspect-ratio:1;align-self:center}
+.mband{background:#1D3C6E;color:#fff;text-align:center;font-weight:700;letter-spacing:.15em;font-size:5cqw;padding:2.2cqw 0;border-bottom:3.5cqw solid #C8102E}
+.after{margin:0;padding-left:1.2rem;display:grid;gap:.3rem;color:var(--muted);font-size:.95rem}
+.sel{user-select:all;font-family:var(--mono);font-size:.85rem}
+@media (max-width:860px){.join-grid{grid-template-columns:minmax(0,1fr)}.preview{position:static;order:-1}}
+
+/* Pied */
+footer{padding-block:3rem;color:#DCE4F2;font-size:.92rem;position:relative;isolation:isolate;overflow:hidden;background:#16233A}
+footer::before{content:"";position:absolute;inset:0;background:url(footer.jpg) center 40%/cover no-repeat;z-index:-2}
+footer::after{content:"";position:absolute;inset:0;background:rgba(22,35,58,.68);z-index:-1}
+footer h3{color:#fff}
+footer a{color:#fff}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.5rem}
+footer h3{font-size:1rem;margin-bottom:.4rem}
+address{font-style:normal}
+
+@media (max-width:760px){
+  .hero .wrap,.two{grid-template-columns:minmax(0,1fr)}
+  .wire li{grid-template-columns:minmax(0,1fr);gap:.3rem}
+  nav.main ul{gap:.2rem .9rem}
+}
+.ugrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.ucard{display:flex;flex-direction:column;gap:.6rem;background:var(--navy);color:#fff;text-decoration:none;padding:1.6rem;border-radius:6px;border-top:4px solid var(--red);overflow:visible}
+.ucard:hover{background:#16284B}
+.ucard .ukind{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:#FFB3BD;margin:0}
+.ucard h3{color:#fff;font-size:clamp(1.2rem,2.2vw,1.5rem);line-height:1.25;margin:0}
+.ucard p{color:#DCE4F2;margin:0}
+.ucard .more{margin-top:auto;padding-top:.4rem;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.allnews{margin-top:1.4rem}
+.btn.ghost-dark{border:1px solid var(--navy);color:var(--navy);background:transparent}
+.btn.ghost-dark:hover{background:var(--navy);color:#fff}
+.cardblock{margin:0 0 2rem;padding-bottom:2rem;border-bottom:1px solid var(--line)}
+.cardtitle{margin-bottom:.6rem}
+@media (max-width:760px){.ugrid{grid-template-columns:minmax(0,1fr)}}
+.specimen-home .specimen{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;margin-top:1.6rem}
+.specimen-home .specimen .hint{grid-column:1/-1}
+@media (max-width:760px){.specimen-home .specimen{grid-template-columns:minmax(0,1fr)}}
+.docs{margin:.6rem 0 0;padding-left:1.2rem}.docs li{margin:.3rem 0}
+.conditions{margin-top:1.8rem;max-width:44rem}.conditions p{color:var(--muted)}
+
+.hright{display:none;align-items:center;gap:.7rem;margin-left:auto}
+.join-mini{display:inline-block;color:#fff!important;background:var(--red);padding:.45rem .9rem;border-radius:4px;font-weight:600;text-decoration:none}
+.join-mini:hover{background:#a50d26}
+.burger{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:#fff;cursor:pointer}
+.burger span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+header.top.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+header.top.open .burger span:nth-child(2){opacity:0}
+header.top.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+header.top.compact .hright{display:flex}
+header.top.compact nav.main{display:none}
+header.top.compact.open nav.main{display:block;position:absolute;top:100%;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(22,35,58,.12)}
+header.top.compact.open nav.main ul{flex-direction:column;gap:0;padding:.4rem clamp(1rem,4vw,2rem) 1rem;max-width:72rem;margin:0 auto}
+header.top.compact.open nav.main li a{display:block;padding:.75rem 0;border-bottom:1px solid var(--line);font-size:1.08rem}
+header.top.compact.open nav.main li a.join{display:none}
+header.top .wrap{flex-wrap:nowrap}
+.more-link{color:var(--red);font-weight:600;text-decoration:none}
+.more-link:hover{text-decoration:underline;text-underline-offset:4px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem;margin-top:1.4rem}
+.cta .btn{font-size:1.08rem;padding:.8rem 1.6rem}
+.gleizes{display:block;background:#16233A;color:#fff;text-decoration:none;border-bottom:4px solid var(--red)}
+.gleizes .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.4rem;padding-block:1rem}
+.gleizes strong{font-family:var(--display);font-size:clamp(1.2rem,2.4vw,1.5rem);text-transform:uppercase;letter-spacing:.02em}
+.gleizes span{color:#DCE4F2}.gleizes b{color:#fff}
+.gleizes .more-link{color:#FF8A99;margin-left:auto}
+.gleizes:hover strong{text-decoration:underline;text-underline-offset:5px}
+
+/* présentation homogène des liens de lecture : encadré */
+.more-link,.missions .more,.ucard .more,.btn.ghost-dark{display:inline-block;align-self:flex-start;border:1.5px solid currentColor;border-radius:4px;padding:.5rem 1rem;font-weight:600;font-size:.95rem;text-decoration:none;background:transparent;line-height:1.2}
+.more-link,.missions .more,.btn.ghost-dark{color:var(--navy)}
+.more-link:hover,.missions a.mcard:hover .more,.btn.ghost-dark:hover{background:var(--navy);color:#fff;text-decoration:none}
+.ucard .more,.gleizes .more-link{color:#fff}
+.ucard:hover .more,.gleizes:hover .more-link{background:#fff;color:var(--navy)}
+.wire p a.wl::after{content:none}
+.wire .lire{margin-top:.7rem}
+</style>
+<svg aria-hidden="true" height="0" style="position:absolute" width="0">
+<symbol id="logo" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="#FFFFFF" r="46" stroke="#1D3C6E" stroke-width="3"></circle>
+<circle cx="50" cy="50" fill="none" r="41" stroke="#1D3C6E" stroke-width="0.8"></circle>
+<text fill="#1D3C6E" font-family="Newsreader, Georgia, serif" font-size="27" font-weight="600" letter-spacing="1" text-anchor="middle" x="50" y="52">SUJ</text>
+<line stroke="#1D3C6E" stroke-width="0.9" x1="27" x2="39" y1="70" y2="70"></line>
+<line stroke="#1D3C6E" stroke-width="0.9" x1="61" x2="73" y1="70" y2="70"></line>
+<rect fill="#DA291C" height="18" width="18" x="41" y="61"></rect>
+<rect fill="#FFFFFF" height="11.25" width="3.375" x="48.3125" y="64.375"></rect>
+<rect fill="#FFFFFF" height="3.375" width="11.25" x="44.375" y="68.3125"></rect>
+</symbol>
+</svg>
+<header class="top">
+<div class="wrap">
+<a aria-label="Inicio" class="brand" href="#accueil">
+<svg aria-label="Logo de la Société unie des journalistes" role="img"><use href="#logo"></use></svg>
+<span>Société unie<br/>des journalistes</span>
+</a>
+<nav aria-label="Navegación principal" class="main">
+<ul>
+<li><a href="#une">Portada</a></li>
+<li><a href="#missions">Misiones</a></li>
+<li><a href="#actualites">Actualidad</a></li>
+<li><a href="#syndicat">¿Quiénes somos?</a></li>
+<li><a href="#instances">Junta directiva</a></li>
+<li><a href="espace-membres-es.html">Área de miembros</a></li>
+<li><a class="join" href="#adherer">Afiliarse</a></li>
+</ul>
+</nav>
+<div class="hright">
+<a class="join-mini" href="#adherer">Afiliarse</a>
+      <details class="lang"><summary aria-label="Idioma : Español" title="Idioma"><svg viewBox="0 0 3 2" width="24" height="16" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg><i aria-hidden="true"></i></summary><div class="lang-menu" role="menu"><a href="index.html" hreflang="fr" lang="fr"><svg viewBox="0 0 3 2" width="24" height="16" aria-hidden="true"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg><span>Français</span></a><a href="index-en.html" hreflang="en" lang="en"><svg viewBox="0 0 60 30" width="24" height="16" preserveAspectRatio="none" aria-hidden="true"><clipPath id="uks"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukt"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uks)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>English</span></a><a href="index-de.html" hreflang="de" lang="de"><svg viewBox="0 0 5 3" width="24" height="16" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>Deutsch</span></a></div></details>
+<button aria-expanded="false" aria-label="Menú" class="burger" type="button"><span></span><span></span><span></span></button>
+</div>
+</div>
+</header>
+<main id="accueil">
+<div class="hero">
+<div class="wrap">
+<div>
+<p class="eyebrow">Red de profesionales de confianza</p>
+<h1>Defender a quienes informan.</h1>
+<p class="lead">La Société unie des journalistes es una red de profesionales de confianza. Reporteros, reporteros gráficos de vídeo, periodistas a la pieza y redactores, asalariados o independientes, entran en ella cooptados por sus colegas, que responden por ellos. Juntos protegen su oficio, su seguridad y su independencia.</p>
+<div class="actions"><a class="btn primary" href="#adherer">Afiliarse</a> <a class="btn ghost" href="#syndicat">¿Quiénes somos?</a></div>
+</div>
+</div>
+</div>
+<a class="gleizes" href="actu-gleizes-es.html">
+<div class="wrap">
+<strong>Liberad a Christophe Gleizes</strong>
+<span>Periodista, encarcelado en Argelia desde hace <b id="gz-j">más de 500</b> días</span>
+<span class="more-link">Seguir leyendo →</span>
+</div>
+</a>
+<section class="block une" id="une">
+<div class="wrap">
+<div class="sec-head">
+<h2>Portada</h2>
+</div>
+<div class="ugrid">
+<a class="ucard" href="actu-communique-entrave-tribunal-es.html">
+<p class="ukind">Comunicado · Libertad de informar · <time datetime="2026-12-08">08.12.2026</time></p>
+<h3>Un miembro de la Société, impedido de grabar ante el tribunal de París</h3>
+<p>Los organizadores de una concentración de apoyo a Omar Alsoumi le exigieron identificarse y después taparon su cámara con banderas: la Société denuncia un obstáculo a la libertad de informar.</p>
+<span class="more">Seguir leyendo →</span>
+</a>
+<a class="ucard" href="actu-communique-bfmtv-es.html">
+<p class="ukind">Comunicado · <time datetime="2026-12-08">08.12.2026</time></p>
+<h3>Violencia contra equipos de BFMTV: la Société la condena</h3>
+<p>Tras las agresiones de Lyon, el 14 de noviembre, y de Nantes, el 21 de noviembre, la Société pide que se persiga a los autores y que se garantice la seguridad de los reporteros.</p>
+<span class="more">Seguir leyendo →</span>
+</a>
+</div>
+</div>
+</section>
+<section class="block" id="missions">
+<div class="wrap">
+<div class="sec-head">
+<h2>Misiones</h2>
+</div>
+<div class="missions">
+<article><a class="mcard" href="mission-defense-juridique-es.html"><h3>Defensa jurídica</h3><p>Asesoramiento y acompañamiento en caso de litigio con un empleador, de procedimiento por difamación o de vulneración del secreto de las fuentes. El servicio jurídico corre a cargo de la letrada Virginie Feuz, abogada del colegio de Draguignan.</p><span class="more">Ver los servicios →</span></a></article>
+<article><a class="mcard" href="mission-securite-es.html"><h3>Seguridad sobre el terreno</h3><p>Alertas compartidas, contactos de emergencia, preparación de viajes a zonas sensibles, puesta en contacto con productores locales (fixers) y contactos sobre el terreno, consejos de seguridad, brazalete de prensa y carné de miembro.</p><span class="more">Ver los servicios →</span></a></article>
+<article><a class="mcard" href="mission-pigistes-es.html"><h3>Periodistas a la pieza e independientes</h3><p>Tarifas de referencia, modelos de facturas y de contratos, ayuda para cobrar las cantidades adeudadas.</p><span class="more">Ver los servicios →</span></a></article>
+</div>
+<p class="allnews"><a class="btn ghost-dark" href="services-es.html">Ver todos los servicios →</a></p>
+</div>
+</section>
+<section class="block" id="actualites">
+<div class="wrap">
+<div class="sec-head">
+<h2>Actualidad de la profesión</h2>
+</div>
+<ul class="wire">
+<li>
+<time datetime="2026-12-08">08.12.2026</time>
+<div>
+<p class="kind">Escuelas · Suiza</p>
+<h3><a class="wl" href="actu-ajm-neuchatel.html">Neuchâtel: el máster de periodismo admite candidaturas hasta el 30 de abril</a></h3>
+<p><a class="wl" href="actu-ajm-neuchatel.html">La Academia de Periodismo y Medios forma en dos años a los periodistas de la Suiza francófona, en colaboración con el Centro de Formación en Periodismo y Medios.</a></p>
+<p class="lire"><a class="more-link" href="actu-ajm-neuchatel.html">Seguir leyendo →</a></p>
+</div>
+</li>
+<li>
+<time datetime="2026-11-27">27.11.2026</time>
+<div>
+<p class="kind">Escuelas · Bélgica</p>
+<h3><a class="wl" href="actu-ihecs-albert-londres.html">Los galardonados con el premio Albert-Londres 2026, recibidos en el IHECS</a></h3>
+<p><a class="wl" href="actu-ihecs-albert-londres.html">Los tres galardonados de 2026 se reunieron con los estudiantes del máster de Prensa e Información del Instituto de Altos Estudios de Comunicación Social, en Bruselas, para hablar de su trayectoria y de su trabajo sobre el terreno.</a></p>
+<p class="lire"><a class="more-link" href="actu-ihecs-albert-londres.html">Seguir leyendo →</a></p>
+</div>
+</li>
+<li>
+<time datetime="2026-11-26">26.11.2026</time>
+<div>
+<p class="kind">Investigación · Francia</p>
+<h3><a class="wl" href="actu-ger-journalismes-metz.html">Los investigadores en periodismo, reunidos en Metz</a></h3>
+<p><a class="wl" href="actu-ger-journalismes-metz.html">El Grupo de Estudios e Investigación sobre Periodismo celebra sus segundos Encuentros los días 26 y 27 de noviembre en Metz. Entre los temas elegidos: la dependencia de la información respecto de las plataformas, la ética y la deontología de los periodistas.</a></p>
+<p class="lire"><a class="more-link" href="actu-ger-journalismes-metz.html">Seguir leyendo →</a></p>
+</div>
+</li>
+</ul>
+<p class="allnews"><a class="btn ghost-dark" href="actualites.html">Toda la actualidad →</a></p>
+</div>
+</section>
+<section class="block" id="adherer">
+<div class="wrap">
+<div class="sec-head">
+<h2>Afiliarse</h2>
+</div>
+<div class="fee">
+<div><span class="fee-amount">10 francos suizos</span><span class="fee-unit">al año, abonados por dos años (20 francos suizos), en francos suizos o en euros</span></div>
+<p>La cuota incluye el carné de miembro, impreso a su nombre y válido durante dos años a partir de la validación de su afiliación.</p>
+</div>
+<div class="specimen-home">
+<div aria-label="Modelo del carné de miembro, anverso y reverso, titular ficticio" class="specimen">
+<div class="sc sc-recto">
+<div class="sc-body">
+<div class="sc-photo"><img alt="" height="480" src="specimen.jpg" width="360"/></div>
+<div class="sc-id">
+<strong class="sc-name">Camille MARTIN</strong>
+<span class="sc-org">Société unie<br/>des journalistes</span>
+<span class="sc-sig-l">Signature</span>
+<span class="sc-sig">C. Martin</span>
+<span class="sc-kv"><em>Validité :</em><b>31/12/2028</b></span>
+<span class="sc-kv"><em>N° de carte :</em><b>SUJ-1172XX</b></span>
+</div>
+<svg aria-hidden="true" class="sc-logo"><use href="#logo"></use></svg>
+</div>
+<div class="sc-band">PRESSE · PRESS</div>
+<span class="sc-stamp">Spécimen</span>
+</div>
+<div class="sc sc-verso">
+<div class="sc-head">SOCIÉTÉ UNIE DES JOURNALISTES</div>
+<div class="sc-text">
+<p class="fr">Le titulaire de cette carte est membre de la Société unie des journalistes. Les autorités sont priées de lui faciliter l'exercice de sa profession.</p>
+<p>The holder is a member of the Société unie des journalistes. Authorities are kindly requested to assist the holder in his work.</p>
+<p>Se ruega a las autoridades facilitar el trabajo del titular.</p>
+<dl>
+<dt>Nationalité :</dt><dd>Française</dd>
+<dt>Né(e) le :</dt><dd>16/01/1985 à Lyon (Rhône)</dd>
+<dt>Domicile :</dt><dd>10, rue de l'Imprimerie, 75001 Paris, France</dd>
+<dt>Contact d'urgence :</dt><dd>+33 6 69 42 41 XX</dd>
+</dl>
+<p class="sc-seat">Siège SUJ : 1, rue du Pré-de-la-Bichette — 1201 Genève — Suisse<br/><span class="sc-web">www.suj-presse.ch</span></p>
+</div>
+<span class="sc-stamp">Spécimen</span>
+</div>
+<p class="hint">Modelo: titular y datos ficticios.</p>
+</div>
+</div>
+<div class="conditions">
+<h3 class="cardtitle">Requisitos</h3>
+<p>La afiliación está abierta a los periodistas cooptados que ejercen respetando las normas de profesionalidad y de deontología, asalariados o independientes, en Suiza, Francia, Bélgica o cualquier otro país. Se hace por padrinazgo: al menos tres miembros de la Société deben confirmar que responden por usted.</p>
+</div>
+<p class="cta"><a class="btn primary" href="adhesion-es.html#formulaire">Afiliarse</a><a class="more-link" href="adhesion-es.html">Más información →</a></p>
+</div>
+</section>
+<section class="block" id="syndicat">
+<div class="wrap">
+<div class="prose">
+<h2>¿Quiénes somos?</h2>
+<p>La Société unie des journalistes es una red de profesionales de confianza, nacida de un grupo de intercambio creado en 2018 entre periodistas. Varios centenares de colegas comparten en ella información de seguridad, contactos, consejos jurídicos y ofertas de trabajo.</p>
+<p>Es <strong>unida</strong>: abierta a todos los periodistas, sea cual sea su estatus, su medio, su soporte o su sensibilidad, siempre que respeten la deontología de la profesión, tal como la fija la Declaración de deberes y derechos de los periodistas adoptada en Múnich en 1971.</p>
+<p><a class="more-link" href="la-societe-es.html">Más información →</a></p>
+</div>
+</div>
+</section>
+<section class="block" id="instances">
+<div class="wrap">
+<div class="sec-head">
+<h2>Junta directiva</h2>
+<p>La junta directiva dirige la Société.</p>
+</div>
+<div class="board">
+<div class="seat"><span class="role">Presidencia</span><span class="who">Vincent Kelner</span></div>
+<div class="seat"><span class="role">Vicepresidencia</span><span class="who">Olivier Azpitarte</span></div>
+<div class="seat"><span class="role">Secretaría general</span><span class="who">Djaffer Aït Aoudia</span></div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<div>
+<h3>Sede</h3>
+<address>Société unie des journalistes<br/>1, rue du Pré-de-la-Bichette<br/>1201 Ginebra, Suiza</address>
+</div>
+<div>
+<h3>Contacto</h3>
+<p>contact@suj-presse.ch</p>
+</div>
+<div>
+<h3>Carta</h3>
+<p><a href="charte-es.html">Carta de la Société</a></p>
+</div>
+<div>
+<h3>Información legal</h3>
+<p><a href="mentions-legales-es.html">Aviso legal</a><br/><a href="confidentialite-es.html">Política de privacidad</a></p>
+</div>
+</div>
+</footer>
+<script>
+(function(){var h=document.querySelector('header.top'),b=h&&h.querySelector('.burger');if(!b)return;
+function over(){if(h.classList.contains('compact')){h.classList.remove('compact');var r=h.querySelector('.wrap').offsetHeight>90;h.classList.add('compact');return r;}return h.querySelector('.wrap').offsetHeight>90;}
+function u(){var c=window.scrollY>40||window.innerWidth<1000||over();h.classList.toggle('compact',c);if(!c){h.classList.remove('open');b.setAttribute('aria-expanded','false');}}
+window.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);u();
+b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});
+h.querySelectorAll('nav.main a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');b.setAttribute('aria-expanded','false');});});
+})();
+</script>
+<script>(function(){var d=Math.floor((Date.now()-Date.UTC(2025,5,29))/864e5);var x=document.getElementById('gz-j');if(x&&d>500)x.textContent=d;})();</script>
+<script>document.addEventListener("click",function(e){document.querySelectorAll("details.lang[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open");});});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang[open]").forEach(function(d){d.removeAttribute("open");});});</script></body>
+</html>
