@@ -288,4 +288,19 @@
 <xhtml:link rel="alternate" hreflang="en" href="https://suj-presse.ch/mission-solidarite-en.html"/>
 <xhtml:link rel="alternate" hreflang="fr" href="https://suj-presse.ch/mission-solidarite.html"/>
 </url>
+<url><loc>https://suj-presse.ch/services-de.html</loc><lastmod>2026-12-09</lastmod>
+<xhtml:link rel="alternate" hreflang="de" href="https://suj-presse.ch/services-de.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://suj-presse.ch/services-en.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://suj-presse.ch/services.html"/>
+</url>
+<url><loc>https://suj-presse.ch/services-en.html</loc><lastmod>2026-12-09</lastmod>
+<xhtml:link rel="alternate" hreflang="de" href="https://suj-presse.ch/services-de.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://suj-presse.ch/services-en.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://suj-presse.ch/services.html"/>
+</url>
+<url><loc>https://suj-presse.ch/services.html</loc><lastmod>2026-12-09</lastmod>
+<xhtml:link rel="alternate" hreflang="de" href="https://suj-presse.ch/services-de.html"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://suj-presse.ch/services-en.html"/>
+<xhtml:link rel="alternate" hreflang="fr" href="https://suj-presse.ch/services.html"/>
+</url>
 </urlset>
