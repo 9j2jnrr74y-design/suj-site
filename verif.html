@@ -61,10 +61,9 @@ header>details.lang{position:absolute;right:1rem;top:50%;transform:translateY(-5
     <div class="wrap" style="max-width:36rem">
       <p class="kicker">Carte de sociétaire · Membership card</p>
       <h1 style="font-size:2rem;margin:.2rem 0 1rem">Vérifier une carte</h1>
-      <p>Saisissez le numéro et le code de vérification imprimés au verso de la carte, ou scannez son code QR.<br><span style="color:#6B7A90">Enter the card number and the verification code printed on the back, or scan its QR code.</span></p>
+      <p>Scannez le code QR au verso de la carte, ou saisissez le numéro de carte.<br><span style="color:#6B7A90">Scan the QR code on the back of the card, or enter the card number.</span></p>
       <form id="vf" class="ebox" novalidate style="margin-top:1.2rem">
         <div class="f"><label for="vn">N° de carte · Card number</label><input id="vn" autocomplete="off" required></div>
-        <div class="f"><label for="vc">Code de vérification · Verification code</label><input id="vc" autocomplete="off" maxlength="8" style="text-transform:uppercase" required></div>
         <button class="btn primary" type="submit" style="border:0;cursor:pointer;width:100%">Vérifier · Verify</button>
       </form>
       <div id="vr" class="ebox" hidden style="margin-top:1.2rem;font-size:1.1rem"></div>
@@ -78,14 +77,14 @@ var API='https://script.google.com/macros/s/AKfycbzvDI6yuaWSI1uQ-XBpg7DDcE1FzAHm
 var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.search);
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function show(h,ok){var r=$('vr');r.innerHTML=h;r.hidden=false;r.style.borderLeft='6px solid '+(ok?'#1E7B45':'#C8102E');}
-function verif(n,c){show('Vérification en cours… · Checking…',true);
- fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'verifierCarte',n:n,c:c})}).then(function(r){return r.json()}).then(function(r){
-  if(!r||!r.trouvee){show('<strong>Carte inconnue.</strong> Le numéro ou le code ne correspond à aucune carte.<br><span style="color:#6B7A90">Unknown card: the number or the code does not match any card.</span>',false);return;}
+function verif(n){show('Vérification en cours… · Checking…',true);
+ fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'verifierCarte',n:n})}).then(function(r){return r.json()}).then(function(r){
+  if(!r||!r.trouvee){show('<strong>Carte inconnue.</strong> Ce numéro ne correspond à aucune carte.<br><span style="color:#6B7A90">Unknown card: this number does not match any card.</span>',false);return;}
   if(r.valide){show('<strong style="color:#1E7B45">✓ Carte valide · Valid card</strong><br>'+esc(r.nom)+'<br>N° '+esc(r.numero)+(r.jusqua?'<br>Valable jusqu\'au · Valid until '+esc(r.jusqua):'')+'<br><span style="font-size:.95rem;color:#6B7A90">Vérifiez que le nom correspond à la pièce d\'identité du titulaire. · Check that the name matches the holder\'s ID.</span>',true);}
   else show('<strong style="color:#C8102E">Carte non valide · Card not valid</strong><br>'+esc(r.nom)+' · N° '+esc(r.numero)+'<br><span style="color:#6B7A90">Cette carte a expiré ou n\'est plus active. · This card has expired or is no longer active.</span>',false);
  }).catch(function(){show('Vérification impossible pour le moment. · Verification unavailable, please try again.',false)});}
-$('vf').onsubmit=function(e){e.preventDefault();var n=$('vn').value.trim(),c=$('vc').value.trim().toUpperCase();if(n&&c)verif(n,c);};
-if(q.get('n')&&q.get('c')){$('vn').value=q.get('n');$('vc').value=q.get('c');verif(q.get('n'),q.get('c'));}
+$('vf').onsubmit=function(e){e.preventDefault();var n=$('vn').value.trim();if(n)verif(n);};
+if(q.get('n')){$('vn').value=q.get('n');verif(q.get('n'));}
 })();
 </script>
 </body>
