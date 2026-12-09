@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://suj-presse.ch/sitemap.xml
