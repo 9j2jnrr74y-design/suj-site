@@ -355,20 +355,33 @@ header.top .wrap{flex-wrap:nowrap}
 #b-lignes{padding-left:1.2rem}#b-lignes button{margin-left:.6rem;font:inherit;font-size:.85rem;border:0;background:none;color:var(--red);cursor:pointer}
 #ren-choix .btn{margin-right:.6rem;margin-top:.4rem}
 @media (max-width:600px){.bform{grid-template-columns:minmax(0,1fr)}}
+.lbox{max-width:28rem}.lbox .f input{width:100%}.l-oubli{text-align:right;margin:.2rem 0 1rem;font-size:.95rem}.l-oubli a{color:#1D3C6E}
+.l-plein{width:100%;border:0;cursor:pointer;font-size:1.05rem;padding:.85rem}
+.l-ou{display:flex;align-items:center;gap:.8rem;color:#6B7A90;margin:1.4rem 0}.l-ou::before,.l-ou::after{content:"";flex:1;border-top:1px solid #dde3ec}
+.l-social{display:block;width:100%;margin:0 0 .7rem;padding:.85rem;border:0;border-radius:6px;background:#EEF1F6;color:#16233A;font:inherit;font-weight:700;font-size:1.02rem;cursor:pointer}.l-social:hover{background:#E1E6EE}.l-social:disabled{opacity:.6;cursor:wait}
+.l-new{text-align:center;color:#6B7A90;margin-top:1.6rem;line-height:1.7}.l-new a{color:#C8102E;font-weight:700}
 </style>
 <main>
 <section class="block" id="espace">
 <div class="wrap">
 <p><a href="index-de.html">← Startseite</a></p>
 <div class="sec-head"><h2>Mitgliederbereich</h2></div>
-<div class="ebox" hidden="" id="v-connexion">
+<div class="ebox lbox" hidden="" id="v-connexion">
 <form id="f-connexion" novalidate="">
 <div class="f"><label for="c-email">E-Mail-Adresse</label><input autocomplete="username" id="c-email" required="" type="email"/></div>
 <div class="f"><label for="c-mdp">Passwort</label><input autocomplete="current-password" id="c-mdp" required="" type="password"/></div>
-<button class="btn primary" type="submit">Anmelden</button>
+<p class="l-oubli"><a href="#" id="go-lien">Erste Anmeldung oder Passwort vergessen?</a></p>
+<button class="btn primary l-plein" type="submit">Anmelden</button>
 <p class="emsg" hidden="" role="alert"></p>
 </form>
-<p class="eswitch"><a href="#" id="go-lien">Erste Anmeldung oder Passwort vergessen?</a></p>
+<p class="l-ou"><span>oder</span></p>
+<div id="f-social">
+<button class="l-social" id="c-google" type="button">Mit Google anmelden</button>
+<button class="l-social" hidden="" id="c-facebook" type="button">Mit Facebook anmelden</button>
+<button class="l-social" hidden="" id="c-apple" type="button">Mit Apple anmelden</button>
+<p class="emsg" hidden="" role="alert"></p>
+</div>
+<p class="l-new">Sie entdecken die Société?<br/><a href="adhesion-de.html">Dem Netzwerk beitreten</a></p>
 </div>
 <div class="ebox" hidden="" id="v-lien">
 <p>Geben Sie die E-Mail-Adresse an, die Sie beim Beitritt angegeben haben. Sie erhalten einen Link, um Ihr Passwort zu wählen.</p>
@@ -493,6 +506,13 @@ var lien=new URLSearchParams(location.search).get('lien');
 if(lien){history.replaceState(null,'',location.pathname);show('v-definir');}
 else if(read('suj_j')){api({action:'contenu',jeton:read('suj_j')}).then(function(r){if(r.ok)entrer(r);else{store('suj_j',null);show('v-connexion');}}).catch(function(){show('v-connexion')});}
 else show('v-connexion');
+var GID='214757946642-k9tb3natu80id9ea61r5odsf1rcvhaie.apps.googleusercontent.com';
+function gload(cb){if(window.google&&google.accounts&&google.accounts.oauth2)return cb();var x=document.createElement('script');x.src='https://accounts.google.com/gsi/client';x.async=true;x.onload=cb;x.onerror=function(){gerr()};document.head.appendChild(x);}
+function gerr(m){var f=$('f-social');$('c-google').disabled=false;msg(f,m||'Anmeldung mit Google nicht möglich. Bitte erneut versuchen.');}
+$('c-google').onclick=function(){var b=this,f=$('f-social');msg(f,'');b.disabled=true;
+ gload(function(){try{google.accounts.oauth2.initTokenClient({client_id:GID,scope:'openid email',prompt:'select_account',
+  callback:function(t){if(!t||!t.access_token){gerr();return;}api({action:'google',jeton_google:t.access_token}).then(function(r){b.disabled=false;try{google.accounts.oauth2.revoke(t.access_token)}catch(e){}if(r.ok)entrer(r);else msg(f,r.message);}).catch(function(){gerr()});},
+  error_callback:function(){b.disabled=false;}}).requestAccessToken();}catch(e){gerr()}});};
 $('go-lien').onclick=function(e){e.preventDefault();$('l-email').value=$('c-email').value;show('v-lien');};
 $('go-connexion').onclick=function(e){e.preventDefault();show('v-connexion');};
 $('go-sortie').onclick=function(e){e.preventDefault();api({action:'deconnexion',jeton:read('suj_j')});store('suj_j',null);$('m-contenu').innerHTML='';show('v-connexion');};
@@ -515,5 +535,5 @@ b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttr
 h.querySelectorAll('nav.main a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');b.setAttribute('aria-expanded','false');});});
 })();
 </script>
-<script>document.addEventListener("click",function(e){document.querySelectorAll("details.lang[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open");});});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang[open]").forEach(function(d){d.removeAttribute("open");});});</script></body>
+<!--ck--><div aria-label="Cookies" class="ck" hidden="" id="ck" role="region"><p class="ck-h">Unsere vertrauenswürdigen Cookies: keine.</p><p class="ck-t">Diese Website setzt keine Cookies, misst keine Reichweite und zeigt keine Werbung. Nur Google oder Facebook können Cookies setzen, wenn Sie sich über sie anmelden.</p><p class="ck-l"><a href="confidentialite-de.html">Datenschutzerklärung</a></p><button class="ck-b" id="ck-b" type="button">Verstanden</button></div><style>.ck{position:fixed;left:1rem;bottom:1rem;z-index:80;max-width:24rem;background:#fff;border:1px solid #dde3ec;border-radius:8px;box-shadow:0 12px 32px rgba(22,35,58,.18);padding:1.1rem 1.2rem 1rem;font-size:.92rem;color:#44546E}.ck-h{font-weight:700;color:#16233A;font-size:1.02rem;margin:0 0 .35rem}.ck-t{margin:0 0 .4rem;line-height:1.45}.ck-l{margin:0 0 .8rem}.ck-l a{color:#1D3C6E}.ck-b{font:inherit;font-weight:700;width:100%;padding:.65rem;border:0;border-radius:4px;background:#1D3C6E;color:#fff;cursor:pointer}@media(max-width:480px){.ck{left:.5rem;right:.5rem;bottom:.5rem;max-width:none}}</style><script>(function(){var k="suj_cookies_vu",d=document.getElementById("ck");try{if(localStorage.getItem(k))return;}catch(e){}d.hidden=false;document.getElementById("ck-b").onclick=function(){d.hidden=true;try{localStorage.setItem(k,"1")}catch(e){}};})();</script><!--/ck--><script>document.addEventListener("click",function(e){document.querySelectorAll("details.lang[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open");});});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang[open]").forEach(function(d){d.removeAttribute("open");});});</script></body>
 </html>
