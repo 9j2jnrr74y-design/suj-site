@@ -6,11 +6,11 @@
   var L = (document.documentElement.lang || 'fr').slice(0, 2);
   var TT = {
     fr: { g: 'Chercher dans mes contacts Google', f: 'Chercher parmi mes amis Facebook', w: 'Recherche en cours…',
-      none: 'Aucun membre de la Société parmi ces contacts. Ajoutez vos parrains à la main ci-dessous.',
-      found: function (n) { return n + (n > 1 ? ' membres de la Société figurent' : ' membre de la Société figure') + ' parmi vos contacts. Cochez ceux qui vous connaissent assez pour se porter garants.'; },
+      none: 'Aucun sociétaire parmi ces contacts. Ajoutez vos parrains à la main ci-dessous.',
+      found: function (n) { return n + (n > 1 ? ' sociétaires figurent' : ' sociétaire figure') + ' parmi vos contacts. Cochez ceux qui vous connaissent assez pour se porter garants.'; },
       err: 'La recherche n\'a pas abouti. Réessayez, ou ajoutez vos parrains à la main.', manual: 'Ajouter un parrain à la main',
       nom: 'Nom et prénom', mail: 'Adresse électronique', del: 'Retirer', count: function (n) { return n + ' parrain' + (n > 1 ? 's' : '') + ' choisi' + (n > 1 ? 's' : '') + ' (3 minimum)'; },
-      priv: 'Vos contacts restent dans votre navigateur : seules des empreintes chiffrées sont comparées à la liste des membres, et rien n\'est conservé.' },
+      priv: 'Vos contacts restent dans votre navigateur : seules des empreintes chiffrées sont comparées à la liste des sociétaires, et rien n\'est conservé.' },
     en: { g: 'Search my Google contacts', f: 'Search my Facebook friends', w: 'Searching…',
       none: 'No member of the Société among these contacts. Add your sponsors by hand below.',
       found: function (n) { return n + (n > 1 ? ' members of the Société are' : ' member of the Société is') + ' among your contacts. Tick those who know you well enough to vouch for you.'; },
