@@ -494,26 +494,6 @@ header.top .wrap{flex-wrap:nowrap}
     </div>
   </section>
 </main>
-<footer>
-  <div class="wrap">
-    <div>
-      <h3>Siège</h3>
-      <address>Société unie des journalistes<br>1, rue du Pré-de-la-Bichette<br>1201 Genève, Suisse</address>
-    </div>
-    <div>
-      <h3>Contact</h3>
-      <p>contact@suj-presse.ch</p>
-    </div>
-    <div>
-      <h3>Charte</h3>
-      <p><a href="charte.html">Charte de la Société</a></p>
-    </div>
-    <div>
-      <h3>Informations légales</h3>
-      <p><a href="mentions-legales.html">Mentions légales</a><br><a href="confidentialite.html">Politique de confidentialité</a></p>
-    </div>
-  </div>
-</footer>
 
 <script>
 (function(){var h=document.querySelector('header.top'),b=h&&h.querySelector('.burger');if(!b)return;
@@ -524,5 +504,24 @@ b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttr
 h.querySelectorAll('nav.main a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');b.setAttribute('aria-expanded','false');});});
 })();
 </script>
-<!--ck--><div class="sujck" id="ck" role="region" aria-label="Cookies" hidden><p class="ck-h">Nos cookies de confiance : aucun.</p><p class="ck-t">Ce site ne dépose aucun cookie, ne mesure pas votre audience et n'affiche aucune publicité. Seuls Google ou Facebook peuvent en déposer, si vous choisissez de vous connecter avec eux.</p><p class="ck-l"><a href="confidentialite.html">Politique de confidentialité</a></p><button type="button" class="ck-b" id="ck-b">Compris</button></div><style>.sujck{position:fixed;left:1rem;bottom:1rem;z-index:80;max-width:24rem;background:#fff;border:1px solid #dde3ec;border-radius:8px;box-shadow:0 12px 32px rgba(22,35,58,.18);padding:1.1rem 1.2rem 1rem;font-size:.92rem;color:#44546E}.ck-h{font-weight:700;color:#16233A;font-size:1.02rem;margin:0 0 .35rem}.ck-t{margin:0 0 .4rem;line-height:1.45}.ck-l{margin:0 0 .8rem}.ck-l a{color:#1D3C6E}.ck-b{font:inherit;font-weight:700;width:100%;padding:.65rem;border:0;border-radius:4px;background:#1D3C6E;color:#fff;cursor:pointer}@media(max-width:480px){.sujck{left:.5rem;right:.5rem;bottom:.5rem;max-width:none}}</style><script>(function(){var k="suj_cookies_vu",d=document.getElementById("ck");try{if(localStorage.getItem(k))return;}catch(e){}d.hidden=false;document.getElementById("ck-b").onclick=function(){d.hidden=true;try{localStorage.setItem(k,"1")}catch(e){}};})();</script><!--/ck--></body>
+<!--pied--><footer class="pied"><div class="pw"><div class="pg"><div class="pm"><a class="wm" href="index.html"><img src="favicon.svg" alt="" width="52" height="52"><span>Société unie<br>des journalistes</span></a><p>Le réseau est ouvert aux journalistes cooptés.</p></div><div><h2>Besoin d'aide ?</h2><ul><li><a href="faq.html#trois-parrains">Comment trouver trois parrains</a></li><li><a href="faq.html#parrain">Qu'est-ce qu'un parrain ?</a></li><li><a href="faq.html#carte">La carte de sociétaire</a></li><li><a href="verif.html">Vérifier une carte</a></li><li><a href="faq.html">Autres questions fréquentes</a></li></ul></div><div><h2>Informations légales</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="charte.html">Conditions générales d'utilisation</a></li><li><a href="confidentialite.html">Politique de confidentialité</a></li><li><a href="confidentialite.html#cookies">Cookies</a></li></ul></div></div><div class="pb"><p class="rs" id="reseaux"></p><p>© 2026 Société unie des journalistes · Genève</p></div></div></footer><style id="pied-css">
+body{background:#FBF8F3!important}
+footer.pied::before,footer.pied::after{content:none!important;display:none!important}
+footer.pied{background:#0E1A2E!important;color:#C9D3E3;font-family:"Inter",system-ui,sans-serif;font-size:.95rem;line-height:1.6;padding:3.2rem 0 0;margin-top:0}
+footer.pied .pw{max-width:68rem;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+footer.pied .pg{display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr;gap:2.2rem 2rem}
+footer.pied .pm a.wm{display:flex;align-items:center;gap:.8rem;color:#fff;text-decoration:none;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:1.45rem;line-height:1.1}
+footer.pied .pm img{width:52px;height:52px;flex:none}
+footer.pied .pm p{margin:.9rem 0 0;color:#AEBBD0;max-width:20rem}
+footer.pied h2{font-family:"Inter",system-ui,sans-serif;color:#fff;font-size:1.02rem;font-weight:700;margin:0 0 .8rem;letter-spacing:0}
+footer.pied ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+footer.pied a{color:#E6ECF5;text-decoration:none}
+footer.pied a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+footer.pied .pb{border-top:1px solid rgba(255,255,255,.14);margin-top:2.6rem;padding:1.4rem 0 1.8rem;text-align:center;font-size:.85rem;color:#8E9BB2}
+footer.pied .pb p{margin:.3rem 0}
+footer.pied .rs{display:flex;justify-content:center;gap:1.4rem;margin-bottom:.9rem}
+footer.pied .rs a{display:inline-flex}footer.pied .rs svg{width:26px;height:26px;fill:#fff}
+@media(max-width:860px){footer.pied .pg{grid-template-columns:1fr 1fr}footer.pied .pm{grid-column:1/-1}}
+@media(max-width:520px){footer.pied .pg{grid-template-columns:1fr}footer.pied{font-size:1rem}}
+</style><!--/pied--><!--ck--><div class="sujck" id="ck" role="region" aria-label="Cookies" hidden><p class="ck-h">Nos cookies de confiance : aucun.</p><p class="ck-t">Ce site ne dépose aucun cookie, ne mesure pas votre audience et n'affiche aucune publicité. Seuls Google ou Facebook peuvent en déposer, si vous choisissez de vous connecter avec eux.</p><p class="ck-l"><a href="confidentialite.html">Politique de confidentialité</a></p><button type="button" class="ck-b" id="ck-b">Compris</button></div><style>.sujck{position:fixed;left:1rem;bottom:1rem;z-index:80;max-width:24rem;background:#fff;border:1px solid #dde3ec;border-radius:8px;box-shadow:0 12px 32px rgba(22,35,58,.18);padding:1.1rem 1.2rem 1rem;font-size:.92rem;color:#44546E}.ck-h{font-weight:700;color:#16233A;font-size:1.02rem;margin:0 0 .35rem}.ck-t{margin:0 0 .4rem;line-height:1.45}.ck-l{margin:0 0 .8rem}.ck-l a{color:#1D3C6E}.ck-b{font:inherit;font-weight:700;width:100%;padding:.65rem;border:0;border-radius:4px;background:#1D3C6E;color:#fff;cursor:pointer}@media(max-width:480px){.sujck{left:.5rem;right:.5rem;bottom:.5rem;max-width:none}}</style><script>(function(){var k="suj_cookies_vu",d=document.getElementById("ck");try{if(localStorage.getItem(k))return;}catch(e){}d.hidden=false;document.getElementById("ck-b").onclick=function(){d.hidden=true;try{localStorage.setItem(k,"1")}catch(e){}};})();</script><!--/ck--></body>
 </html>
