@@ -11,7 +11,8 @@
 <style id="burger-fix">.burger{align-items:center!important;color:#000}.burger span{width:22px!important;min-width:22px;height:2px!important;background:#000!important;flex:none}</style>
 
 
-<!--app--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#1D3C6E"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SUJ"><!--/app--><link rel="alternate" hreflang="fr" href="https://suj-presse.ch/espace-membres.html"><link rel="alternate" hreflang="en" href="https://suj-presse.ch/espace-membres-en.html"><link rel="alternate" hreflang="de" href="https://suj-presse.ch/espace-membres-de.html"><link rel="alternate" hreflang="es" href="https://suj-presse.ch/espace-membres-es.html"><style>
+<!--app--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#1D3C6E"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SUJ"><!--/app-->
+<link rel="alternate" hreflang="fr" href="https://suj-presse.ch/espace-membres.html"><link rel="alternate" hreflang="en" href="https://suj-presse.ch/espace-membres-en.html"><link rel="alternate" hreflang="de" href="https://suj-presse.ch/espace-membres-de.html"><link rel="alternate" hreflang="es" href="https://suj-presse.ch/espace-membres-es.html"><style>
 details.lang{position:relative;flex:none;margin-left:.6rem}
 details.lang>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 10px;border:1px solid var(--line,#dde3ec);border-radius:4px;background:#fff;cursor:pointer}
 details.lang>summary::-webkit-details-marker{display:none}
@@ -414,9 +415,10 @@ header.top .wrap{flex-wrap:nowrap}
         <section id="m-carte" class="mbloc" hidden>
           <h2>Ma carte de sociétaire</h2>
           <p id="m-validite"></p>
-          <div class="esub"><h3>Renouveler ou réimprimer ma carte</h3>
-            <p class="what">Une nouvelle carte est imprimée et sa validité est prolongée de deux ans. Le prix est celui d'une inscription.</p>
-            <p id="ren-choix"></p>
+          <div class="esub"><h3>Commander ma carte</h3>
+            <p class="what">Une carte nominative, avec photo et code QR de vérification, valable deux ans, pour 20 francs suisses. Les données de fabrication sont effacées dès l'envoi de la carte.</p>
+            <p><a class="btn primary" href="carte.html">Commander ma carte</a></p>
+            <p id="ren-choix" hidden></p>
             <p class="emsg" id="ren-msg" hidden></p>
           </div>
         </section>
@@ -476,13 +478,13 @@ function read(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
 function api(o){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()});}
 function msg(f,t,ok){var p=f.querySelector('.emsg');p.textContent=t;p.className='emsg'+(ok?' ok':'');p.hidden=!t;}
 function busy(f,b){var x=f.querySelector('button');x.disabled=b;}
-function entrer(r){store('suj_j',r.jeton||read('suj_j'));$('m-nom').textContent=r.nom||'';$('m-contenu').innerHTML=r.html;show('v-membre');window.scrollTo(0,0);chargerBoutique();}
+function entrer(r){store('suj_j',r.jeton||read('suj_j'));$('m-nom').textContent=r.nom||'';$('m-contenu').innerHTML=r.html;show('v-membre');$('m-carte').hidden=false;window.scrollTo(0,0);chargerBoutique();}
 function prix(c,d){return (c/100).toFixed(2).replace('.',',').replace(',00','')+(d==='EUR'?' euros':' francs suisses');}
 var B={produits:[],panier:[],port:{CHF:0,EUR:0}};
 function chargerBoutique(){api({action:'boutique',jeton:read('suj_j')}).then(function(r){
   if(!r.ok)return;
   if(r.validite)$('m-validite').textContent='Votre carte est valable jusqu\'au '+r.validite+'.';
-  if(r.paiement){var c=$('ren-choix');c.innerHTML='';
+  if(false){var c=$('ren-choix');c.innerHTML='';
     [['CHF',r.renouvellement.CHF],['EUR',r.renouvellement.EUR]].forEach(function(x){if(!x[1])return;var b=document.createElement('button');b.type='button';b.className='btn primary';b.textContent='Payer '+prix(x[1],x[0]);
       b.onclick=function(){b.disabled=true;api({action:'renouveler',jeton:read('suj_j'),devise:x[0]}).then(function(z){if(z.ok)location.href=z.url;else{b.disabled=false;var m=$('ren-msg');m.textContent=z.message;m.hidden=false;}});};c.appendChild(b);});
     $('m-carte').hidden=false;}
@@ -545,5 +547,5 @@ b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttr
 h.querySelectorAll('nav.main a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');b.setAttribute('aria-expanded','false');});});
 })();
 </script>
-<!--ck--><div class="ck" id="ck" role="region" aria-label="Cookies" hidden><p class="ck-h">Nos cookies de confiance : aucun.</p><p class="ck-t">Ce site ne dépose aucun cookie, ne mesure pas votre audience et n'affiche aucune publicité. Seuls Google ou Facebook peuvent en déposer, si vous choisissez de vous connecter avec eux.</p><p class="ck-l"><a href="confidentialite.html">Politique de confidentialité</a></p><button type="button" class="ck-b" id="ck-b">Compris</button></div><style>.ck{position:fixed;left:1rem;bottom:1rem;z-index:80;max-width:24rem;background:#fff;border:1px solid #dde3ec;border-radius:8px;box-shadow:0 12px 32px rgba(22,35,58,.18);padding:1.1rem 1.2rem 1rem;font-size:.92rem;color:#44546E}.ck-h{font-weight:700;color:#16233A;font-size:1.02rem;margin:0 0 .35rem}.ck-t{margin:0 0 .4rem;line-height:1.45}.ck-l{margin:0 0 .8rem}.ck-l a{color:#1D3C6E}.ck-b{font:inherit;font-weight:700;width:100%;padding:.65rem;border:0;border-radius:4px;background:#1D3C6E;color:#fff;cursor:pointer}@media(max-width:480px){.ck{left:.5rem;right:.5rem;bottom:.5rem;max-width:none}}</style><script>(function(){var k="suj_cookies_vu",d=document.getElementById("ck");try{if(localStorage.getItem(k))return;}catch(e){}d.hidden=false;document.getElementById("ck-b").onclick=function(){d.hidden=true;try{localStorage.setItem(k,"1")}catch(e){}};})();</script><!--/ck--><script>document.addEventListener("click",function(e){document.querySelectorAll("details.lang[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open");});});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang[open]").forEach(function(d){d.removeAttribute("open");});});</script></body>
+<!--ck--><div class="sujck" id="ck" role="region" aria-label="Cookies" hidden><p class="ck-h">Nos cookies de confiance : aucun.</p><p class="ck-t">Ce site ne dépose aucun cookie, ne mesure pas votre audience et n'affiche aucune publicité. Seuls Google ou Facebook peuvent en déposer, si vous choisissez de vous connecter avec eux.</p><p class="ck-l"><a href="confidentialite.html">Politique de confidentialité</a></p><button type="button" class="ck-b" id="ck-b">Compris</button></div><style>.sujck{position:fixed;left:1rem;bottom:1rem;z-index:80;max-width:24rem;background:#fff;border:1px solid #dde3ec;border-radius:8px;box-shadow:0 12px 32px rgba(22,35,58,.18);padding:1.1rem 1.2rem 1rem;font-size:.92rem;color:#44546E}.ck-h{font-weight:700;color:#16233A;font-size:1.02rem;margin:0 0 .35rem}.ck-t{margin:0 0 .4rem;line-height:1.45}.ck-l{margin:0 0 .8rem}.ck-l a{color:#1D3C6E}.ck-b{font:inherit;font-weight:700;width:100%;padding:.65rem;border:0;border-radius:4px;background:#1D3C6E;color:#fff;cursor:pointer}@media(max-width:480px){.sujck{left:.5rem;right:.5rem;bottom:.5rem;max-width:none}}</style><script>(function(){var k="suj_cookies_vu",d=document.getElementById("ck");try{if(localStorage.getItem(k))return;}catch(e){}d.hidden=false;document.getElementById("ck-b").onclick=function(){d.hidden=true;try{localStorage.setItem(k,"1")}catch(e){}};})();</script><!--/ck--><script>document.addEventListener("click",function(e){document.querySelectorAll("details.lang[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open");});});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang[open]").forEach(function(d){d.removeAttribute("open");});});</script></body>
 </html>

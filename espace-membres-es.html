@@ -10,7 +10,8 @@
 <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <style id="burger-fix">.burger{align-items:center!important;color:#000}.burger span{width:22px!important;min-width:22px;height:2px!important;background:#000!important;flex:none}</style>
-<!--app--><link href="manifest.webmanifest" rel="manifest"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><meta content="#1D3C6E" name="theme-color"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="yes" name="mobile-web-app-capable"/><meta content="SUJ" name="apple-mobile-web-app-title"/><!--/app--><link rel="alternate" hreflang="fr" href="https://suj-presse.ch/espace-membres.html"><link rel="alternate" hreflang="en" href="https://suj-presse.ch/espace-membres-en.html"><link rel="alternate" hreflang="de" href="https://suj-presse.ch/espace-membres-de.html"><link rel="alternate" hreflang="es" href="https://suj-presse.ch/espace-membres-es.html"><style>
+<!--app--><link href="manifest.webmanifest" rel="manifest"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><meta content="#1D3C6E" name="theme-color"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="yes" name="mobile-web-app-capable"/><meta content="SUJ" name="apple-mobile-web-app-title"/><!--/app-->
+<link rel="alternate" hreflang="fr" href="https://suj-presse.ch/espace-membres.html"><link rel="alternate" hreflang="en" href="https://suj-presse.ch/espace-membres-en.html"><link rel="alternate" hreflang="de" href="https://suj-presse.ch/espace-membres-de.html"><link rel="alternate" hreflang="es" href="https://suj-presse.ch/espace-membres-es.html"><style>
 details.lang{position:relative;flex:none;margin-left:.6rem}
 details.lang>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 10px;border:1px solid var(--line,#dde3ec);border-radius:4px;background:#fff;cursor:pointer}
 details.lang>summary::-webkit-details-marker{display:none}
@@ -406,9 +407,10 @@ header.top .wrap{flex-wrap:nowrap}
 <section class="mbloc" hidden="" id="m-carte">
 <h2>Mi carné de miembro</h2>
 <p id="m-validite"></p>
-<div class="esub"><h3>Renovar o reimprimir mi carné</h3>
-<p class="what">Se imprime un carné nuevo y su validez se prolonga dos años. El precio es el de una inscripción.</p>
-<p id="ren-choix"></p>
+<div class="esub"><h3>Pedir mi carné</h3>
+<p class="what">Un carné nominativo, con foto y código QR de verificación, válido durante dos años, por 20 francos suizos. Los datos de fabricación se borran en cuanto se envía el carné.</p>
+<p><a class="btn primary" href="carte-es.html">Pedir mi carné</a></p>
+<p hidden="" id="ren-choix"></p>
 <p class="emsg" hidden="" id="ren-msg"></p>
 </div>
 </section>
@@ -467,13 +469,13 @@ function read(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
 function api(o){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()});}
 function msg(f,t,ok){var p=f.querySelector('.emsg');p.textContent=t;p.className='emsg'+(ok?' ok':'');p.hidden=!t;}
 function busy(f,b){var x=f.querySelector('button');x.disabled=b;}
-function entrer(r){store('suj_j',r.jeton||read('suj_j'));$('m-nom').textContent=r.nom||'';$('m-contenu').innerHTML=r.html;show('v-membre');window.scrollTo(0,0);chargerBoutique();}
+function entrer(r){store('suj_j',r.jeton||read('suj_j'));$('m-nom').textContent=r.nom||'';$('m-contenu').innerHTML=r.html;show('v-membre');$('m-carte').hidden=false;window.scrollTo(0,0);chargerBoutique();}
 function prix(c,d){return (c/100).toFixed(2).replace('.',',').replace(',00','')+(d==='EUR'?' euros':' francos suizos');}
 var B={produits:[],panier:[],port:{CHF:0,EUR:0}};
 function chargerBoutique(){api({action:'boutique',jeton:read('suj_j')}).then(function(r){
   if(!r.ok)return;
   if(r.validite)$('m-validite').textContent='Su carné es válido hasta el '+r.validite+'.';
-  if(r.paiement){var c=$('ren-choix');c.innerHTML='';
+  if(false){var c=$('ren-choix');c.innerHTML='';
     [['CHF',r.renouvellement.CHF],['EUR',r.renouvellement.EUR]].forEach(function(x){if(!x[1])return;var b=document.createElement('button');b.type='button';b.className='btn primary';b.textContent='Pagar '+prix(x[1],x[0]);
       b.onclick=function(){b.disabled=true;api({action:'renouveler',jeton:read('suj_j'),devise:x[0]}).then(function(z){if(z.ok)location.href=z.url;else{b.disabled=false;var m=$('ren-msg');m.textContent=z.message;m.hidden=false;}});};c.appendChild(b);});
     $('m-carte').hidden=false;}
@@ -534,5 +536,5 @@ b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttr
 h.querySelectorAll('nav.main a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');b.setAttribute('aria-expanded','false');});});
 })();
 </script>
-<!--ck--><div aria-label="Cookies" class="ck" hidden="" id="ck" role="region"><p class="ck-h">Nuestras cookies de confianza: ninguna.</p><p class="ck-t">Este sitio no instala ninguna cookie, no mide su audiencia y no muestra publicidad. Solo Google o Facebook pueden instalarlas, si usted decide iniciar sesión con ellos.</p><p class="ck-l"><a href="confidentialite-es.html">Política de privacidad</a></p><button class="ck-b" id="ck-b" type="button">Entendido</button></div><style>.ck{position:fixed;left:1rem;bottom:1rem;z-index:80;max-width:24rem;background:#fff;border:1px solid #dde3ec;border-radius:8px;box-shadow:0 12px 32px rgba(22,35,58,.18);padding:1.1rem 1.2rem 1rem;font-size:.92rem;color:#44546E}.ck-h{font-weight:700;color:#16233A;font-size:1.02rem;margin:0 0 .35rem}.ck-t{margin:0 0 .4rem;line-height:1.45}.ck-l{margin:0 0 .8rem}.ck-l a{color:#1D3C6E}.ck-b{font:inherit;font-weight:700;width:100%;padding:.65rem;border:0;border-radius:4px;background:#1D3C6E;color:#fff;cursor:pointer}@media(max-width:480px){.ck{left:.5rem;right:.5rem;bottom:.5rem;max-width:none}}</style><script>(function(){var k="suj_cookies_vu",d=document.getElementById("ck");try{if(localStorage.getItem(k))return;}catch(e){}d.hidden=false;document.getElementById("ck-b").onclick=function(){d.hidden=true;try{localStorage.setItem(k,"1")}catch(e){}};})();</script><!--/ck--><script>document.addEventListener("click",function(e){document.querySelectorAll("details.lang[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open");});});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang[open]").forEach(function(d){d.removeAttribute("open");});});</script></body>
+<!--ck--><div aria-label="Cookies" class="sujck" hidden="" id="ck" role="region"><p class="ck-h">Nuestras cookies de confianza: ninguna.</p><p class="ck-t">Este sitio no instala ninguna cookie, no mide su audiencia y no muestra publicidad. Solo Google o Facebook pueden instalarlas, si usted decide iniciar sesión con ellos.</p><p class="ck-l"><a href="confidentialite-es.html">Política de privacidad</a></p><button class="ck-b" id="ck-b" type="button">Entendido</button></div><style>.sujck{position:fixed;left:1rem;bottom:1rem;z-index:80;max-width:24rem;background:#fff;border:1px solid #dde3ec;border-radius:8px;box-shadow:0 12px 32px rgba(22,35,58,.18);padding:1.1rem 1.2rem 1rem;font-size:.92rem;color:#44546E}.ck-h{font-weight:700;color:#16233A;font-size:1.02rem;margin:0 0 .35rem}.ck-t{margin:0 0 .4rem;line-height:1.45}.ck-l{margin:0 0 .8rem}.ck-l a{color:#1D3C6E}.ck-b{font:inherit;font-weight:700;width:100%;padding:.65rem;border:0;border-radius:4px;background:#1D3C6E;color:#fff;cursor:pointer}@media(max-width:480px){.sujck{left:.5rem;right:.5rem;bottom:.5rem;max-width:none}}</style><script>(function(){var k="suj_cookies_vu",d=document.getElementById("ck");try{if(localStorage.getItem(k))return;}catch(e){}d.hidden=false;document.getElementById("ck-b").onclick=function(){d.hidden=true;try{localStorage.setItem(k,"1")}catch(e){}};})();</script><!--/ck--><script>document.addEventListener("click",function(e){document.querySelectorAll("details.lang[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open");});});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang[open]").forEach(function(d){d.removeAttribute("open");});});</script></body>
 </html>
