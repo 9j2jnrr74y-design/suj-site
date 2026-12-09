@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vos garants · Société unie des journalistes</title>
+<title>Vos parrains · Société unie des journalistes</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -38,7 +38,7 @@ header>details.lang{position:absolute;right:1rem;top:50%;transform:translateY(-5
 <!--seo-->
 <meta property="og:site_name" content="Société unie des journalistes">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Vos garants · Société unie des journalistes">
+<meta property="og:title" content="Vos parrains · Société unie des journalistes">
 <meta property="og:description" content="">
 <meta property="og:url" content="https://suj-presse.ch/parrainage.html">
 <meta property="og:image" content="https://suj-presse.ch/partage.jpg">
@@ -330,11 +330,11 @@ header.top .wrap{flex-wrap:nowrap}
         <li><a href="index.html#syndicat">Qui sommes-nous ?</a></li>
         <li><a href="index.html#instances">Bureau</a></li>
         <li><a href="espace-membres.html">Espace membres</a></li>
-        <li><a class="join" href="adhesion.html">Adhérer</a></li>
+        <li><a class="join" href="adhesion.html">Rejoindre</a></li>
       </ul>
     </nav>
     <div class="hright">
-      <a class="join-mini" href="adhesion.html">Adhérer</a>
+      <a class="join-mini" href="adhesion.html">Rejoindre</a>
       <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -344,7 +344,7 @@ header.top .wrap{flex-wrap:nowrap}
   <section class="block">
     <div class="wrap">
       <div class="prose" style="max-width:44rem">
-        <h1>Vos garants</h1>
+        <h1>Vos parrains</h1>
         <p id="etat">Chargement…</p>
         <p>Il faut au moins trois membres de la Société qui se portent garants de vous. Si un membre a exprimé une réserve, il en faut dix de plus. Retrouvez des membres parmi vos contacts, ou indiquez-les à la main : chacun recevra un e-mail.</p>
         <div id="garants"></div>
@@ -391,7 +391,7 @@ h.querySelectorAll('nav.main a').forEach(function(a){a.addEventListener('click',
   var etat=document.getElementById('etat'),res=document.getElementById('res'),b=document.getElementById('envoi');
   if(!d||!c){etat.textContent="Ce lien n'est pas valable. Utilisez celui reçu par e-mail.";b.disabled=true;return;}
   SUJParrains.post({action:'etatCandidat',d:d,c:c}).then(function(r){etat.textContent=r.ok?('Où en est votre candidature : '+r.etat.texte):r.message;}).catch(function(){etat.textContent='';});
-  b.onclick=function(){var v=w.value();if(!v.length){res.textContent='Choisissez au moins un garant.';return;}
+  b.onclick=function(){var v=w.value();if(!v.length){res.textContent='Choisissez au moins un parrain.';return;}
     b.disabled=true;res.textContent='Envoi…';
     SUJParrains.post({action:'ajouterGarants',d:d,c:c,parrains:v}).then(function(r){res.textContent=r.message;if(r.ok&&r.etat)etat.textContent='Où en est votre candidature : '+r.etat.texte;b.disabled=false;}).catch(function(){res.textContent='Erreur du service. Réessayez dans un instant.';b.disabled=false;});};
 })();

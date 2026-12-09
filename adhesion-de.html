@@ -362,14 +362,14 @@ header.top .wrap{flex-wrap:nowrap}
 <li>Ihre Identität: Name, Vorname, Geburtsdatum und -ort, Staatsangehörigkeit.</li>
 <li>Ihre Postadresse, E-Mail-Adresse und Telefonnummer.</li>
 <li>Ein Notfallkontakt: Name, Vorname und Telefonnummer einer nahestehenden Person.</li>
-<li>Mindestens drei Bürgen, Mitglieder der Société: Sie finden sie unter Ihren Google-Kontakten oder Facebook-Freunden, oder Sie tragen sie von Hand ein.</li>
+<li>Mindestens drei Paten, Mitglieder der Société: Sie finden sie unter Ihren Google-Kontakten oder Facebook-Freunden, oder Sie tragen sie von Hand ein.</li>
 <li>Ein Passfoto, das Sie im nächsten Schritt des Formulars hochladen.</li>
 <li>Ihre Presseausweisnummer, falls vorhanden (freiwillig).</li>
 </ul>
 <p>Der Beitrag (20 Schweizer Franken für zwei Jahre) wird per Überweisung in Franken oder Euro bezahlt, sobald der Vorstand Ihre Bewerbung angenommen hat.</p>
 </div>
 </div>
-<h3 class="cardtitle" id="formulaire">Beitrittsformular</h3>
+<h3 class="cardtitle" id="formulaire">Anmeldeformular</h3>
 <div class="join-grid">
 <form id="joinform" novalidate="">
 <fieldset>
@@ -414,7 +414,7 @@ header.top .wrap{flex-wrap:nowrap}
 <div class="f"><label for="activite">Ihre Tätigkeiten im Journalismus und die Medien oder Plattformen, für die Sie arbeiten</label><textarea id="activite" maxlength="800" name="activite" placeholder="Beispiel: Videojournalist und Redakteur; tätig für …" required="" rows="4"></textarea><span class="hint">Höchstens 800 Zeichen.</span></div>
 </fieldset>
 <fieldset>
-<legend>Ihre Bürgen</legend>
+<legend>Ihre Paten</legend>
 <p class="hint">Es braucht mindestens drei Mitglieder der Société, die Sie persönlich kennen; mehr stärkt Ihre Kandidatur. Jedes erhält eine E-Mail mit der Frage, ob es für Sie bürgt, gemäss der <a href="charte-de.html" rel="noopener" target="_blank">Charta der Société</a>.</p>
 <div id="garants"></div>
 </fieldset>
@@ -431,7 +431,7 @@ header.top .wrap{flex-wrap:nowrap}
 <p class="eyebrow">Nach Ihrer Bewerbung</p>
 <ol class="after">
 <li>Ihre Bewerbung und Ihr Foto werden übermittelt.</li>
-<li>Bestätigung durch Ihre Bürgen, per E-Mail.</li>
+<li>Bestätigung durch Ihre Paten, per E-Mail.</li>
 <li>Der Vorstand entscheidet.</li>
 <li>Wird Ihre Bewerbung angenommen, zahlen Sie den Beitrag per Überweisung in Franken oder Euro.</li>
 <li>Der Ausweis wird gedruckt und per Post verschickt.</li>
@@ -480,7 +480,7 @@ header.top .wrap{flex-wrap:nowrap}
     var gl=window.SUJG?SUJG.value():[];
     if(!bad.length){var vus={},moi=$('email').value.trim().toLowerCase(),okg=0,badg=false;
       gl.forEach(function(x){if(x.e&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.e))badg=true;var k=x.r||x.e;if(k&&k!==moi&&!vus[k]){vus[k]=1;okg++;}});
-      if(badg||okg<3){err.textContent="Wählen Sie mindestens drei verschiedene Bürgen, Mitglieder der Société, mit E-Mail-Adressen, die nicht Ihre eigene sind.";err.hidden=false;document.getElementById('garants').scrollIntoView({block:'center'});return;}}
+      if(badg||okg<3){err.textContent="Wählen Sie mindestens drei verschiedene Paten, Mitglieder der Société, mit E-Mail-Adressen, die nicht Ihre eigene sind.";err.hidden=false;document.getElementById('garants').scrollIntoView({block:'center'});return;}}
     if(!bad.length){var nb=new Date($('naissance').value),lim=new Date();lim.setFullYear(lim.getFullYear()-16);
       if(isNaN(nb)||nb>lim){$('naissance').classList.add('bad');err.textContent="Die Mitgliedschaft ist Personen ab 16 Jahren vorbehalten.";err.hidden=false;$('naissance').focus();return;}}
     if(bad.length){err.textContent='Es fehlen '+bad.length+(bad.length>1?' Angaben':' Angabe')+': Die betreffenden Felder sind rot umrandet.';err.hidden=false;bad[0].focus();return;}

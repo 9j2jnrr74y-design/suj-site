@@ -362,7 +362,7 @@ header.top .wrap{flex-wrap:nowrap}
 <li>Your identity: surname, first name, date and place of birth, nationality.</li>
 <li>Your postal address, email address and telephone number.</li>
 <li>An emergency contact: surname, first name and telephone number of someone close to you.</li>
-<li>At least three guarantors who are members of the Société: you can find them among your Google contacts or Facebook friends, or enter them by hand.</li>
+<li>At least three sponsors who are members of the Société: you can find them among your Google contacts or Facebook friends, or enter them by hand.</li>
 <li>An ID photo, attached at the next step of the form.</li>
 <li>Your press card number, if you have one (optional).</li>
 </ul>
@@ -414,7 +414,7 @@ header.top .wrap{flex-wrap:nowrap}
 <div class="f"><label for="activite">Your roles in journalism and the media or platforms you work with</label><textarea id="activite" maxlength="800" name="activite" placeholder="Example: video journalist and writer; work for …" required="" rows="4"></textarea><span class="hint">800 characters maximum.</span></div>
 </fieldset>
 <fieldset>
-<legend>Your guarantors</legend>
+<legend>Your sponsors</legend>
 <p class="hint">You need at least three members of the Société who know you personally, and more strengthens your application. Each will receive an email asking whether they will vouch for you, under the <a href="charte-en.html" rel="noopener" target="_blank">charter of the Société</a>.</p>
 <div id="garants"></div>
 </fieldset>
@@ -431,7 +431,7 @@ header.top .wrap{flex-wrap:nowrap}
 <p class="eyebrow">After your application</p>
 <ol class="after">
 <li>Your application and photo are sent.</li>
-<li>Confirmation by your guarantors, by email.</li>
+<li>Confirmation by your sponsors, by email.</li>
 <li>The board approves.</li>
 <li>If your application is accepted, you pay the fee by bank transfer, in Swiss francs or euros.</li>
 <li>Your card is printed and posted.</li>
@@ -480,7 +480,7 @@ header.top .wrap{flex-wrap:nowrap}
     var gl=window.SUJG?SUJG.value():[];
     if(!bad.length){var vus={},moi=$('email').value.trim().toLowerCase(),okg=0,badg=false;
       gl.forEach(function(x){if(x.e&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.e))badg=true;var k=x.r||x.e;if(k&&k!==moi&&!vus[k]){vus[k]=1;okg++;}});
-      if(badg||okg<3){err.textContent="Choose at least three different guarantors, members of the Société, with email addresses other than your own.";err.hidden=false;document.getElementById('garants').scrollIntoView({block:'center'});return;}}
+      if(badg||okg<3){err.textContent="Choose at least three different sponsors, members of the Société, with email addresses other than your own.";err.hidden=false;document.getElementById('garants').scrollIntoView({block:'center'});return;}}
     if(!bad.length){var nb=new Date($('naissance').value),lim=new Date();lim.setFullYear(lim.getFullYear()-16);
       if(isNaN(nb)||nb>lim){$('naissance').classList.add('bad');err.textContent="Membership is reserved for people aged 16 or over.";err.hidden=false;$('naissance').focus();return;}}
     if(bad.length){err.textContent=bad.length+(bad.length>1?' fields are':' field is')+' missing: they are outlined in red.';err.hidden=false;bad[0].focus();return;}
