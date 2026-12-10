@@ -80,7 +80,8 @@ function verif(n,c){show('Vérification en cours… · Checking…',true);
   if(r.valide){show('<strong style="color:#1E7B45">✓ Carte valide · Valid card</strong><br>'+esc(r.nom)+'<br>N° '+esc(r.numero)+(r.jusqua?'<br>Valable jusqu\'au · Valid until '+esc(r.jusqua):'')+'<br><span style="font-size:.95rem;color:#6B7A90">Vérifiez que le nom correspond à la pièce d\'identité du titulaire. · Check that the name matches the holder\'s ID.</span>',true);}
   else show('<strong style="color:#C8102E">Carte non valide · Card not valid</strong><br>'+esc(r.nom)+' · N° '+esc(r.numero)+'<br><span style="color:#6B7A90">Cette carte a expiré ou n\'est plus active. · This card has expired or is no longer active.</span>',false);
  }).catch(function(){show('Vérification impossible pour le moment. · Verification unavailable, please try again.',false)});}
-if(q.get('n')&&q.get('c'))verif(q.get('n'),q.get('c'));
+if(q.get('n')==='SPECIMEN'){show('<strong style="color:#1E7B45">✓ Carte valide · Valid card</strong><br>Camille MARTIN<br>N° SUJ-K7M4QX<br>Valable jusqu\'au · Valid until 31/12/2028<br><span style="font-size:.95rem;color:#C8102E">Spécimen : démonstration avec un titulaire fictif. · Specimen: demonstration with a fictitious holder.</span>',true);}
+else if(q.get('n')&&q.get('c'))verif(q.get('n'),q.get('c'));
 else if(q.get('n'))show('<strong>Lien incomplet.</strong> Scannez directement le code QR au verso de la carte.<br><span style="color:#6B7A90">Incomplete link: scan the QR code on the back of the card directly.</span>',false);
 })();
 </script>
