@@ -62,11 +62,7 @@ header>details.lang{position:absolute;right:1rem;top:50%;transform:translateY(-5
     <div class="wrap" style="max-width:36rem">
       <p class="kicker">Carte de sociétaire · Membership card</p>
       <h1 style="font-size:2rem;margin:.2rem 0 1rem">Vérifier une carte</h1>
-      <p>Scannez le code QR au verso de la carte, ou saisissez le numéro de carte.<br><span style="color:#6B7A90">Scan the QR code on the back of the card, or enter the card number.</span></p>
-      <form id="vf" class="ebox" novalidate style="margin-top:1.2rem">
-        <div class="f"><label for="vn">N° de carte · Card number</label><input id="vn" autocomplete="off" required></div>
-        <button class="btn primary" type="submit" style="border:0;cursor:pointer;width:100%">Vérifier · Verify</button>
-      </form>
+      <p>Scannez le code QR au verso de la carte avec l'appareil photo d'un téléphone.<br><span style="color:#6B7A90">Scan the QR code on the back of the card with a phone camera.</span></p>
       <div id="vr" class="ebox" hidden style="margin-top:1.2rem;font-size:1.1rem"></div>
       <p style="margin-top:1.5rem;font-size:.92rem;color:#6B7A90">La Société unie des journalistes ne délivre pas la carte de presse officielle. Cette page confirme seulement l'appartenance du titulaire au réseau. · This page only confirms that the holder belongs to the Société unie des journalistes network; it is not an official press card.</p>
     </div>
@@ -78,14 +74,14 @@ var API='https://script.google.com/macros/s/AKfycbzvDI6yuaWSI1uQ-XBpg7DDcE1FzAHm
 var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.search);
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function show(h,ok){var r=$('vr');r.innerHTML=h;r.hidden=false;r.style.borderLeft='6px solid '+(ok?'#1E7B45':'#C8102E');}
-function verif(n){show('Vérification en cours… · Checking…',true);
- fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'verifierCarte',n:n})}).then(function(r){return r.json()}).then(function(r){
-  if(!r||!r.trouvee){show('<strong>Carte inconnue.</strong> Ce numéro ne correspond à aucune carte.<br><span style="color:#6B7A90">Unknown card: this number does not match any card.</span>',false);return;}
+function verif(n,c){show('Vérification en cours… · Checking…',true);
+ fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'verifierCarte',n:n,c:c})}).then(function(r){return r.json()}).then(function(r){
+  if(!r||!r.trouvee){show('<strong>Carte non reconnue.</strong> Ce code QR ne correspond à aucune carte de sociétaire.<br><span style="color:#6B7A90">Unrecognised card: this QR code does not match any membership card.</span>',false);return;}
   if(r.valide){show('<strong style="color:#1E7B45">✓ Carte valide · Valid card</strong><br>'+esc(r.nom)+'<br>N° '+esc(r.numero)+(r.jusqua?'<br>Valable jusqu\'au · Valid until '+esc(r.jusqua):'')+'<br><span style="font-size:.95rem;color:#6B7A90">Vérifiez que le nom correspond à la pièce d\'identité du titulaire. · Check that the name matches the holder\'s ID.</span>',true);}
   else show('<strong style="color:#C8102E">Carte non valide · Card not valid</strong><br>'+esc(r.nom)+' · N° '+esc(r.numero)+'<br><span style="color:#6B7A90">Cette carte a expiré ou n\'est plus active. · This card has expired or is no longer active.</span>',false);
  }).catch(function(){show('Vérification impossible pour le moment. · Verification unavailable, please try again.',false)});}
-$('vf').onsubmit=function(e){e.preventDefault();var n=$('vn').value.trim();if(n)verif(n);};
-if(q.get('n')){$('vn').value=q.get('n');verif(q.get('n'));}
+if(q.get('n')&&q.get('c'))verif(q.get('n'),q.get('c'));
+else if(q.get('n'))show('<strong>Lien incomplet.</strong> Scannez directement le code QR au verso de la carte.<br><span style="color:#6B7A90">Incomplete link: scan the QR code on the back of the card directly.</span>',false);
 })();
 </script>
 <!--pied--><footer class="pied"><div class="pw"><div class="pg"><div class="pm"><a class="wm" href="index.html"><img src="favicon.svg" alt="" width="52" height="52"><span>Société unie<br>des journalistes</span></a><p>Le réseau est ouvert aux journalistes cooptés.</p></div><div><h2>Besoin d'aide ?</h2><ul><li><a href="faq.html#trois-parrains">Comment trouver trois parrains</a></li><li><a href="faq.html#parrain">Qu'est-ce qu'un parrain ?</a></li><li><a href="faq.html#carte">La carte de sociétaire</a></li><li><a href="verif.html">Vérifier une carte</a></li><li><a href="faq.html">Autres questions fréquentes</a></li></ul></div><div><h2>Informations légales</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="charte.html">Conditions générales d'utilisation</a></li><li><a href="confidentialite.html">Politique de confidentialité</a></li><li><a href="confidentialite.html#cookies">Cookies</a></li></ul></div></div><div class="pb"><p class="rs" id="reseaux"></p><p>© 2026 Société unie des journalistes · Genève</p></div></div></footer><style id="pied-css">
