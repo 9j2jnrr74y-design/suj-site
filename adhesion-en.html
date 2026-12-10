@@ -365,7 +365,45 @@ header.top .wrap{flex-wrap:nowrap}
 <p>The details needed for the card (photo, address, date of birth) are only requested if you order it, and they are deleted as soon as the card has been sent.</p>
 </div>
 </div>
-<h3 class="cardtitle" id="formulaire">Membership form</h3>
+<h3 class="cardtitle" style="margin-top:2.2rem">The member card</h3>
+<div class="specimen-home">
+<div aria-label="Specimen membership card, front and back, fictitious holder" class="specimen">
+<div class="sc sc-recto">
+<div class="sc-body">
+<div class="sc-photo"><img alt="" height="480" src="specimen.jpg" width="360"/></div>
+<div class="sc-id">
+<strong class="sc-name">Camille MARTIN</strong>
+<span class="sc-org">Société unie<br/>des journalistes</span>
+<span class="sc-sig-l">Signature</span>
+<span class="sc-sig">C. Martin</span>
+<span class="sc-kv"><em>Validité :</em><b>31/12/2028</b></span>
+<span class="sc-kv"><em>N° de carte :</em><b>SUJ-1172XX</b></span>
+</div>
+<svg aria-hidden="true" class="sc-logo"><use href="#logo"></use></svg>
+</div>
+<div class="sc-band">PRESSE · PRESS</div>
+<span class="sc-stamp">Spécimen</span>
+</div>
+<div class="sc sc-verso">
+<div class="sc-head">SOCIÉTÉ UNIE DES JOURNALISTES</div>
+<div class="sc-text">
+<p class="fr">Le titulaire de cette carte est sociétaire de la Société unie des journalistes. Les autorités sont priées de lui faciliter l'exercice de sa profession.</p>
+<p>The holder is a member of the Société unie des journalistes. Authorities are kindly requested to assist the holder in his work.</p>
+<p>Se ruega a las autoridades facilitar el trabajo del titular.</p>
+<dl>
+<dt>Nationalité :</dt><dd>Française</dd>
+<dt>Né(e) le :</dt><dd>16/01/1985 à Lyon (Rhône)</dd>
+<dt>Domicile :</dt><dd>10, rue de l'Imprimerie, 75001 Paris, France</dd>
+<dt>Contact d'urgence :</dt><dd>+33 6 69 42 41 XX</dd>
+</dl>
+<p class="sc-seat">Siège SUJ : 1, rue du Pré-de-la-Bichette — 1201 Genève — Suisse<br/><span class="sc-web">www.suj-presse.ch</span></p>
+</div>
+<span class="sc-stamp">Spécimen</span>
+</div>
+<p class="hint">Specimen: fictitious holder and data. The card is printed in French, English and Spanish.</p>
+</div>
+</div>
+<h3 class="cardtitle" id="formulaire" style="margin-top:2.6rem">Membership form</h3>
 <div class="join-grid">
 <form id="joinform" novalidate="">
 <fieldset>
@@ -447,15 +485,15 @@ h.querySelectorAll('nav.main a').forEach(function(a){a.addEventListener('click',
 })();
 </script>
 <!--pied--><footer class="pied"><div class="pw"><div class="pg"><div class="pm"><a class="wm" href="index-en.html"><img alt="" height="52" src="favicon.svg" width="52"/><span>Société unie<br/>des journalistes</span></a><p>The network is open to journalists co-opted by their peers.</p></div><div><h2>Need help?</h2><ul><li><a href="faq-en.html#trois-parrains">How to find three sponsors</a></li><li><a href="faq-en.html#parrain">What is a sponsor?</a></li><li><a href="faq-en.html#carte">The member card</a></li><li><a href="verif.html">Verify a card</a></li><li><a href="faq-en.html">Other frequently asked questions</a></li></ul></div><div><h2>Legal information</h2><ul><li><a href="mentions-legales-en.html">Legal notice</a></li><li><a href="charte-en.html">Terms of use</a></li><li><a href="confidentialite-en.html">Privacy policy</a></li><li><a href="confidentialite-en.html#cookies">Cookies</a></li></ul></div><div><h2>Site language</h2><ul><li><a href="https://suj-presse.ch/adhesion.html" hreflang="fr" lang="fr">Français</a></li><li><a href="https://suj-presse.ch/adhesion-en.html" hreflang="en" lang="en">English</a></li><li><a href="https://suj-presse.ch/adhesion-de.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="https://suj-presse.ch/adhesion-es.html" hreflang="es" lang="es">Español</a></li></ul></div></div><div class="pb"><p class="rs" id="reseaux"></p><p>© 2026 Société unie des journalistes · Geneva</p></div></div></footer><style id="pied-css">
-body{background:#FBF8F3!important}
-footer.pied::before,footer.pied::after{content:none!important;display:none!important}
-footer.pied{background:#0E1A2E!important;color:#C9D3E3;font-family:"Inter",system-ui,sans-serif;font-size:.95rem;line-height:1.6;padding:3.2rem 0 0;margin-top:0}
+footer.pied{background:#16233A;position:relative;isolation:isolate;overflow:hidden;color:#C9D3E3;font-family:"Inter",system-ui,sans-serif;font-size:.95rem;line-height:1.6;padding:3.2rem 0 0;margin-top:0}
+footer.pied::before{content:"";position:absolute;inset:0;background:url(footer.jpg) center 40%/cover no-repeat;z-index:-2}
+footer.pied::after{content:"";position:absolute;inset:0;background:rgba(22,35,58,.68);z-index:-1}
 footer.pied .pw{max-width:68rem;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
 footer.pied .pg{display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr;gap:2.2rem 2rem}
 footer.pied .pm a.wm{display:flex;align-items:center;gap:.8rem;color:#fff;text-decoration:none;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:1.45rem;line-height:1.1}
 footer.pied .pm img{width:52px;height:52px;flex:none}
 footer.pied .pm p{margin:.9rem 0 0;color:#AEBBD0;max-width:20rem}
-footer.pied h2{font-family:"Inter",system-ui,sans-serif;color:#fff;font-size:1.02rem;font-weight:700;margin:0 0 .8rem;letter-spacing:0}
+footer.pied h2{color:#fff;font-size:1.05rem;font-weight:600;margin:0 0 .8rem;letter-spacing:0}
 footer.pied ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
 footer.pied a{color:#E6ECF5;text-decoration:none}
 footer.pied a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
