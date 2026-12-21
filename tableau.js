@@ -119,6 +119,7 @@
             return post({ action: 'carnetCandidat', contacts: contacts });
           }).then(function (r) {
             if (!r.ok) return ko();
+            if (!r.n) { b.disabled = false; er.textContent = 'Aucun contact n\'a été lu. Avez-vous coché les deux accès aux contacts dans la fenêtre Google ?'; er.hidden = false; }
             etat.suggestions = r.suggestions; etat.sync = r.quand; afficher(etat);
           }).catch(ko);
         }, error_callback: ko }).requestAccessToken();
@@ -132,6 +133,7 @@
     var out = [], hd = { Authorization: 'Bearer ' + token };
     function page(url, cle, pt) {
       return fetch(url + (pt ? '&pageToken=' + encodeURIComponent(pt) : ''), { headers: hd }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j.error) throw new Error(j.error.message || 'API');
         (j[cle] || []).forEach(function (p) {
           var n = ((p.names || [])[0] || {}).displayName || '';
           var m = (p.emailAddresses || []).map(function (e) { return e.value; }).filter(Boolean);
