@@ -6,7 +6,7 @@
   var L = (document.documentElement.lang || 'fr').slice(0, 2);
   var P = { fr: '', en: '-en', de: '-de', es: '-es' }[L] || '';
   var TT = {
-    fr: { t1: 'Inscription', google: 'Continuer avec Google', fb: 'Continuer avec Facebook', ou: 'ou', mail: 'Adresse électronique', suite: 'Continuer par e-mail',
+    fr: { t1: 'Inscrivez-vous à la Société unie des journalistes', deja2: 'Déjà sociétaire ?', connexion: 'Se connecter', google: 'Continuer avec Google', fb: 'Continuer avec Facebook', ou: 'ou', mail: 'Adresse électronique', suite: 'Continuer par e-mail',
       t2: 'Vérifiez votre adresse', envoye: 'Un code à six chiffres vient d\'être envoyé à', code: 'Code de vérification', valable: 'Le code est valable quatre heures.',
       renvoi: 'Renvoyer un code', renvoiDans: 'Nouveau code possible dans', modif: 'Modifier l\'adresse', verifier: 'Vérifier',
       t3: 'Votre identité', t3b: 'Ces informations peuvent être vérifiées par le bureau.', prenom: 'Prénom', nom: 'Nom',
@@ -14,7 +14,7 @@
       cgu: 'En cliquant sur Continuer, j\'accepte les <a href="charte' + P + '.html" target="_blank" rel="noopener">conditions générales d\'utilisation</a>, qui comprennent la Déclaration de Munich, et la <a href="confidentialite' + P + '.html" target="_blank" rel="noopener">politique de confidentialité</a>.',
       errMail: 'Adresse électronique non valable.', errNom: 'Indiquez votre prénom et votre nom.', errCode: 'Saisissez les six chiffres du code.',
       errRes: 'Envoi impossible. Vérifiez votre réseau et réessayez.', patience: 'Un instant…', deja: 'Une inscription existe déjà pour cette adresse. Vous allez y être conduit.' },
-    en: { t1: 'Sign up', google: 'Continue with Google', fb: 'Continue with Facebook', ou: 'or', mail: 'Email address', suite: 'Continue with email',
+    en: { t1: 'Join the Société unie des journalistes', deja2: 'Already a member?', connexion: 'Sign in', google: 'Continue with Google', fb: 'Continue with Facebook', ou: 'or', mail: 'Email address', suite: 'Continue with email',
       t2: 'Verify your address', envoye: 'A six-digit code has just been sent to', code: 'Verification code', valable: 'The code is valid for four hours.',
       renvoi: 'Send a new code', renvoiDans: 'New code available in', modif: 'Change address', verifier: 'Verify',
       t3: 'About you', t3b: 'This information may be checked by the board.', prenom: 'First name', nom: 'Last name',
@@ -22,7 +22,7 @@
       cgu: 'By clicking Continue, I accept the <a href="charte' + P + '.html" target="_blank" rel="noopener">terms of use</a>, which include the Munich Declaration, and the <a href="confidentialite' + P + '.html" target="_blank" rel="noopener">privacy policy</a>.',
       errMail: 'Invalid email address.', errNom: 'Enter your first and last name.', errCode: 'Enter the six digits of the code.',
       errRes: 'Could not send. Check your connection and try again.', patience: 'One moment…', deja: 'A sign-up already exists for this address. Taking you there.' },
-    de: { t1: 'Anmeldung', google: 'Weiter mit Google', fb: 'Weiter mit Facebook', ou: 'oder', mail: 'E-Mail-Adresse', suite: 'Weiter per E-Mail',
+    de: { t1: 'Werden Sie Mitglied der Société unie des journalistes', deja2: 'Bereits Mitglied?', connexion: 'Anmelden', google: 'Weiter mit Google', fb: 'Weiter mit Facebook', ou: 'oder', mail: 'E-Mail-Adresse', suite: 'Weiter per E-Mail',
       t2: 'Bestätigen Sie Ihre Adresse', envoye: 'Ein sechsstelliger Code wurde gesendet an', code: 'Bestätigungscode', valable: 'Der Code ist vier Stunden gültig.',
       renvoi: 'Neuen Code senden', renvoiDans: 'Neuer Code möglich in', modif: 'Adresse ändern', verifier: 'Bestätigen',
       t3: 'Zu Ihrer Person', t3b: 'Diese Angaben können vom Vorstand überprüft werden.', prenom: 'Vorname', nom: 'Nachname',
@@ -30,7 +30,7 @@
       cgu: 'Mit Klick auf Weiter akzeptiere ich die <a href="charte' + P + '.html" target="_blank" rel="noopener">Nutzungsbedingungen</a>, einschliesslich der Münchner Erklärung, und die <a href="confidentialite' + P + '.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.',
       errMail: 'Ungültige E-Mail-Adresse.', errNom: 'Geben Sie Vor- und Nachnamen an.', errCode: 'Geben Sie die sechs Ziffern des Codes ein.',
       errRes: 'Senden nicht möglich. Prüfen Sie Ihre Verbindung.', patience: 'Einen Moment…', deja: 'Für diese Adresse besteht bereits eine Anmeldung. Sie werden weitergeleitet.' },
-    es: { t1: 'Inscripción', google: 'Continuar con Google', fb: 'Continuar con Facebook', ou: 'o', mail: 'Correo electrónico', suite: 'Continuar por correo',
+    es: { t1: 'Únase a la Société unie des journalistes', deja2: '¿Ya es socio?', connexion: 'Iniciar sesión', google: 'Continuar con Google', fb: 'Continuar con Facebook', ou: 'o', mail: 'Correo electrónico', suite: 'Continuar por correo',
       t2: 'Verifique su dirección', envoye: 'Se acaba de enviar un código de seis cifras a', code: 'Código de verificación', valable: 'El código es válido durante cuatro horas.',
       renvoi: 'Enviar otro código', renvoiDans: 'Nuevo código posible en', modif: 'Cambiar la dirección', verifier: 'Verificar',
       t3: 'Sus datos', t3b: 'El comité puede verificar esta información.', prenom: 'Nombre', nom: 'Apellidos',
@@ -44,7 +44,7 @@
   var st = { email: '', verif: '', jg: '' };
 
   var css = document.createElement('style');
-  css.textContent = '#inscription{max-width:28rem}#inscription .dots{display:flex;gap:6px;margin:0 0 1.2rem}#inscription .dots i{width:9px;height:9px;border-radius:9px;border:1.5px solid var(--navy,#1D3C6E)}#inscription .dots i.on{width:26px;background:var(--navy,#1D3C6E)}#inscription .dots i.fait{background:var(--navy,#1D3C6E)}' +
+  css.textContent = '#inscription{max-width:29rem;margin:0 auto}#inscription h4.t1{text-align:center;font-size:1.9rem;line-height:1.2;margin:0 0 1.6rem}#inscription .deja{text-align:center;margin:1.4rem 0 0;color:var(--muted,#55627A)}#inscription .deja a{font-weight:700;color:inherit}#inscription .dots{display:flex;gap:6px;margin:0 0 1.2rem}#inscription .dots i{width:9px;height:9px;border-radius:9px;border:1.5px solid var(--navy,#1D3C6E)}#inscription .dots i.on{width:26px;background:var(--navy,#1D3C6E)}#inscription .dots i.fait{background:var(--navy,#1D3C6E)}' +
     '#inscription h4{font-family:var(--display,Georgia,serif);font-size:1.5rem;margin:0 0 .4rem}#inscription .sous{color:var(--muted,#55627A);margin:0 0 1rem}' +
     '#inscription label{display:block;font-weight:600;margin:.9rem 0 .35rem}#inscription input{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;padding:.75rem .8rem;border:1px solid var(--line,#D9DEE7);border-radius:6px;background:var(--surface,#fff);color:inherit}' +
     '#inscription .code{letter-spacing:.6em;text-align:center;font-family:var(--mono,monospace);font-size:1.5rem}#inscription .b{display:block;width:100%;min-height:48px;margin-top:1rem;padding:.7rem 1rem;font:inherit;font-size:16px;font-weight:700;line-height:1.2;border-radius:8px;cursor:pointer;border:0;transition:background .15s}' +
@@ -63,10 +63,11 @@
   var G = '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 
   function etape1() {
-    root.innerHTML = dots(1) + '<h4>' + T.t1 + '</h4>' +
+    root.innerHTML = '<h4 class="t1">' + T.t1 + '</h4>' +
       '<button type="button" class="b g" id="i-g">' + G + T.google + '</button>' + (FB_APP ? '<button type="button" class="b g" id="i-f">' + FBI + T.fb + '</button>' : '') + '<div class="ou">' + T.ou + '</div>' +
       '<label for="i-mail">' + T.mail + '</label><input id="i-mail" type="email" autocomplete="email" inputmode="email" value="' + esc(st.email) + '">' +
-      '<p class="err" role="alert" hidden></p><button type="button" class="b p" id="i-suite">' + T.suite + '</button>';
+      '<p class="err" role="alert" hidden></p><button type="button" class="b p" id="i-suite">' + T.suite + '</button>' +
+      '<p class="deja">' + T.deja2 + ' <a href="espace-membres' + P + '.html">' + T.connexion + '</a></p>';
     var b = root.querySelector('#i-suite'), m = root.querySelector('#i-mail');
     m.addEventListener('keydown', function (e) { if (e.key === 'Enter') b.click(); });
     b.onclick = function () {
@@ -121,9 +122,9 @@
   }
 
   function etape2() {
-    root.innerHTML = dots(2) + '<h4>' + T.t2 + '</h4><p class="sous">' + T.envoye + ' <strong>' + esc(st.email) + '</strong>.</p>' +
+    root.innerHTML = '<h4>' + T.t2 + '</h4><p class="sous">' + T.envoye + ' <strong>' + esc(st.email) + '</strong>.</p>' +
       '<label for="i-code">' + T.code + '</label><input id="i-code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*">' +
-      '<p class="aide">' + T.valable + '</p><p class="err" role="alert" hidden></p><button type="button" class="b p" id="i-v">' + T.verifier + '</button>' +
+      '<p class="err" role="alert" hidden></p><button type="button" class="b p" id="i-v">' + T.verifier + '</button>' +
       '<button type="button" class="lien" id="i-r" disabled></button><br><button type="button" class="lien" id="i-m">' + T.modif + '</button>';
     var c = root.querySelector('#i-code'), b = root.querySelector('#i-v'), r = root.querySelector('#i-r');
     c.focus();
@@ -142,10 +143,10 @@
   }
 
   function etape3(pr, no) {
-    root.innerHTML = dots(3) + '<h4>' + T.t3 + '</h4><p class="sous">' + T.t3b + '</p>' +
+    root.innerHTML = '<h4>' + T.t3 + '</h4>' +
       '<label for="i-p">' + T.prenom + '</label><input id="i-p" autocomplete="given-name" value="' + esc(pr) + '">' +
       '<label for="i-n">' + T.nom + '</label><input id="i-n" autocomplete="family-name" value="' + esc(no) + '">' +
-      '<label for="i-t">' + T.tel + '</label><input id="i-t" type="tel" autocomplete="tel" inputmode="tel"><p class="aide">' + T.telAide + '</p>' +
+      '<label for="i-t">' + T.tel + '</label><input id="i-t" type="tel" autocomplete="tel" inputmode="tel">' +
       '<p class="err" role="alert" hidden></p><button type="button" class="b p" id="i-c">' + T.continuer + '</button><p class="cgu">' + T.cgu + '</p>';
     var b = root.querySelector('#i-c');
     b.onclick = function () {
