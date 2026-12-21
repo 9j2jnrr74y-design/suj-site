@@ -2,10 +2,11 @@
 (function () {
   var API = window.SUJ_API || 'https://script.google.com/macros/s/AKfycbzvDI6yuaWSI1uQ-XBpg7DDcE1FzAHmWC7a_gkuqNCuRkdLADzu0lrwhkWGQqsHch348g/exec';
   var GID = '214757946642-k9tb3natu80id9ea61r5odsf1rcvhaie.apps.googleusercontent.com';
+  var FB_APP = window.SUJ_FB_APP || '';
   var L = (document.documentElement.lang || 'fr').slice(0, 2);
   var P = { fr: '', en: '-en', de: '-de', es: '-es' }[L] || '';
   var TT = {
-    fr: { t1: 'Inscription', google: 'Continuer avec Google', ou: 'ou', mail: 'Adresse électronique', suite: 'Continuer par e-mail',
+    fr: { t1: 'Inscription', google: 'Continuer avec Google', fb: 'Continuer avec Facebook', ou: 'ou', mail: 'Adresse électronique', suite: 'Continuer par e-mail',
       t2: 'Vérifiez votre adresse', envoye: 'Un code à six chiffres vient d\'être envoyé à', code: 'Code de vérification', valable: 'Le code est valable quatre heures.',
       renvoi: 'Renvoyer un code', renvoiDans: 'Nouveau code possible dans', modif: 'Modifier l\'adresse', verifier: 'Vérifier',
       t3: 'Votre identité', t3b: 'Ces informations peuvent être vérifiées par le bureau.', prenom: 'Prénom', nom: 'Nom',
@@ -13,7 +14,7 @@
       cgu: 'En cliquant sur Continuer, j\'accepte les <a href="charte' + P + '.html" target="_blank" rel="noopener">conditions générales d\'utilisation</a>, qui comprennent la Déclaration de Munich, et la <a href="confidentialite' + P + '.html" target="_blank" rel="noopener">politique de confidentialité</a>.',
       errMail: 'Adresse électronique non valable.', errNom: 'Indiquez votre prénom et votre nom.', errCode: 'Saisissez les six chiffres du code.',
       errRes: 'Envoi impossible. Vérifiez votre réseau et réessayez.', patience: 'Un instant…', deja: 'Une inscription existe déjà pour cette adresse. Vous allez y être conduit.' },
-    en: { t1: 'Sign up', google: 'Continue with Google', ou: 'or', mail: 'Email address', suite: 'Continue with email',
+    en: { t1: 'Sign up', google: 'Continue with Google', fb: 'Continue with Facebook', ou: 'or', mail: 'Email address', suite: 'Continue with email',
       t2: 'Verify your address', envoye: 'A six-digit code has just been sent to', code: 'Verification code', valable: 'The code is valid for four hours.',
       renvoi: 'Send a new code', renvoiDans: 'New code available in', modif: 'Change address', verifier: 'Verify',
       t3: 'About you', t3b: 'This information may be checked by the board.', prenom: 'First name', nom: 'Last name',
@@ -21,7 +22,7 @@
       cgu: 'By clicking Continue, I accept the <a href="charte' + P + '.html" target="_blank" rel="noopener">terms of use</a>, which include the Munich Declaration, and the <a href="confidentialite' + P + '.html" target="_blank" rel="noopener">privacy policy</a>.',
       errMail: 'Invalid email address.', errNom: 'Enter your first and last name.', errCode: 'Enter the six digits of the code.',
       errRes: 'Could not send. Check your connection and try again.', patience: 'One moment…', deja: 'A sign-up already exists for this address. Taking you there.' },
-    de: { t1: 'Anmeldung', google: 'Weiter mit Google', ou: 'oder', mail: 'E-Mail-Adresse', suite: 'Weiter per E-Mail',
+    de: { t1: 'Anmeldung', google: 'Weiter mit Google', fb: 'Weiter mit Facebook', ou: 'oder', mail: 'E-Mail-Adresse', suite: 'Weiter per E-Mail',
       t2: 'Bestätigen Sie Ihre Adresse', envoye: 'Ein sechsstelliger Code wurde gesendet an', code: 'Bestätigungscode', valable: 'Der Code ist vier Stunden gültig.',
       renvoi: 'Neuen Code senden', renvoiDans: 'Neuer Code möglich in', modif: 'Adresse ändern', verifier: 'Bestätigen',
       t3: 'Zu Ihrer Person', t3b: 'Diese Angaben können vom Vorstand überprüft werden.', prenom: 'Vorname', nom: 'Nachname',
@@ -29,7 +30,7 @@
       cgu: 'Mit Klick auf Weiter akzeptiere ich die <a href="charte' + P + '.html" target="_blank" rel="noopener">Nutzungsbedingungen</a>, einschliesslich der Münchner Erklärung, und die <a href="confidentialite' + P + '.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.',
       errMail: 'Ungültige E-Mail-Adresse.', errNom: 'Geben Sie Vor- und Nachnamen an.', errCode: 'Geben Sie die sechs Ziffern des Codes ein.',
       errRes: 'Senden nicht möglich. Prüfen Sie Ihre Verbindung.', patience: 'Einen Moment…', deja: 'Für diese Adresse besteht bereits eine Anmeldung. Sie werden weitergeleitet.' },
-    es: { t1: 'Inscripción', google: 'Continuar con Google', ou: 'o', mail: 'Correo electrónico', suite: 'Continuar por correo',
+    es: { t1: 'Inscripción', google: 'Continuar con Google', fb: 'Continuar con Facebook', ou: 'o', mail: 'Correo electrónico', suite: 'Continuar por correo',
       t2: 'Verifique su dirección', envoye: 'Se acaba de enviar un código de seis cifras a', code: 'Código de verificación', valable: 'El código es válido durante cuatro horas.',
       renvoi: 'Enviar otro código', renvoiDans: 'Nuevo código posible en', modif: 'Cambiar la dirección', verifier: 'Verificar',
       t3: 'Sus datos', t3b: 'El comité puede verificar esta información.', prenom: 'Nombre', nom: 'Apellidos',
@@ -63,7 +64,7 @@
 
   function etape1() {
     root.innerHTML = dots(1) + '<h4>' + T.t1 + '</h4>' +
-      '<button type="button" class="b g" id="i-g">' + G + T.google + '</button><div class="ou">' + T.ou + '</div>' +
+      '<button type="button" class="b g" id="i-g">' + G + T.google + '</button>' + (FB_APP ? '<button type="button" class="b g" id="i-f">' + FBI + T.fb + '</button>' : '') + '<div class="ou">' + T.ou + '</div>' +
       '<label for="i-mail">' + T.mail + '</label><input id="i-mail" type="email" autocomplete="email" inputmode="email" value="' + esc(st.email) + '">' +
       '<p class="err" role="alert" hidden></p><button type="button" class="b p" id="i-suite">' + T.suite + '</button>';
     var b = root.querySelector('#i-suite'), m = root.querySelector('#i-mail');
@@ -78,6 +79,7 @@
       }).catch(function () { occupe(b, false); erreur(T.errRes); });
     };
     root.querySelector('#i-g').onclick = viaGoogle;
+    if (FB_APP) root.querySelector('#i-f').onclick = viaFacebook;
   }
 
   function viaGoogle() {
@@ -95,6 +97,27 @@
     }
     if (window.google && google.accounts && google.accounts.oauth2) return go();
     var x = document.createElement('script'); x.src = 'https://accounts.google.com/gsi/client'; x.async = true; x.onload = go; x.onerror = function () { b.disabled = false; }; document.head.appendChild(x);
+  }
+
+
+  var FBI = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 19.5v-6.2h2.1l.3-2.5h-2.4V9.3c0-.7.2-1.2 1.2-1.2h1.3V5.9c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H8.7v2.5h2.1v6.2z"/></svg>';
+  function chargerFB(cb) {
+    if (window.FB) return cb();
+    window.fbAsyncInit = function () { FB.init({ appId: FB_APP, version: 'v19.0' }); cb(); };
+    var x = document.createElement('script'); x.src = 'https://connect.facebook.net/' + ({ en: 'en_GB', de: 'de_DE', es: 'es_ES' }[L] || 'fr_FR') + '/sdk.js'; x.async = true; document.head.appendChild(x);
+  }
+  function viaFacebook() {
+    var b = root.querySelector('#i-f'); b.disabled = true;
+    chargerFB(function () {
+      FB.login(function (r) {
+        b.disabled = false;
+        if (!r || !r.authResponse) return;
+        post({ action: 'inscriptionFacebook', fbtoken: r.authResponse.accessToken }).then(function (x) {
+          if (!x.ok) return erreur(x.message);
+          st.verif = x.verif; st.email = x.email; etape3(x.prenom || '', x.nom || '');
+        }).catch(function () { erreur(T.errRes); });
+      }, { scope: 'public_profile,email' });
+    });
   }
 
   function etape2() {

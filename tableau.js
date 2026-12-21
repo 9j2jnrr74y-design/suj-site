@@ -2,6 +2,7 @@
 (function () {
   var API = window.SUJ_API || 'https://script.google.com/macros/s/AKfycbzvDI6yuaWSI1uQ-XBpg7DDcE1FzAHmWC7a_gkuqNCuRkdLADzu0lrwhkWGQqsHch348g/exec';
   var GID = '214757946642-k9tb3natu80id9ea61r5odsf1rcvhaie.apps.googleusercontent.com';
+  var FB_APP = window.SUJ_FB_APP || '';
   var root = document.getElementById('tableau'); if (!root) return;
   var q = new URLSearchParams(location.search), D = q.get('d') || '', C = q.get('c') || '';
   var etat = null;
@@ -49,12 +50,14 @@
       '<div class="rech">' + LOUPE + '<input id="t-rech" type="search" placeholder="Rechercher un sociétaire par son nom" autocomplete="off"></div>' +
       '<p class="astuce">Tapez le nom complet de la personne pour de meilleurs résultats.</p><ul id="t-res"></ul>' +
       '<h2>Suggestions</h2><button type="button" class="carnet" id="t-carnet"><span>Trouvez plus de suggestions via vos contacts Google<small id="t-sync">' + (r.sync ? 'Synchronisé le ' + esc(r.sync) : 'Vos contacts sont enregistrés par la Société pour vous proposer des parrains.') + '</small></span><span aria-hidden="true">→</span></button>' +
+      (FB_APP ? '<button type="button" class="carnet" id="t-fb" style="margin-top:.6rem"><span>Connecter votre carnet d\'adresses Facebook<small id="t-fsync">' + (r.fsync ? 'Synchronisé le ' + esc(r.fsync) : 'Seuls les amis qui ont eux-mêmes relié leur compte Facebook au site sont retrouvés.') + '</small></span><span aria-hidden="true">+</span></button>' : '') +
       '<p class="err" id="t-cerr" hidden></p>' +
       (sugg ? '<ul>' + sugg + '</ul>' : '<p class="vide">Aucune suggestion pour l\'instant. Cherchez vos confrères par leur nom ou connectez vos contacts.</p>') +
       panneau(r);
     var t, inp = root.querySelector('#t-rech');
     inp.addEventListener('input', function () { clearTimeout(t); t = setTimeout(chercher, 350); });
     root.querySelector('#t-carnet').onclick = carnet;
+    if (FB_APP) root.querySelector('#t-fb').onclick = carnetFB;
   }
 
   function panneau(r) {
@@ -132,6 +135,25 @@
     var x = document.createElement('script'); x.src = 'https://accounts.google.com/gsi/client'; x.async = true; x.onload = go; x.onerror = ko; document.head.appendChild(x);
   }
 
+
+  function carnetFB() {
+    var b = root.querySelector('#t-fb'), er = root.querySelector('#t-cerr');
+    function ko(m) { b.disabled = false; er.textContent = m || 'La connexion à Facebook n\'a pas abouti. Réessayez.'; er.hidden = false; }
+    function go() {
+      FB.login(function (r) {
+        if (!r || !r.authResponse) return ko('Vous n\'avez pas autorisé la connexion de votre carnet d\'adresses Facebook.');
+        post({ action: 'carnetFacebook', fbtoken: r.authResponse.accessToken }).then(function (x) {
+          if (!x.ok) return ko(x.message);
+          etat.suggestions = x.suggestions; etat.fsync = x.quand; afficher(etat);
+        }).catch(function () { ko(); });
+      }, { scope: 'public_profile,user_friends' });
+    }
+    b.disabled = true; er.hidden = true;
+    if (window.FB) return go();
+    window.fbAsyncInit = function () { FB.init({ appId: FB_APP, version: 'v19.0' }); go(); };
+    var x = document.createElement('script'); x.src = 'https://connect.facebook.net/fr_FR/sdk.js'; x.async = true; x.onerror = function () { ko(); }; document.head.appendChild(x);
+  }
+
   function lire(token) {
     var out = [], hd = { Authorization: 'Bearer ' + token };
     function page(url, cle, pt) {
@@ -155,7 +177,7 @@
   function charger() {
     post({ action: 'tableau' }).then(function (r) {
       if (!r.ok) { root.innerHTML = '<p class="err">' + esc(r.message) + '</p>'; return; }
-      if (etat && etat.sync) r.sync = etat.sync;
+      if (etat && etat.sync) r.sync = etat.sync; if (etat && etat.fsync) r.fsync = etat.fsync;
       afficher(r);
     }).catch(function () { root.innerHTML = '<p class="err">Erreur du service. Réessayez dans un instant.</p>'; });
   }
