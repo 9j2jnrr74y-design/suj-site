@@ -15,6 +15,7 @@
     '#tableau .ini{flex:none;width:46px;height:46px;border-radius:46px;background:var(--navy,#1D3C6E);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}' +
     '#tableau .qui{flex:1;min-width:0}#tableau .qui b{display:block}#tableau .qui span{font-size:.85rem;color:var(--muted,#55627A)}#tableau .tag{display:inline-block;background:#ECEEF2;border-radius:20px;padding:.1rem .55rem;margin-right:.4rem;font-size:.8rem}' +
     '#tableau .plus{flex:none;width:46px;height:46px;border:0;border-radius:10px;background:#ECEEF2;cursor:pointer;font-size:1.4rem;color:var(--navy,#1D3C6E)}#tableau .plus:disabled{opacity:.5}' +
+    '#tableau .chemin{display:flex;align-items:center;gap:.35rem;margin-top:.3rem;font-size:.8rem;color:var(--muted,#55627A)}#tableau .chemin i{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:20px;background:#C8102E;color:#fff;font-style:normal;font-size:.62rem;font-weight:700;margin-right:-.15rem;border:1.5px solid #fff}#tableau .chemin i:last-of-type{margin-right:.25rem}' +
     '#tableau .vide{color:var(--muted,#55627A)}#tableau .panneau{position:sticky;bottom:0;background:var(--surface,#fff);border-top:1px solid var(--line,#D9DEE7);box-shadow:0 -8px 20px rgba(22,35,58,.08);padding:1rem 1.1rem 1.2rem;margin-top:2rem;border-radius:14px 14px 0 0}' +
     '#tableau .jauge{position:relative;height:8px;border-radius:8px;background:#ECEEF2;margin:1rem 0 1.6rem}#tableau .jauge i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:#C8102E}#tableau .jauge i.ok{background:#2E7D4F}' +
     '#tableau .jauge em{position:absolute;top:-3px;width:14px;height:14px;margin-left:-7px;border-radius:14px;background:#C9CED8}#tableau .jauge span{position:absolute;top:16px;transform:translateX(-50%);font-size:.8rem;color:var(--muted,#55627A);font-style:normal}' +
@@ -33,14 +34,16 @@
   root.innerHTML = '<p>Chargement…</p>';
 
   function ligne(m, sousTitre) {
-    return '<li><span class="ini">' + ini(m.nom) + '</span><span class="qui"><b>' + esc(m.nom) + '</b><span>' + sousTitre + '</span></span>' +
+    var ch = (m.liens && m.liens.length) ? '<span class="chemin">' + m.liens.slice(0, 2).map(function (n) { return '<i title="' + esc(n) + '">' + ini(n) + '</i>'; }).join('') +
+      'Parrainage en commun avec ' + esc(m.liens[0]) + (m.liens.length > 1 ? ' et ' + (m.liens.length - 1) + ' autre' + (m.liens.length > 2 ? 's' : '') : '') + '</span>' : '';
+    return '<li><span class="ini">' + ini(m.nom) + '</span><span class="qui"><b>' + esc(m.nom) + '</b><span>' + sousTitre + '</span>' + ch + '</span>' +
       '<button type="button" class="plus" data-ref="' + esc(m.ref) + '" data-nom="' + esc(m.nom) + '"' + (m.deja ? ' disabled title="Demande déjà envoyée"' : ' aria-label="Demander le parrainage de ' + esc(m.nom) + '"') + '>' + (m.deja ? '✓' : '+') + '</button></li>';
   }
 
   function afficher(r) {
     etat = r;
     var sugg = (r.suggestions || []).map(function (m) {
-      return ligne(m, (m.motif === 'contacts' ? '<span class="tag">Fait partie de vos contacts</span>' : '<span class="tag">Suggestion</span>') + nbp(m.parrains));
+      return ligne(m, (m.motif === 'contacts' ? '<span class="tag">Fait partie de vos contacts</span>' : m.motif === 'reseau' ? '<span class="tag">Chemin de parrainage</span>' : '<span class="tag">Suggestion</span>') + nbp(m.parrains));
     }).join('');
     root.innerHTML = '<p class="salut">Bienvenue ' + esc(r.prenom) + '</p><h1>Trouvez vos parrains parmi vos confrères</h1>' +
       '<div class="rech">' + LOUPE + '<input id="t-rech" type="search" placeholder="Rechercher un sociétaire par son nom" autocomplete="off"></div>' +
