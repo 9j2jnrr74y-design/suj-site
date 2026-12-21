@@ -98,7 +98,8 @@
       b.disabled = true; b.textContent = 'Envoi…';
       post({ action: 'demander', ref: ref, message: ta.value.trim() }).then(function (r) {
         if (!r.ok) { b.disabled = false; b.textContent = 'Envoyer une demande'; er.textContent = r.message; er.hidden = false; return; }
-        fermer(); charger();
+        fermer(); var ts = document.createElement('div'); ts.className = 'toast'; ts.setAttribute('role', 'status'); ts.textContent = 'Demande envoyée à ' + nom + '.'; root.appendChild(ts); setTimeout(function () { ts.remove(); }, 4000);
+        etat.demandes = r.demandes; etat.etat = r.etat; etat.suggestions = (etat.suggestions || []).filter(function (s) { return s.ref !== ref; }); afficher(etat);
       }).catch(function () { b.disabled = false; b.textContent = 'Envoyer une demande'; er.textContent = 'Erreur du service. Réessayez dans un instant.'; er.hidden = false; });
     };
   }
