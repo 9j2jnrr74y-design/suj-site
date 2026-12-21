@@ -7,10 +7,10 @@
 <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <title>Meinen Ausweis bestellen · Société unie des journalistes</title>
 <meta content="Die Société unie des journalistes ist ein Netzwerk vertrauenswürdiger Fachleute: von ihresgleichen kooptierte Journalisten, ein Mitgliederausweis, Rechtsschutz und Unterstützung im Einsatz. Sitz in Genf." name="description"/>
-<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="favicon.svg?v=2" rel="icon" type="image/svg+xml"/>
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <style id="burger-fix">.burger{align-items:center!important;color:#000}.burger span{width:22px!important;min-width:22px;height:2px!important;background:#000!important;flex:none}</style>
-<!--app--><link href="manifest.webmanifest" rel="manifest"/><link href="apple-touch-icon.png" rel="apple-touch-icon"/><meta content="#1D3C6E" name="theme-color"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="yes" name="mobile-web-app-capable"/><meta content="SUJ" name="apple-mobile-web-app-title"/><!--/app-->
+<!--app--><link href="manifest.webmanifest?v=2" rel="manifest"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon"/><meta content="#1D3C6E" name="theme-color"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="yes" name="mobile-web-app-capable"/><meta content="SUJ" name="apple-mobile-web-app-title"/><!--/app-->
 <meta content="noindex" name="robots"/>
 <link rel="alternate" hreflang="fr" href="https://suj-presse.ch/carte.html"><link rel="alternate" hreflang="en" href="https://suj-presse.ch/carte-en.html"><link rel="alternate" hreflang="de" href="https://suj-presse.ch/carte-de.html"><link rel="alternate" hreflang="es" href="https://suj-presse.ch/carte-es.html"><style>
 details.lang{position:relative;flex:none;margin-left:.6rem}
@@ -339,7 +339,7 @@ header.top .wrap{flex-wrap:nowrap}
 </div>
 <div class="prose">
 <h3 class="cardtitle">Ihre Daten, nach dem Versand gelöscht</h3>
-<p>Diese Angaben dienen ausschliesslich der Herstellung und dem Versand Ihres Ausweises. Sobald der Ausweis an die Druckerei gegangen ist, löschen wir Ihr Foto, Ihre Adresse, Ihr Geburtsdatum und Ihren Geburtsort sowie Ihre Staatsangehörigkeit.</p>
+<p>Diese Angaben dienen ausschliesslich der Herstellung und dem Versand Ihres Ausweises. Sobald der Ausweis an die Druckerei gegangen ist, löschen wir Ihr Foto, Ihre Unterschrift, Ihre Adresse, Ihr Geburtsdatum und Ihren Geburtsort sowie Ihre Staatsangehörigkeit.</p>
 <p>Wir behalten nur Ihren Namen, Ihre E-Mail-Adresse, die Nummer und das Ablaufdatum des Ausweises sowie den gesetzlich vorgeschriebenen Zahlungsnachweis.</p>
 </div>
 </div>
@@ -369,9 +369,13 @@ header.top .wrap{flex-wrap:nowrap}
 <legend>Passfoto</legend>
 <div class="f"><label for="photo">Frontalfoto vor hellem Hintergrund (JPEG oder PNG)</label><input accept="image/jpeg,image/png" id="photo" name="photo" required="" type="file"/></div>
 </fieldset>
+<fieldset>
+<legend>Signature</legend>
+<div class="f"><label for="signature">Foto Ihrer Unterschrift (JPEG oder PNG)</label><input accept="image/jpeg,image/png" id="signature" name="signature" required="" type="file"/><span class="hint">Unterschreiben Sie mit schwarzer Tinte auf einem weissen Blatt und fotografieren Sie die Unterschrift aus der Nähe. Sie wird auf die Vorderseite des Ausweises gedruckt.</span></div>
+</fieldset>
 <fieldset class="checks">
 <legend>Einwilligung</legend>
-<label class="ck"><input id="c2" name="consentement_donnees" required="" type="checkbox" value="oui"/> <span>Ich bin einverstanden, dass die Société diese Angaben und mein Foto zur Herstellung und zum Versand meines Ausweises verwendet. Sie werden nach dem Versand des Ausweises gelöscht, gemäss der <a href="confidentialite-de.html" rel="noopener" target="_blank">Datenschutzerklärung</a>.</span></label>
+<label class="ck"><input id="c2" name="consentement_donnees" required="" type="checkbox" value="oui"/> <span>Ich bin einverstanden, dass die Société diese Angaben, mein Foto und meine Unterschrift zur Herstellung und zum Versand meines Ausweises verwendet. Sie werden nach dem Versand des Ausweises gelöscht, gemäss der <a href="confidentialite-de.html" rel="noopener" target="_blank">Datenschutzerklärung</a>.</span></label>
 </fieldset>
 <p class="err" hidden="" id="err" role="alert"></p>
 <button class="btn primary submit" type="submit">Meinen Ausweis bestellen</button>
@@ -401,6 +405,7 @@ header.top .wrap{flex-wrap:nowrap}
   var API='https://script.google.com/macros/s/AKfycbzvDI6yuaWSI1uQ-XBpg7DDcE1FzAHmWC7a_gkuqNCuRkdLADzu0lrwhkWGQqsHch348g/exec';
   function jeton(){try{return sessionStorage.getItem('suj_j')}catch(e){return null}}
   if(!jeton()){var e0=$('err');e0.innerHTML='Melden Sie sich zuerst in Ihrem <a href="espace-membres-de.html">Mitgliederbereich</a> an, um Ihren Ausweis zu bestellen.';e0.hidden=false;}
+  function signature(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,900/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);var g=cv.getContext('2d');g.drawImage(im,0,0,cv.width,cv.height);var d=g.getImageData(0,0,cv.width,cv.height),p=d.data;for(var i=0;i<p.length;i+=4){var l=0.299*p[i]+0.587*p[i+1]+0.114*p[i+2];var a=Math.max(0,Math.min(255,(200-l)*2.5));p[i]=22;p[i+1]=35;p[i+2]=58;p[i+3]=a;}g.putImageData(d,0,0);cb(cv.toDataURL('image/png'));};im.onerror=function(){cb('');};im.src=r.result;};r.readAsDataURL(file);}
   function photo(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,900/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);cb(cv.toDataURL('image/jpeg',0.88));};im.onerror=function(){cb('');};im.src=r.result;};r.readAsDataURL(file);}
   f.addEventListener('submit',function(e){
     e.preventDefault();var bad=[];
@@ -417,9 +422,11 @@ header.top .wrap{flex-wrap:nowrap}
     var v=function(i){return $(i).value.trim();},btn=f.querySelector('.submit');btn.disabled=true;
     photo($('photo').files[0],function(ph){
       if(!ph){btn.disabled=false;err.textContent="Das Foto konnte nicht gelesen werden. Wählen Sie eine JPEG- oder PNG-Datei.";err.hidden=false;return;}
+      signature($('signature').files[0],function(sg){
+      if(!sg){btn.disabled=false;err.textContent="La signature n'a pas pu être lue. Choisissez un fichier JPEG ou PNG.";err.hidden=false;return;}
       fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'carte',jeton:jeton(),
         naissance:v('naissance'),lieu:v('lieu'),nationalite:v('nationalite'),pays:v('pays'),adresse:v('adresse'),cp:v('cp'),ville:v('ville'),
-        photo:ph})})
+        photo:ph,signature:sg})})
       .then(function(r){return r.json();}).then(function(r){btn.disabled=false;
         if(!r.ok){err.textContent=r.message||'Die Bestellung konnte nicht erfasst werden.';err.hidden=false;return;}
         var o=$('ok-carte');o.innerHTML='';var h=document.createElement('h3');h.textContent='Bestellung erfasst: Ausweis Nr. '+r.numero;o.appendChild(h);
@@ -427,6 +434,7 @@ header.top .wrap{flex-wrap:nowrap}
         var p2=document.createElement('p');p2.textContent='Diese Anweisungen wurden Ihnen auch per E-Mail geschickt.';o.appendChild(p2);
         f.hidden=true;o.hidden=false;o.scrollIntoView({block:'start'});})
       .catch(function(){btn.disabled=false;err.textContent='Senden nicht möglich. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.';err.hidden=false;});
+      });
     });
   });
 
@@ -503,7 +511,7 @@ b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttr
 h.querySelectorAll('nav.main a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');b.setAttribute('aria-expanded','false');});});
 })();
 </script>
-<!--pied--><footer class="pied"><div class="pw"><div class="pg"><div class="pm"><a class="wm" href="index-de.html"><img alt="" height="52" src="favicon.svg" width="52"/><span>Société unie<br/>des journalistes</span></a><p>Netzwerk von Journalisten des Vertrauens.</p></div><div><h2>Brauchen Sie Hilfe?</h2><ul><li><a href="faq-de.html#trois-parrains">Wie finde ich drei Paten</a></li><li><a href="faq-de.html#parrain">Was ist ein Pate?</a></li><li><a href="faq-de.html#carte">Der Mitgliedsausweis</a></li><li><a href="verif.html">Einen Ausweis prüfen</a></li><li><a href="faq-de.html">Weitere häufige Fragen</a></li></ul></div><div><h2>Rechtliches</h2><ul><li><a href="mentions-legales-de.html">Impressum</a></li><li><a href="charte-de.html">Allgemeine Nutzungsbedingungen</a></li><li><a href="confidentialite-de.html">Datenschutzerklärung</a></li><li><a href="confidentialite-de.html#cookies">Cookies</a></li></ul></div><div><h2>Sprache der Website</h2><ul><li><a href="https://suj-presse.ch/carte.html" hreflang="fr" lang="fr">Français</a></li><li><a href="https://suj-presse.ch/carte-en.html" hreflang="en" lang="en">English</a></li><li><a href="https://suj-presse.ch/carte-de.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="https://suj-presse.ch/carte-es.html" hreflang="es" lang="es">Español</a></li></ul></div></div><div class="pb"><p class="rs" id="reseaux"></p><p>© 2026 Société unie des journalistes · Genf</p></div></div></footer><style id="pied-css">
+<!--pied--><footer class="pied"><div class="pw"><div class="pg"><div class="pm"><a class="wm" href="index-de.html"><img alt="" height="52" src="favicon.svg?v=2" width="52"/><span>Société unie<br/>des journalistes</span></a><p>Netzwerk von Journalisten des Vertrauens.</p></div><div><h2>Brauchen Sie Hilfe?</h2><ul><li><a href="faq-de.html#trois-parrains">Wie finde ich drei Paten</a></li><li><a href="faq-de.html#parrain">Was ist ein Pate?</a></li><li><a href="faq-de.html#carte">Der Mitgliedsausweis</a></li><li><a href="verif.html">Einen Ausweis prüfen</a></li><li><a href="faq-de.html">Weitere häufige Fragen</a></li></ul></div><div><h2>Rechtliches</h2><ul><li><a href="mentions-legales-de.html">Impressum</a></li><li><a href="charte-de.html">Allgemeine Nutzungsbedingungen</a></li><li><a href="confidentialite-de.html">Datenschutzerklärung</a></li><li><a href="confidentialite-de.html#cookies">Cookies</a></li></ul></div><div><h2>Sprache der Website</h2><ul><li><a href="https://suj-presse.ch/carte.html" hreflang="fr" lang="fr">Français</a></li><li><a href="https://suj-presse.ch/carte-en.html" hreflang="en" lang="en">English</a></li><li><a href="https://suj-presse.ch/carte-de.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="https://suj-presse.ch/carte-es.html" hreflang="es" lang="es">Español</a></li></ul></div></div><div class="pb"><p class="rs" id="reseaux"></p><p>© 2026 Société unie des journalistes · Genf</p></div></div></footer><style id="pied-css">
 footer.pied{background:#16233A;position:relative;isolation:isolate;overflow:hidden;color:#C9D3E3;font-family:"Inter",system-ui,sans-serif;font-size:.95rem;line-height:1.6;padding:3.2rem 0 0;margin-top:0}
 footer.pied::before{content:"";position:absolute;inset:0;background:url(footer.jpg) center 40%/cover no-repeat;z-index:-2}
 footer.pied::after{content:"";position:absolute;inset:0;background:rgba(22,35,58,.68);z-index:-1}
