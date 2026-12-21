@@ -119,8 +119,8 @@
             return post({ action: 'carnetCandidat', contacts: contacts });
           }).then(function (r) {
             if (!r.ok) return ko();
-            if (!r.n) { b.disabled = false; er.textContent = 'Aucun contact n\'a été lu. Avez-vous coché les deux accès aux contacts dans la fenêtre Google ?'; er.hidden = false; }
-            etat.suggestions = r.suggestions; etat.sync = r.quand; afficher(etat);
+            etat.suggestions = r.suggestions; etat.sync = r.n ? r.quand : ''; afficher(etat);
+            if (!r.n) { var e2 = root.querySelector('#t-cerr'); e2.textContent = 'Aucun contact n\'a été lu. Avez-vous coché les deux accès aux contacts dans la fenêtre Google ?'; e2.hidden = false; }
           }).catch(ko);
         }, error_callback: ko }).requestAccessToken();
     }
