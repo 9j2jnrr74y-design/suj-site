@@ -407,7 +407,7 @@ header.top .wrap{flex-wrap:nowrap}
           <h2>Ma carte de sociétaire</h2>
           <p id="m-validite"></p>
           <div class="esub"><h3>Commander ma carte</h3>
-            <p class="what">Une carte nominative, avec photo et code QR de vérification, valable deux ans, pour 20 francs suisses. Les données de fabrication sont effacées dès l'envoi de la carte.</p>
+            <p class="what">Une carte nominative, avec photo et code QR de vérification, valable deux ans, pour CHF 20.–. Les données de fabrication sont effacées dès l'envoi de la carte.</p>
             <p><a class="btn primary" href="carte.html">Commander ma carte</a></p>
             <p id="ren-choix" hidden></p>
             <p class="emsg" id="ren-msg" hidden></p>
@@ -426,7 +426,7 @@ header.top .wrap{flex-wrap:nowrap}
               <div class="f"><label for="b-cp">Code postal</label><input id="b-cp" autocomplete="postal-code"></div>
               <div class="f"><label for="b-ville">Ville</label><input id="b-ville" autocomplete="address-level2"></div>
               <div class="f"><label for="b-pays">Pays</label><select id="b-pays"><option value="CH">Suisse</option><option value="FR">France</option><option value="BE">Belgique</option><option value="LU">Luxembourg</option><option value="DE">Allemagne</option><option value="IT">Italie</option><option value="ES">Espagne</option></select></div>
-              <div class="f"><label for="b-devise">Monnaie</label><select id="b-devise"><option value="CHF">Francs suisses</option><option value="EUR">Euros</option></select></div>
+              <div class="f"><label for="b-devise">Monnaie</label><select id="b-devise"><option value="CHF">CHF</option><option value="EUR">Euros</option></select></div>
             </div>
             <button class="btn primary" id="b-payer" type="button">Payer</button>
             <p class="emsg" id="b-msg" hidden></p>
@@ -450,7 +450,7 @@ function api(o){return fetch(API,{method:'POST',headers:{'Content-Type':'text/pl
 function msg(f,t,ok){var p=f.querySelector('.emsg');p.textContent=t;p.className='emsg'+(ok?' ok':'');p.hidden=!t;}
 function busy(f,b){var x=f.querySelector('button');x.disabled=b;}
 function entrer(r){store('suj_j',r.jeton||read('suj_j'));$('m-nom').textContent=r.nom||'';$('m-contenu').innerHTML=r.html;show('v-membre');$('m-carte').hidden=false;window.scrollTo(0,0);chargerBoutique();}
-function prix(c,d){return (c/100).toFixed(2).replace('.',',').replace(',00','')+(d==='EUR'?' euros':' francs suisses');}
+function prix(c,d){if(d!=='EUR'){var v=(c/100).toFixed(2);return 'CHF '+(v.slice(-3)==='.00'?v.slice(0,-3)+'.–':v);}return (c/100).toFixed(2).replace('.',',').replace(',00','')+' euros';}
 var B={produits:[],panier:[],port:{CHF:0,EUR:0}};
 function chargerBoutique(){api({action:'boutique',jeton:read('suj_j')}).then(function(r){
   if(!r.ok)return;
