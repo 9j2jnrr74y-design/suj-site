@@ -8,7 +8,7 @@
 <title>Mitgliederbereich · Société unie des journalistes</title>
 <meta content="Die Société unie des journalistes ist ein Netzwerk vertrauenswürdiger Fachleute: von ihresgleichen kooptierte Journalisten, ein Presseausweis, Rechtsschutz und Unterstützung im Einsatz." name="description"/>
 <link href="favicon.svg?v=2" rel="icon" type="image/svg+xml"/>
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}.vue-actu #m-carte,.vue-actu #m-boutique,.vue-actu #reseau-suj{display:none!important}.retour-actu{margin:0 0 1.2rem;font-weight:600}.retour-actu a{text-decoration:none}#m-actus .actu-titre{color:inherit;text-decoration:none}#m-actus .actu-titre:hover{text-decoration:underline}</style>
 <style id="burger-fix">.burger{align-items:center!important;color:#000}.burger span{width:22px!important;min-width:22px;height:2px!important;background:#000!important;flex:none}</style>
 <!--app--><link href="manifest.webmanifest?v=2" rel="manifest"/><link href="apple-touch-icon.png?v=2" rel="apple-touch-icon"/><meta content="#1D3C6E" name="theme-color"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="yes" name="mobile-web-app-capable"/><meta content="SUJ" name="apple-mobile-web-app-title"/><!--/app-->
 <style id="join-css">.join,.join-mini{white-space:nowrap!important}@media (max-width:480px){.top .join-mini{padding:.45rem .55rem!important;font-size:.8rem!important}.top .brand span{white-space:nowrap;font-size:.82rem!important}}@media (max-width:430px){.top details.lang{display:none!important}}</style>
@@ -441,7 +441,20 @@ function read(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
 function api(o){o.langue=(document.documentElement.lang||'fr').slice(0,2);return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()});}
 function msg(f,t,ok){var p=f.querySelector('.emsg');p.textContent=t;p.className='emsg'+(ok?' ok':'');p.hidden=!t;}
 function busy(f,b){var x=f.querySelector('button');x.disabled=b;}
-function entrer(r){store('suj_j',r.jeton||read('suj_j'));$('m-nom').textContent=r.nom||'';$('m-contenu').innerHTML=r.html;show('v-membre');$('m-carte').hidden=false;window.scrollTo(0,0);chargerBoutique();}
+function actus(){var box=$('m-contenu'),P=location.pathname.split('/').pop()||'espace-membres-de.html',id=new URLSearchParams(location.search).get('actu');
+ var L=[].slice.call(box.querySelectorAll('.esub[id^="actu-"]'));
+ L.forEach(function(a){var u=P+'?actu='+encodeURIComponent(a.id),s=a.querySelector('summary'),h=a.querySelector('h3');
+  if(h&&!h.querySelector('a')){var x=document.createElement('a');x.href=u;x.className='actu-titre';while(h.firstChild)x.appendChild(h.firstChild);h.appendChild(x);}
+  if(s){var y=s.querySelector('a')||s;if(y.tagName==='A')y.href=u;s.addEventListener('click',function(e){e.preventDefault();location.href=u;});}});
+ if(!id)return;var a=document.getElementById(id);if(!a||L.indexOf(a)<0)return;
+ [].slice.call(box.children).forEach(function(c){if(!c.contains(a))c.hidden=true;});
+ L.forEach(function(o){if(o!==a)o.hidden=true;});
+ var d=a.querySelector('details');if(d){var s=d.querySelector('summary');var w=document.createElement('div');while(d.firstChild){if(d.firstChild!==s)w.appendChild(d.firstChild);else d.removeChild(s);}d.parentNode.replaceChild(w,d);}
+ document.body.classList.add('vue-actu');window.scrollTo(0,0);
+ var t=a.querySelector('h3');if(t)document.title=t.textContent+' · Société unie des journalistes';
+ var r=document.createElement('p');r.className='retour-actu';r.innerHTML='<a href="'+P+'">← Alle Nachrichten für Mitglieder</a>';a.parentNode.insertBefore(r,a);
+ var r2=r.cloneNode(true);a.parentNode.appendChild(r2);}
+function entrer(r){store('suj_j',r.jeton||read('suj_j'));$('m-nom').textContent=r.nom||'';$('m-contenu').innerHTML=r.html;actus();show('v-membre');$('m-carte').hidden=false;window.scrollTo(0,0);chargerBoutique();}
 function prix(c,d){if(d!=='EUR'){var v=(c/100).toFixed(2);return 'CHF '+(v.slice(-3)==='.00'?v.slice(0,-3)+'.–':v);}return (c/100).toFixed(2).replace('.',',').replace(',00','')+' Euro';}
 var B={produits:[],panier:[],port:{CHF:0,EUR:0}};
 function chargerBoutique(){api({action:'boutique',jeton:read('suj_j')}).then(function(r){
