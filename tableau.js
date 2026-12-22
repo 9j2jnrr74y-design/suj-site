@@ -23,11 +23,17 @@
     '#tableau .feuille{position:fixed;inset:0;background:rgba(15,23,38,.55);display:flex;align-items:flex-end;justify-content:center;z-index:80}#tableau .feuille>div{background:var(--surface,#fff);width:100%;max-width:34rem;border-radius:16px 16px 0 0;padding:1.4rem 1.3rem 1.6rem}' +
     '#tableau textarea{width:100%;box-sizing:border-box;min-height:7rem;font:inherit;padding:.8rem;border:1px solid var(--line,#D9DEE7);border-radius:8px}#tableau .b{display:block;width:100%;margin-top:1rem;padding:.85rem;font:inherit;font-weight:700;border:0;border-radius:6px;background:var(--navy,#1D3C6E);color:#fff;cursor:pointer}' +
     '#tableau .ouvrir{display:flex;justify-content:space-between;width:100%;background:none;border:0;font:inherit;font-size:1.2rem;font-weight:700;color:inherit;cursor:pointer;padding:0;font-family:var(--display,Georgia,serif)}#tableau .dem{max-height:40vh;overflow:auto}#tableau .b:disabled{opacity:.55}#tableau .err{color:#C8102E;font-weight:600}#tableau .fermer{float:right;background:none;border:0;font-size:1.6rem;cursor:pointer;line-height:1}';
+  css.textContent += '#tableau img.ini{object-fit:cover;background:#ECEEF2}#tableau .drop{position:absolute;left:0;right:0;top:calc(100% + .5rem);z-index:30;background:var(--surface,#fff);border-radius:16px;box-shadow:0 12px 32px rgba(22,35,58,.18);padding:.6rem 1.1rem}' +
+    '#tableau .drop ul{margin:0}#tableau .drop li{display:block;border-bottom:1px solid var(--line,#D9DEE7);padding:.9rem 0}#tableau .drop li:last-child{border-bottom:0}#tableau .drop .qui{display:flex;align-items:center;gap:.9rem}#tableau .drop .qui span.t{display:block}' +
+    '#tableau .env{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;height:auto;margin-top:.7rem;padding:.8rem;border:0;border-radius:10px;background:#F1F2F4;font:inherit;font-size:1rem;font-weight:700;color:inherit;cursor:pointer}#tableau .env:disabled{opacity:.6;cursor:default}' +
+    '#tableau .piste{display:flex;align-items:center;gap:.8rem;width:100%;padding:.7rem 0;border:0;background:none;font:inherit;text-align:left;color:inherit;cursor:pointer}#tableau .piste .rond{flex:none;width:40px;height:40px;border-radius:40px;background:#F1F2F4;display:flex;align-items:center;justify-content:center}#tableau .piste .rond svg{position:static;transform:none}#tableau .piste.grise{color:var(--muted,#55627A)}#tableau .piste .tourne{margin-left:auto;font-size:1.2rem}' +
+    '#tableau .drop .astuce{border-top:1px solid var(--line,#D9DEE7);margin:.4rem 0 0;padding:.8rem 0 .3rem;font-size:.9rem}#tableau .etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:1rem 0 1.2rem}#tableau .etapes i{height:8px;border-radius:8px;background:#ECEEF2}#tableau .etapes i.on{background:#C8102E}#tableau .etapes.ok i{background:#2E7D4F}';
   document.head.appendChild(css);
 
   function post(o) { o.d = D; o.c = C; return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }).then(function (r) { return r.json(); }); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ini(n) { return esc(String(n).split(/\s+/).filter(Boolean).slice(0, 2).map(function (x) { return x[0]; }).join('').toUpperCase()); }
+  function ava(m, cl) { var p = m && m.photo; if (p && /^(https:\/\/[a-z0-9.-]+\.googleusercontent\.com\/|data:image\/(jpeg|png);base64,)/.test(p)) return '<img class="' + (cl || 'ini') + '" src="' + esc(p) + '" alt="" referrerpolicy="no-referrer">'; return '<span class="' + (cl || 'ini') + '">' + ini(m.nom) + '</span>'; }
   function nbp(n) { return n + ' parrain' + (n > 1 ? 's' : ''); }
   var LOUPE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16233A" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>';
 
@@ -37,8 +43,8 @@
   function ligne(m, sousTitre) {
     var ch = (m.liens && m.liens.length) ? '<span class="chemin">' + m.liens.slice(0, 2).map(function (n) { return '<i title="' + esc(n) + '">' + ini(n) + '</i>'; }).join('') +
       'Parrainage en commun avec ' + esc(m.liens[0]) + (m.liens.length > 1 ? ' et ' + (m.liens.length - 1) + ' autre' + (m.liens.length > 2 ? 's' : '') : '') + '</span>' : '';
-    return '<li><span class="ini">' + ini(m.nom) + '</span><span class="qui"><b>' + esc(m.nom) + '</b><span>' + sousTitre + '</span>' + ch + '</span>' +
-      '<button type="button" class="plus" data-ref="' + esc(m.ref) + '" data-nom="' + esc(m.nom) + '"' + (m.deja ? ' disabled title="Demande déjà envoyée"' : ' aria-label="Demander le parrainage de ' + esc(m.nom) + '"') + '>' + (m.deja ? '✓' : '+') + '</button></li>';
+    return '<li>' + ava(m) + '<span class="qui"><b>' + esc(m.nom) + '</b><span>' + sousTitre + '</span>' + ch + '</span>' +
+      '<button type="button" class="plus" data-ref="' + esc(m.ref) + '" data-nom="' + esc(m.nom) + '" data-photo="' + esc(m.photo || '') + '"' + (m.deja ? ' disabled title="Demande déjà envoyée"' : ' aria-label="Demander le parrainage de ' + esc(m.nom) + '"') + '>' + (m.deja ? '✓' : '+') + '</button></li>';
   }
 
   function afficher(r) {
@@ -46,9 +52,8 @@
     var sugg = (r.suggestions || []).map(function (m) {
       return ligne(m, (m.motif === 'contacts' ? '<span class="tag">Fait partie de vos contacts</span>' : m.motif === 'reseau' ? '<span class="tag">Chemin de parrainage</span>' : '<span class="tag">Suggestion</span>') + nbp(m.parrains));
     }).join('');
-    root.innerHTML = '<p class="salut">Bienvenue ' + esc(r.prenom) + '</p><h1>Trouvez vos parrains parmi vos confrères</h1>' +
-      '<div class="rech">' + LOUPE + '<input id="t-rech" type="search" placeholder="Rechercher un sociétaire par son nom" autocomplete="off"></div>' +
-      '<p class="astuce">Tapez le nom complet de la personne pour de meilleurs résultats.</p><ul id="t-res"></ul>' +
+    root.innerHTML = '<p class="salut">Bienvenue ' + esc(r.prenom) + '</p><h1>Trouvez vos parrains parmi vos confrères et vos proches</h1>' +
+      '<div class="rech">' + LOUPE + '<input id="t-rech" type="search" placeholder="Rechercher parmi vos confrères, vos amis, votre famille" autocomplete="off"><div class="drop" id="t-drop" hidden></div></div>' +
       '<h2>Suggestions</h2><button type="button" class="carnet" id="t-carnet"><span>Trouvez plus de suggestions via vos contacts Google<small id="t-sync">' + (r.sync ? 'Synchronisé le ' + esc(r.sync) : 'Vos contacts sont enregistrés par la Société pour vous proposer des parrains.') + '</small></span><span aria-hidden="true">→</span></button>' +
       (FB_APP ? '<button type="button" class="carnet" id="t-fb" style="margin-top:.6rem"><span>Connecter votre carnet d\'adresses Facebook<small id="t-fsync">' + (r.fsync ? 'Synchronisé le ' + esc(r.fsync) : 'Seuls les amis qui ont eux-mêmes relié leur compte Facebook au site sont retrouvés.') + '</small></span><span aria-hidden="true">+</span></button>' : '') +
       '<p class="err" id="t-cerr" hidden></p>' +
@@ -56,6 +61,7 @@
       panneau(r);
     var t, inp = root.querySelector('#t-rech');
     inp.addEventListener('input', function () { clearTimeout(t); t = setTimeout(chercher, 350); });
+    inp.addEventListener('focus', function () { if (inp.value.trim().length < 3) pistes(); });
     root.querySelector('#t-carnet').onclick = carnet;
     if (FB_APP) root.querySelector('#t-fb').onclick = carnetFB;
   }
@@ -63,11 +69,10 @@
   function panneau(r) {
     var n = (r.demandes || []).length, min = r.minimum || 3, rec = r.recommande || 5, max = rec + 1;
     var pct = Math.min(100, n / max * 100), manque = Math.max(0, min - n);
-    var txt = manque ? 'Envoyez encore <b>' + manque + '</b> demande' + (manque > 1 ? 's' : '') + ' de parrainage pour atteindre le minimum requis.'
+    var txt = (r.etat && r.etat.complet) ? 'Vos parrainages sont complets : votre inscription est validée.' : manque ? 'Envoyez encore <b>' + manque + '</b> demande' + (manque > 1 ? 's' : '') + ' de parrainage pour atteindre le minimum requis.'
       : (n < rec ? 'Minimum atteint. ' + rec + ' demandes sont recommandées pour réunir vos parrains plus vite.' : 'Toutes vos demandes sont parties.');
     var liste = (r.demandes || []).map(function (x) { return '<li><span class="ini">' + ini(x.nom) + '</span><span class="qui"><b>' + esc(x.nom) + '</b><span>' + (x.repondu ? 'A répondu' : 'Demande envoyée') + '</span></span></li>'; }).join('');
-    return '<div class="panneau"><button type="button" class="ouvrir" aria-expanded="false"><span>Demandes envoyées (' + n + ')</span><span aria-hidden="true">▴</span></button><div class="jauge"><i class="' + (manque ? '' : 'ok') + '" style="width:' + Math.max(pct, 2) + '%"></i>' +
-      '<em style="left:' + (min / max * 100) + '%"></em><span style="left:' + (min / max * 100) + '%">Minimum</span><em style="left:' + (rec / max * 100) + '%"></em><span style="left:' + (rec / max * 100) + '%">Recommandé</span></div>' +
+    return '<div class="panneau"><button type="button" class="ouvrir" aria-expanded="false"><span>Demandes envoyées (' + n + ')</span><span aria-hidden="true">▴</span></button>' + (function () { var fait = r.etat && r.etat.complet, k = fait ? 3 : Math.min(3, n); return '<div class="etapes' + (fait ? ' ok' : '') + '" aria-label="' + k + ' sur 3"><i class="' + (k > 0 ? 'on' : '') + '"></i><i class="' + (k > 1 ? 'on' : '') + '"></i><i class="' + (k > 2 ? 'on' : '') + '"></i></div>'; })() +
       '<p>' + txt + '</p>' + (r.etat ? '<p class="vide">Où en est votre candidature : ' + esc(r.etat.texte) + '</p>' : '') + (liste ? '<ul class="dem" hidden>' + liste + '</ul>' : '') + '</div>';
   }
 
@@ -75,32 +80,48 @@
     var o = e.target.closest && e.target.closest('.ouvrir');
     if (o) { var ul = root.querySelector('.dem'), ouvert = o.getAttribute('aria-expanded') === 'true'; o.setAttribute('aria-expanded', String(!ouvert)); o.lastChild.textContent = ouvert ? '▴' : '▾'; if (ul) ul.hidden = ouvert; return; }
     var b = e.target.closest && e.target.closest('.plus'); if (!b || b.disabled) return;
-    demande(b.getAttribute('data-ref'), b.getAttribute('data-nom'));
+    demande(b.getAttribute('data-ref'), b.getAttribute('data-nom'), b.getAttribute('data-photo'));
   });
 
+  document.addEventListener('click', function (e) { var d = root.querySelector('#t-drop'); if (d && !(e.target.closest && e.target.closest('.rech'))) d.hidden = true; });
+  var PISTES = ['vos collègues de rédaction', 'vos camarades d\'école de journalisme', 'vos confrères de terrain', 'votre famille', 'vos amis'], ip = 0;
+  function pistes() {
+    var d = root.querySelector('#t-drop'), nf = String((etat && etat.nom) || '').trim();
+    d.innerHTML = (nf ? '<button type="button" class="piste" id="t-nf"><span class="rond">' + LOUPE + '</span><span>Recherchez avec : <b>' + esc(nf) + '</b></span></button>' : '') +
+      '<button type="button" class="piste grise" id="t-pi"><span class="rond" aria-hidden="true">💼</span><span>Suggestion : recherchez parmi ' + esc(PISTES[ip]) + '</span><span class="tourne" aria-label="Autre suggestion">↻</span></button>' +
+      '<p class="astuce">Tapez le nom complet de la personne que vous recherchez pour de meilleurs résultats.</p>';
+    d.hidden = false;
+    var b = d.querySelector('#t-nf'); if (b) b.onclick = function () { var i = root.querySelector('#t-rech'); i.value = nf; i.focus(); chercher(); };
+    d.querySelector('#t-pi').onclick = function () { ip = (ip + 1) % PISTES.length; pistes(); };
+  }
+
   function chercher() {
-    var inp = root.querySelector('#t-rech'), ul = root.querySelector('#t-res'), v = inp.value.trim();
-    if (v.length < 3) { ul.innerHTML = ''; return; }
+    var inp = root.querySelector('#t-rech'), d = root.querySelector('#t-drop'), v = inp.value.trim();
+    if (v.length < 3) { pistes(); return; }
+    d.hidden = false; d.innerHTML = '<p class="vide">Recherche…</p>';
     post({ action: 'rechercher', texte: v }).then(function (r) {
-      if (!r.ok) { ul.innerHTML = '<li class="err">' + esc(r.message) + '</li>'; return; }
-      ul.innerHTML = r.resultats.length ? r.resultats.map(function (m) { return ligne(m, nbp(m.parrains)); }).join('') : '<li class="vide">Aucun sociétaire ne porte ce nom.</li>';
+      if (!r.ok) { d.innerHTML = '<p class="err">' + esc(r.message) + '</p>'; return; }
+      d.innerHTML = r.resultats.length ? '<ul>' + r.resultats.map(function (m) {
+        return '<li><span class="qui">' + ava(m) + '<span><b>' + esc(m.nom) + '</b><span class="t">' + nbp(m.parrains) + '</span></span></span>' +
+          '<button type="button" class="env plus" data-ref="' + esc(m.ref) + '" data-nom="' + esc(m.nom) + '" data-photo="' + esc(m.photo || '') + '"' + (m.deja ? ' disabled>✓ Demande envoyée' : '><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.5 3-6 7-6s7 2.5 7 6M19 8v6M16 11h6"/></svg>Envoyer une demande') + '</button></li>';
+      }).join('') + '</ul>' : '<p class="vide">Aucun sociétaire ne porte ce nom.</p>';
     });
   }
 
-  function demande(ref, nom) {
+  function demande(ref, nom, photo) {
     var p = nom.split(/\s+/)[0];
     var f = document.createElement('div'); f.className = 'feuille';
     f.innerHTML = '<div role="dialog" aria-modal="true" aria-label="Demander le parrainage"><button type="button" class="fermer" aria-label="Fermer">×</button>' +
-      '<h2 style="margin:0 0 1rem">Demander le parrainage de…</h2><p style="display:flex;align-items:center;gap:.8rem"><span class="ini">' + ini(nom) + '</span><b>' + esc(nom) + '</b></p>' +
-      '<label for="t-msg" style="display:block;font-weight:700;margin:1rem 0 .4rem">Votre message</label><textarea id="t-msg" maxlength="1000" placeholder="Expliquez à ' + esc(p) + ' pourquoi vous sollicitez son parrainage"></textarea>' +
-      '<p class="vide" style="margin:.3rem 0 0;font-size:.85rem">15 caractères minimum</p><p class="err" hidden></p><button type="button" class="b">Envoyer une demande</button></div>';
+      '<h2 style="margin:0 0 1rem">Demander le parrainage de…</h2><p style="display:flex;align-items:center;gap:.8rem">' + ava({ nom: nom, photo: photo }) + '<b>' + esc(nom) + '</b></p>' +
+      '<label for="t-msg" style="display:block;font-weight:700;margin:1rem 0 .4rem">Votre message</label><textarea id="t-msg" maxlength="1000" placeholder="Un mot pour ' + esc(p) + '"></textarea>' +
+      '<p class="err" hidden></p><button type="button" class="b">Envoyer une demande</button></div>';
     root.appendChild(f);
     var ta = f.querySelector('textarea'), b = f.querySelector('.b'), er = f.querySelector('.err');
     ta.focus();
     function fermer() { f.remove(); }
     f.querySelector('.fermer').onclick = fermer; f.onclick = function (e) { if (e.target === f) fermer(); };
     b.onclick = function () {
-      if (ta.value.trim().length < 15) { er.textContent = 'Votre message doit compter au moins 15 caractères.'; er.hidden = false; return; }
+      if (ta.value.trim().length < 2) { er.textContent = 'Écrivez un mot à votre parrain.'; er.hidden = false; return; }
       b.disabled = true; b.textContent = 'Envoi…';
       post({ action: 'demander', ref: ref, message: ta.value.trim() }).then(function (r) {
         if (!r.ok) { b.disabled = false; b.textContent = 'Envoyer une demande'; er.textContent = r.message; er.hidden = false; return; }
