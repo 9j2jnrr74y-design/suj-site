@@ -83,7 +83,7 @@
     demande(b.getAttribute('data-ref'), b.getAttribute('data-nom'), b.getAttribute('data-photo'));
   });
 
-  document.addEventListener('click', function (e) { var d = root.querySelector('#t-drop'); if (d && !(e.target.closest && e.target.closest('.rech'))) d.hidden = true; });
+  document.addEventListener('click', function (e) { var d = root.querySelector('#t-drop'); if (d && e.target.isConnected && !(e.target.closest && e.target.closest('.rech'))) d.hidden = true; });
   var PISTES = ['vos collègues de rédaction', 'vos camarades d\'école de journalisme', 'vos confrères de terrain', 'votre famille', 'vos amis'], ip = 0;
   function pistes() {
     var d = root.querySelector('#t-drop'), nf = String((etat && etat.nom) || '').trim();
