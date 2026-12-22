@@ -420,6 +420,7 @@ header.top .wrap{flex-wrap:nowrap}
         photo:ph,signature:sg,devise:v('devise'),langue:v('langue'),natloc:(function(id){var x=document.getElementById(id),val=x.value,lg=v('langue');if(lg==='fr'||!val)return val;var o=[].slice.call(document.querySelectorAll('#pays option')).find(function(p){return p.value===val});var cc=o&&o.getAttribute('data-cc');try{return cc?new Intl.DisplayNames([lg],{type:'region'}).of(cc):val}catch(e){return val}})('nationalite'),paysloc:(function(id){var x=document.getElementById(id),val=x.value,lg=v('langue');if(lg==='fr'||!val)return val;var o=[].slice.call(document.querySelectorAll('#pays option')).find(function(p){return p.value===val});var cc=o&&o.getAttribute('data-cc');try{return cc?new Intl.DisplayNames([lg],{type:'region'}).of(cc):val}catch(e){return val}})('pays')})})
       .then(function(r){return r.json();}).then(function(r){btn.disabled=false;
         if(!r.ok){err.textContent=r.message||'La commande n\'a pas pu être enregistrée.';err.hidden=false;return;}
+        if(r.url){location.href=r.url;return;}
         var o=$('ok-carte');o.innerHTML='';var h=document.createElement('h3');h.textContent='Commande enregistrée : carte n° '+r.numero;o.appendChild(h);
         var p=document.createElement('p');p.style.whiteSpace='pre-wrap';p.textContent=r.paiement||'';o.appendChild(p);
         var p2=document.createElement('p');p2.textContent='Ces instructions vous ont aussi été envoyées par e-mail.';o.appendChild(p2);
