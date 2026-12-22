@@ -60,7 +60,7 @@
   function verifier() {
     var code = lire(); if (!/^\d{6}$/.test(code)) return;
     cmsg(T.verif, true); [].forEach.call(ins, function (x) { x.disabled = true; });
-    api({ action: 'verifierCode', email: email, code: code }).then(function (r) {
+    api({ action: 'verifierCodeMembre', email: email, code: code }).then(function (r) {
       [].forEach.call(ins, function (x) { x.disabled = false; });
       if (!r.ok) { cmsg(r.message); [].forEach.call(ins, function (x) { x.value = ''; }); ins[0].focus(); return; }
       jeton = r.lien; cmsg(''); vl.hidden = true; $('v-definir').hidden = false; $('d-mdp').focus();
