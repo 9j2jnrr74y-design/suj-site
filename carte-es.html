@@ -39,6 +39,7 @@ header>details.lang{position:absolute;right:1rem;top:50%;transform:translateY(-5
 <meta name="twitter:card" content="summary_large_image">
 <!--/seo-->
 <style id="boutons-bleus">.btn.primary,button.btn.primary,a.btn.primary{background:#2A6FBE!important;border-color:#2A6FBE!important;color:#fff!important}.btn.primary:hover{background:#225C9E!important;border-color:#225C9E!important}nav.main a.join,.join-mini,a.join{background:#2A6FBE!important;color:#fff!important;border-color:#2A6FBE!important}nav.main a.join:hover,.join-mini:hover{background:#225C9E!important}</style><style>.retour-esp{margin:0 0 2.2rem}</style>
+<style>.envoi{margin:.8rem 0 0;font-weight:600;color:#1D3C6E}.roue{display:inline-block;width:1.1em;height:1.1em;border:3px solid #c9d3e3;border-top-color:#1D3C6E;border-radius:50%;animation:roue .8s linear infinite;vertical-align:-.2em;margin-right:.55em}@keyframes roue{to{transform:rotate(360deg)}}</style>
 </head>
 <body>
 <link href="fonts.css" rel="stylesheet"/>
@@ -373,7 +374,8 @@ header.top .wrap{flex-wrap:nowrap}
 <label class="ck"><input id="c2" name="consentement_donnees" required="" type="checkbox" value="oui"/> <span>Acepto que la Société utilice esta información, mi foto y mi firma para fabricar y enviar mi carné. Se borran en cuanto se envía el carné, conforme a la <a href="confidentialite-es.html" rel="noopener" target="_blank">política de privacidad</a>.</span></label>
 </fieldset>
 <p class="err" hidden="" id="err" role="alert"></p>
-<button class="btn primary submit" type="submit">Pedir mi carné</button>
+<button class="btn primary submit" type="submit">Pedir mi carné de prensa</button>
+          <p class="envoi" id="envoi" role="status" hidden><span class="roue" aria-hidden="true"></span>Enviando su pedido… Espere, por favor: puede tardar hasta un minuto.</p>
 </form>
 <div class="ebox" hidden="" id="ok-carte"></div>
 </div>
@@ -405,22 +407,22 @@ function rogner(cv,p){var W=cv.width,H=cv.height,R=new Array(H).fill(0),C=new Ar
       if(isNaN(nb)||nb>lim){$('naissance').classList.add('bad');err.textContent="El carné está reservado a personas de 16 años o más.";err.hidden=false;$('naissance').focus();return;}}
     if(bad.length){err.textContent='Falta'+(bad.length>1?'n ':' ')+bad.length+(bad.length>1?' datos':' dato')+': los campos afectados están marcados en rojo.';err.hidden=false;bad[0].focus();return;}
     err.hidden=true;
-    var v=function(i){return $(i).value.trim();},btn=f.querySelector('.submit');btn.disabled=true;
+    var v=function(i){return $(i).value.trim();},btn=f.querySelector('.submit');btn.disabled=true;$('envoi').hidden=false;
     photo($('photo').files[0],function(ph){
-      if(!ph){btn.disabled=false;err.textContent="No se ha podido leer la foto. Elija un archivo JPEG o PNG.";err.hidden=false;return;}
+      if(!ph){$('envoi').hidden=true;btn.disabled=false;err.textContent="No se ha podido leer la foto. Elija un archivo JPEG o PNG.";err.hidden=false;return;}
       signature($('signature').files[0],function(sg){
-      if(!sg){btn.disabled=false;err.textContent="La signature n'a pas pu être lue. Choisissez un fichier JPEG ou PNG.";err.hidden=false;return;}
+      if(!sg){$('envoi').hidden=true;btn.disabled=false;err.textContent="La signature n'a pas pu être lue. Choisissez un fichier JPEG ou PNG.";err.hidden=false;return;}
       fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'carte',jeton:jeton(),
         naissance:v('naissance'),lieu:v('lieu'),nationalite:v('nationalite'),pays:v('pays'),adresse:v('adresse'),cp:v('cp'),ville:v('ville'),
         photo:ph,signature:sg,devise:v('devise'),langue:v('langue'),natloc:(function(id){var x=document.getElementById(id),val=x.value,lg=v('langue');if(lg==='fr'||!val)return val;var o=[].slice.call(document.querySelectorAll('#pays option')).find(function(p){return p.value===val});var cc=o&&o.getAttribute('data-cc');try{return cc?new Intl.DisplayNames([lg],{type:'region'}).of(cc):val}catch(e){return val}})('nationalite'),paysloc:(function(id){var x=document.getElementById(id),val=x.value,lg=v('langue');if(lg==='fr'||!val)return val;var o=[].slice.call(document.querySelectorAll('#pays option')).find(function(p){return p.value===val});var cc=o&&o.getAttribute('data-cc');try{return cc?new Intl.DisplayNames([lg],{type:'region'}).of(cc):val}catch(e){return val}})('pays')})})
-      .then(function(r){return r.json();}).then(function(r){btn.disabled=false;
+      .then(function(r){return r.json();}).then(function(r){if(!(r.ok&&r.url)){$('envoi').hidden=true;btn.disabled=false;}
         if(!r.ok){err.textContent=r.message||'No se ha podido registrar el pedido.';err.hidden=false;return;}
         if(r.url){location.href=r.url;return;}
         var o=$('ok-carte');o.innerHTML='';var h=document.createElement('h3');h.textContent='Pedido registrado: carné n.º '+r.numero;o.appendChild(h);
         var p=document.createElement('p');p.style.whiteSpace='pre-wrap';p.textContent=r.paiement||'';o.appendChild(p);
         var p2=document.createElement('p');p2.textContent='Estas instrucciones también se le han enviado por correo electrónico.';o.appendChild(p2);
         f.hidden=true;o.hidden=false;o.scrollIntoView({block:'start'});})
-      .catch(function(){btn.disabled=false;err.textContent='No se ha podido enviar. Compruebe su conexión y vuelva a intentarlo.';err.hidden=false;});
+      .catch(function(){$('envoi').hidden=true;btn.disabled=false;err.textContent='No se ha podido enviar. Compruebe su conexión y vuelva a intentarlo.';err.hidden=false;});
       });
     });
   });
