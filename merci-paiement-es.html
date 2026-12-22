@@ -38,7 +38,8 @@ header>details.lang{position:absolute;right:1rem;top:50%;transform:translateY(-5
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <!--/seo-->
-<style id="boutons-bleus">.btn.primary,button.btn.primary,a.btn.primary{background:#2A6FBE!important;border-color:#2A6FBE!important;color:#fff!important}.btn.primary:hover{background:#225C9E!important;border-color:#225C9E!important}nav.main a.join,.join-mini,a.join{background:#2A6FBE!important;color:#fff!important;border-color:#2A6FBE!important}nav.main a.join:hover,.join-mini:hover{background:#225C9E!important}</style></head>
+<style id="boutons-bleus">.btn.primary,button.btn.primary,a.btn.primary{background:#2A6FBE!important;border-color:#2A6FBE!important;color:#fff!important}.btn.primary:hover{background:#225C9E!important;border-color:#225C9E!important}nav.main a.join,.join-mini,a.join{background:#2A6FBE!important;color:#fff!important;border-color:#2A6FBE!important}nav.main a.join:hover,.join-mini:hover{background:#225C9E!important}</style><style id="roue-css">.envoi{margin:.8rem 0 0;font-weight:600;color:#1D3C6E}.roue{display:inline-block;width:1.1em;height:1.1em;border:3px solid #c9d3e3;border-top-color:#1D3C6E;border-radius:50%;animation:roue .8s linear infinite;vertical-align:-.2em;margin-right:.55em}@keyframes roue{to{transform:rotate(360deg)}}</style>
+</head>
 <body>
 <link href="fonts.css" rel="stylesheet"/>
 <style>
@@ -325,7 +326,7 @@ header.top .wrap{flex-wrap:nowrap}
 <div class="wrap">
 <div class="prose">
         <h2 id="titre-paiement">Comprobación del pago</h2>
-        <p id="etat-paiement">Estamos comprobando su pago con el banco. Espere unos segundos.</p>
+        <p id="etat-paiement" role="status"><span class="roue" aria-hidden="true"></span>Estamos comprobando su pago con el banco. Espere unos segundos.</p>
         <p id="suite-paiement" hidden>Recibirá una confirmación por correo electrónico en los próximos minutos.</p>
         <p><a class="more-link" href="espace-membres-es.html">Volver al área de miembros →</a></p>
       </div>

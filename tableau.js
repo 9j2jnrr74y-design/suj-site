@@ -28,7 +28,10 @@
     '#tableau .env{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;height:auto;margin-top:.7rem;padding:.8rem;border:0;border-radius:10px;background:#F1F2F4;font:inherit;font-size:1rem;font-weight:700;color:inherit;cursor:pointer}#tableau .env:disabled{opacity:.6;cursor:default}' +
     '#tableau .piste{display:flex;align-items:center;gap:.8rem;width:100%;padding:.7rem 0;border:0;background:none;font:inherit;text-align:left;color:inherit;cursor:pointer}#tableau .piste .rond{flex:none;width:40px;height:40px;border-radius:40px;background:#F1F2F4;display:flex;align-items:center;justify-content:center}#tableau .piste .rond svg{position:static;transform:none}#tableau .piste.grise{color:var(--muted,#55627A)}#tableau .piste .tourne{margin-left:auto;font-size:1.2rem}' +
     '#tableau .drop .astuce{border-top:1px solid var(--line,#D9DEE7);margin:.4rem 0 0;padding:.8rem 0 .3rem;font-size:.9rem}#tableau .etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:1rem 0 1.2rem}#tableau .etapes i{height:8px;border-radius:8px;background:#ECEEF2}#tableau .etapes i.on{background:#C8102E}#tableau .etapes.ok i{background:#2E7D4F}';
+  css.textContent += '.envoi{margin:.8rem 0 0;font-weight:600;color:#1D3C6E}.roue{display:inline-block;width:1.1em;height:1.1em;border:3px solid #c9d3e3;border-top-color:#1D3C6E;border-radius:50%;animation:roue .8s linear infinite;vertical-align:-.2em;margin-right:.55em}@keyframes roue{to{transform:rotate(360deg)}}';
   document.head.appendChild(css);
+  // roue d'attente, sur le modèle de carte.html (classe « envoi », span « roue »)
+  function roue(apres, txt) { var p = document.createElement('p'); p.className = 'envoi'; p.setAttribute('role', 'status'); p.innerHTML = '<span class="roue" aria-hidden="true"></span>'; p.appendChild(document.createTextNode(txt)); apres.parentNode.insertBefore(p, apres.nextSibling); return function () { p.remove(); }; }
 
   function post(o) { o.d = D; o.c = C; return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }).then(function (r) { return r.json(); }); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -38,7 +41,7 @@
   var LOUPE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16233A" stroke-width="2.2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/></svg>';
 
   if (!D || !C) { root.innerHTML = '<p class="err">Ce lien n\'est pas valable. Utilisez celui reçu par e-mail.</p>'; return; }
-  root.innerHTML = '<p>Chargement…</p>';
+  root.innerHTML = '<p class="envoi" role="status"><span class="roue" aria-hidden="true"></span>Chargement de votre tableau de parrainage…</p>';
 
   function ligne(m, sousTitre) {
     var ch = (m.liens && m.liens.length) ? '<span class="chemin">' + m.liens.slice(0, 2).map(function (n) { return '<i title="' + esc(n) + '">' + ini(n) + '</i>'; }).join('') +
@@ -98,14 +101,14 @@
   function chercher() {
     var inp = root.querySelector('#t-rech'), d = root.querySelector('#t-drop'), v = inp.value.trim();
     if (v.length < 3) { pistes(); return; }
-    d.hidden = false; d.innerHTML = '<p class="vide">Recherche…</p>';
+    d.hidden = false; d.innerHTML = '<p class="envoi" role="status"><span class="roue" aria-hidden="true"></span>Recherche en cours…</p>';
     post({ action: 'rechercher', texte: v }).then(function (r) {
       if (!r.ok) { d.innerHTML = '<p class="err">' + esc(r.message) + '</p>'; return; }
       d.innerHTML = r.resultats.length ? '<ul>' + r.resultats.map(function (m) {
         return '<li><span class="qui">' + ava(m) + '<span><b>' + esc(m.nom) + '</b><span class="t">' + nbp(m.parrains) + '</span></span></span>' +
           '<button type="button" class="env plus" data-ref="' + esc(m.ref) + '" data-nom="' + esc(m.nom) + '" data-photo="' + esc(m.photo || '') + '"' + (m.deja ? ' disabled>✓ Demande envoyée' : '><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.5 3-6 7-6s7 2.5 7 6M19 8v6M16 11h6"/></svg>Envoyer une demande') + '</button></li>';
       }).join('') + '</ul>' : '<p class="vide">Aucun sociétaire ne porte ce nom.</p>';
-    });
+    }).catch(function () { d.innerHTML = '<p class="err">Erreur du service. Réessayez dans un instant.</p>'; });
   }
 
   function demande(ref, nom, photo) {
@@ -122,12 +125,12 @@
     f.querySelector('.fermer').onclick = fermer; f.onclick = function (e) { if (e.target === f) fermer(); };
     b.onclick = function () {
       if (ta.value.trim().length < 2) { er.textContent = 'Écrivez un mot à votre parrain.'; er.hidden = false; return; }
-      b.disabled = true; b.textContent = 'Envoi…';
+      b.disabled = true; b.textContent = 'Envoi…'; var stop = roue(b, 'Envoi de votre demande de parrainage…');
       post({ action: 'demander', ref: ref, message: ta.value.trim() }).then(function (r) {
-        if (!r.ok) { b.disabled = false; b.textContent = 'Envoyer une demande'; er.textContent = r.message; er.hidden = false; return; }
+        if (!r.ok) { stop(); b.disabled = false; b.textContent = 'Envoyer une demande'; er.textContent = r.message; er.hidden = false; return; }
         fermer(); var ts = document.createElement('div'); ts.className = 'toast'; ts.setAttribute('role', 'status'); ts.textContent = 'Demande envoyée à ' + nom + '.'; root.appendChild(ts); setTimeout(function () { ts.remove(); }, 4000);
         etat.demandes = r.demandes; etat.etat = r.etat; etat.suggestions = (etat.suggestions || []).filter(function (s) { return s.ref !== ref; }); afficher(etat);
-      }).catch(function () { b.disabled = false; b.textContent = 'Envoyer une demande'; er.textContent = 'Erreur du service. Réessayez dans un instant.'; er.hidden = false; });
+      }).catch(function () { stop(); b.disabled = false; b.textContent = 'Envoyer une demande'; er.textContent = 'Erreur du service. Réessayez dans un instant.'; er.hidden = false; });
     };
   }
 
@@ -139,10 +142,10 @@
         scope: 'https://www.googleapis.com/auth/contacts.readonly https://www.googleapis.com/auth/contacts.other.readonly',
         callback: function (tok) {
           if (!tok || !tok.access_token) return ko();
-          s.textContent = 'Lecture de vos contacts…';
+          s.innerHTML = '<span class="roue" aria-hidden="true"></span>Lecture de vos contacts…'; s.setAttribute('role', 'status');
           lire(tok.access_token).then(function (contacts) {
             window.google.accounts.oauth2.revoke(tok.access_token, function () {});
-            s.textContent = 'Enregistrement de ' + contacts.length + ' contacts…';
+            s.innerHTML = '<span class="roue" aria-hidden="true"></span>Enregistrement de ' + contacts.length + ' contacts…';
             return post({ action: 'carnetCandidat', contacts: contacts });
           }).then(function (r) {
             if (!r.ok) return ko();

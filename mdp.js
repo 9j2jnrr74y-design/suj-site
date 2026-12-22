@@ -3,19 +3,19 @@
 (function () {
   var lg = (document.documentElement.lang || 'fr').slice(0, 2);
   var T = {
-    fr: { voir: 'Afficher le mot de passe', cacher: 'Masquer le mot de passe', intro: 'Saisissez l\'adresse électronique de votre compte. Nous vous envoyons un code de vérification pour nous assurer qu\'il s\'agit bien de vous.',
+    fr: { wCode: 'Envoi du code de vérification…', wVerif: 'Vérification du code…', wMdp: 'Enregistrement du mot de passe…', voir: 'Afficher le mot de passe', cacher: 'Masquer le mot de passe', intro: 'Saisissez l\'adresse électronique de votre compte. Nous vous envoyons un code de vérification pour nous assurer qu\'il s\'agit bien de vous.',
       envoyer: 'Envoyer le code de vérification', titre: 'Veuillez entrer ci-dessous le code de vérification envoyé à l\'adresse suivante :', modifier: 'Modifier l\'adresse e-mail', code: 'Code de vérification',
       renvoyer: 'Renvoyer le code', renvoye: 'Un nouveau code vient de partir.', aide: 'Vous n\'avez pas reçu votre code ?', a1: 'Patientez quelques instants : l\'e-mail peut mettre plusieurs minutes à arriver.',
       a2: 'Regardez dans vos courriers indésirables.', a3: 'Vérifiez que l\'adresse saisie est la bonne.', a4: 'En cas de difficulté, écrivez à contact@suj-presse.ch.', verif: 'Vérification…', reseau: 'Envoi impossible. Vérifiez votre réseau et réessayez.' },
-    en: { voir: 'Show password', cacher: 'Hide password', intro: 'Enter the e-mail address of your account. We will send you a verification code to make sure it is you.',
+    en: { wCode: 'Sending the verification code…', wVerif: 'Checking the code…', wMdp: 'Saving your password…', voir: 'Show password', cacher: 'Hide password', intro: 'Enter the e-mail address of your account. We will send you a verification code to make sure it is you.',
       envoyer: 'Send the verification code', titre: 'Please enter below the verification code sent to:', modifier: 'Change e-mail address', code: 'Verification code',
       renvoyer: 'Resend the code', renvoye: 'A new code is on its way.', aide: 'Didn\'t receive your code?', a1: 'Wait a moment: the e-mail can take a few minutes to arrive.',
       a2: 'Check your spam folder.', a3: 'Make sure the address you entered is correct.', a4: 'If you have any difficulty, write to contact@suj-presse.ch.', verif: 'Checking…', reseau: 'Sending failed. Check your connection and try again.' },
-    es: { voir: 'Mostrar la contraseña', cacher: 'Ocultar la contraseña', intro: 'Indique la dirección de correo de su cuenta. Le enviaremos un código de verificación para asegurarnos de que es usted.',
+    es: { wCode: 'Enviando el código de verificación…', wVerif: 'Comprobando el código…', wMdp: 'Guardando la contraseña…', voir: 'Mostrar la contraseña', cacher: 'Ocultar la contraseña', intro: 'Indique la dirección de correo de su cuenta. Le enviaremos un código de verificación para asegurarnos de que es usted.',
       envoyer: 'Enviar el código de verificación', titre: 'Introduzca a continuación el código de verificación enviado a:', modifier: 'Cambiar la dirección de correo', code: 'Código de verificación',
       renvoyer: 'Reenviar el código', renvoye: 'Acabamos de enviar un nuevo código.', aide: '¿No ha recibido su código?', a1: 'Espere unos instantes: el correo puede tardar varios minutos.',
       a2: 'Mire en la carpeta de correo no deseado.', a3: 'Compruebe que la dirección es correcta.', a4: 'Si tiene dificultades, escriba a contact@suj-presse.ch.', verif: 'Comprobando…', reseau: 'Envío imposible. Compruebe su conexión y vuelva a intentarlo.' },
-    de: { voir: 'Passwort anzeigen', cacher: 'Passwort verbergen', intro: 'Geben Sie die E-Mail-Adresse Ihres Kontos ein. Wir senden Ihnen einen Bestätigungscode, um sicherzugehen, dass Sie es sind.',
+    de: { wCode: 'Der Bestätigungscode wird gesendet…', wVerif: 'Der Code wird geprüft…', wMdp: 'Das Passwort wird gespeichert…', voir: 'Passwort anzeigen', cacher: 'Passwort verbergen', intro: 'Geben Sie die E-Mail-Adresse Ihres Kontos ein. Wir senden Ihnen einen Bestätigungscode, um sicherzugehen, dass Sie es sind.',
       envoyer: 'Bestätigungscode senden', titre: 'Bitte geben Sie unten den Bestätigungscode ein, der an folgende Adresse gesendet wurde:', modifier: 'E-Mail-Adresse ändern', code: 'Bestätigungscode',
       renvoyer: 'Code erneut senden', renvoye: 'Ein neuer Code ist unterwegs.', aide: 'Keinen Code erhalten?', a1: 'Warten Sie einen Moment: Die E-Mail kann einige Minuten brauchen.',
       a2: 'Sehen Sie im Spam-Ordner nach.', a3: 'Prüfen Sie, ob die Adresse richtig ist.', a4: 'Bei Schwierigkeiten schreiben Sie an contact@suj-presse.ch.', verif: 'Wird geprüft…', reseau: 'Senden nicht möglich. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.' }
@@ -30,7 +30,10 @@
     '.code6{display:flex;gap:.55rem;margin:.4rem 0 1rem}.code6 input{width:3rem;height:3.4rem;text-align:center;font:inherit;font-size:1.5rem;border:1px solid #C9CED8;border-radius:8px;background:#fff;padding:0}.code6 input:focus{outline:none;border:2px solid #2A6FBE}' +
     '.c-mail{font-weight:700;margin:.2rem 0 .2rem}.c-renv{display:block;width:100%;padding:.85rem;border:0;border-radius:8px;background:#F1F2F4;font:inherit;font-weight:700;cursor:pointer;margin-top:.4rem}' +
     '.c-aide{background:#FBF8F4;border-radius:12px;padding:1rem 1.2rem;margin-top:1.4rem}.c-aide h3{margin:0 0 .5rem;font-size:1.1rem;text-align:center}.c-aide ul{margin:0;padding-left:1.1rem}.c-aide li{margin:.25rem 0}';
+  css.textContent += '.envoi{margin:.8rem 0 0;font-weight:600;color:#1D3C6E}.roue{display:inline-block;width:1.1em;height:1.1em;border:3px solid #c9d3e3;border-top-color:#1D3C6E;border-radius:50%;animation:roue .8s linear infinite;vertical-align:-.2em;margin-right:.55em}@keyframes roue{to{transform:rotate(360deg)}}';
   document.head.appendChild(css);
+  // roue d'attente, sur le modèle de carte.html (classe « envoi », span « roue »)
+  function roue(apres, txt) { var p = document.createElement('p'); p.className = 'envoi'; p.setAttribute('role', 'status'); p.innerHTML = '<span class="roue" aria-hidden="true"></span>'; p.appendChild(document.createTextNode(txt)); apres.parentNode.insertBefore(p, apres.nextSibling); return function () { p.remove(); }; }
 
   var OEIL = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   var BARRE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.6-7 10-7c2 0 3.8.7 5.2 1.6M22 12s-3.6 7-10 7c-2 0-3.8-.7-5.2-1.6"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>';
@@ -59,12 +62,12 @@
   function lire() { return [].map.call(ins, function (x) { return x.value; }).join(''); }
   function verifier() {
     var code = lire(); if (!/^\d{6}$/.test(code)) return;
-    cmsg(T.verif, true); [].forEach.call(ins, function (x) { x.disabled = true; });
+    cmsg(''); var stop = roue(cases, T.wVerif); [].forEach.call(ins, function (x) { x.disabled = true; });
     api({ action: 'verifierCodeMembre', email: email, code: code }).then(function (r) {
-      [].forEach.call(ins, function (x) { x.disabled = false; });
+      stop(); [].forEach.call(ins, function (x) { x.disabled = false; });
       if (!r.ok) { cmsg(r.message); [].forEach.call(ins, function (x) { x.value = ''; }); ins[0].focus(); return; }
       jeton = r.lien; cmsg(''); vl.hidden = true; $('v-definir').hidden = false; $('d-mdp').focus();
-    }).catch(function () { [].forEach.call(ins, function (x) { x.disabled = false; }); cmsg(T.reseau); });
+    }).catch(function () { stop(); [].forEach.call(ins, function (x) { x.disabled = false; }); cmsg(T.reseau); });
   }
   [].forEach.call(ins, function (x, k) {
     x.addEventListener('input', function () {
@@ -81,11 +84,11 @@
   fl.onsubmit = function (e) {
     e.preventDefault(); var f = this, p = f.querySelector('.emsg'); p.hidden = true;
     email = $('l-email').value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $('l-email').focus(); return; }
-    bl.disabled = true;
-    envoyer(f, function () { bl.disabled = false; $('c-mail').textContent = email; fl.hidden = true; if (intro) intro.hidden = true; etape.hidden = false; [].forEach.call(ins, function (x) { x.value = ''; }); ins[0].focus(); }).then(function () { bl.disabled = false; });
+    bl.disabled = true; var stop = roue(bl, T.wCode);
+    envoyer(f, function () { stop(); bl.disabled = false; $('c-mail').textContent = email; fl.hidden = true; if (intro) intro.hidden = true; etape.hidden = false; [].forEach.call(ins, function (x) { x.value = ''; }); ins[0].focus(); }).then(function () { stop(); bl.disabled = false; });
   };
   $('c-modif').onclick = function (e) { e.preventDefault(); etape.hidden = true; fl.hidden = false; if (intro) intro.hidden = false; $('l-email').focus(); };
-  $('c-renv').onclick = function () { var b = this; b.disabled = true; envoyer(null, function () { cmsg(T.renvoye, true); setTimeout(function () { b.disabled = false; }, 30000); }); };
+  $('c-renv').onclick = function () { var b = this; b.disabled = true; var stop = roue(b, T.wCode); envoyer(null, function () { stop(); cmsg(T.renvoye, true); setTimeout(function () { b.disabled = false; }, 30000); }).then(stop); };
 
   // Enregistrement du mot de passe avec le jeton obtenu par le code (le lien reçu par e-mail reste accepté)
   var fd = $('f-definir'), ancien = fd && fd.onsubmit;
@@ -96,11 +99,11 @@
     p.hidden = true;
     if ($('d-mdp').value.length < 10) { var m10 = { fr: 'Le mot de passe doit compter au moins dix caractères.', en: 'The password must be at least ten characters long.', es: 'La contraseña debe tener al menos diez caracteres.', de: 'Das Passwort muss mindestens zehn Zeichen lang sein.' }; return err(m10[lg]); }
     if ($('d-mdp').value !== $('d-mdp2').value) { var mi = { fr: 'Les deux mots de passe ne sont pas identiques.', en: 'The two passwords do not match.', es: 'Las dos contraseñas no coinciden.', de: 'Die beiden Passwörter stimmen nicht überein.' }; return err(mi[lg]); }
-    b.disabled = true;
+    b.disabled = true; var stop = roue(b, T.wMdp);
     api({ action: 'definir', lien: jeton, mdp: $('d-mdp').value }).then(function (r) {
-      b.disabled = false; if (!r.ok) return err(r.message);
+      stop(); b.disabled = false; if (!r.ok) return err(r.message);
       try { sessionStorage.setItem('suj_j', r.jeton); } catch (x) {}
       location.reload();
-    }).catch(function () { b.disabled = false; err(T.reseau); });
+    }).catch(function () { stop(); b.disabled = false; err(T.reseau); });
   };
 })();

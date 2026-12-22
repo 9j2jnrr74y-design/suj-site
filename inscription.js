@@ -13,7 +13,7 @@
       tel: 'Téléphone mobile (facultatif)', telAide: 'Il permet aux sociétaires qui ont votre numéro de vous retrouver.', continuer: 'Continuer',
       cgu: 'En cliquant sur Continuer, j\'accepte les <a href="charte' + P + '.html" target="_blank" rel="noopener">conditions générales d\'utilisation</a>, qui comprennent la Déclaration de Munich, et la <a href="confidentialite' + P + '.html" target="_blank" rel="noopener">politique de confidentialité</a>.',
       errMail: 'Adresse électronique non valable.', errNom: 'Indiquez votre prénom et votre nom.', errCode: 'Saisissez les six chiffres du code.',
-      errRes: 'Envoi impossible. Vérifiez votre réseau et réessayez.', patience: 'Un instant…', deja: 'Une inscription existe déjà pour cette adresse. Vous allez y être conduit.' },
+      errRes: 'Envoi impossible. Vérifiez votre réseau et réessayez.', patience: 'Un instant…', a1: 'Envoi du code de vérification…', a2: 'Vérification du code…', a3: 'Enregistrement de votre inscription…', deja: 'Une inscription existe déjà pour cette adresse. Vous allez y être conduit.' },
     en: { t1: 'Join the Société unie des journalistes', deja2: 'Already a member?', connexion: 'Sign in', google: 'Continue with Google', fb: 'Continue with Facebook', ou: 'or', mail: 'Email address', suite: 'Continue with email',
       t2: 'Verify your address', envoye: 'A six-digit code has just been sent to', code: 'Verification code', valable: 'The code is valid for four hours.',
       renvoi: 'Send a new code', renvoiDans: 'New code available in', modif: 'Change address', verifier: 'Verify',
@@ -21,7 +21,7 @@
       tel: 'Mobile phone (optional)', telAide: 'It lets members who have your number find you.', continuer: 'Continue',
       cgu: 'By clicking Continue, I accept the <a href="charte' + P + '.html" target="_blank" rel="noopener">terms of use</a>, which include the Munich Declaration, and the <a href="confidentialite' + P + '.html" target="_blank" rel="noopener">privacy policy</a>.',
       errMail: 'Invalid email address.', errNom: 'Enter your first and last name.', errCode: 'Enter the six digits of the code.',
-      errRes: 'Could not send. Check your connection and try again.', patience: 'One moment…', deja: 'A sign-up already exists for this address. Taking you there.' },
+      errRes: 'Could not send. Check your connection and try again.', patience: 'One moment…', a1: 'Sending the verification code…', a2: 'Checking the code…', a3: 'Saving your sign-up…', deja: 'A sign-up already exists for this address. Taking you there.' },
     de: { t1: 'Werden Sie Mitglied der Société unie des journalistes', deja2: 'Bereits Mitglied?', connexion: 'Anmelden', google: 'Weiter mit Google', fb: 'Weiter mit Facebook', ou: 'oder', mail: 'E-Mail-Adresse', suite: 'Weiter per E-Mail',
       t2: 'Bestätigen Sie Ihre Adresse', envoye: 'Ein sechsstelliger Code wurde gesendet an', code: 'Bestätigungscode', valable: 'Der Code ist vier Stunden gültig.',
       renvoi: 'Neuen Code senden', renvoiDans: 'Neuer Code möglich in', modif: 'Adresse ändern', verifier: 'Bestätigen',
@@ -29,7 +29,7 @@
       tel: 'Mobiltelefon (freiwillig)', telAide: 'Damit finden Sie Mitglieder, die Ihre Nummer haben.', continuer: 'Weiter',
       cgu: 'Mit Klick auf Weiter akzeptiere ich die <a href="charte' + P + '.html" target="_blank" rel="noopener">Nutzungsbedingungen</a>, einschliesslich der Münchner Erklärung, und die <a href="confidentialite' + P + '.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.',
       errMail: 'Ungültige E-Mail-Adresse.', errNom: 'Geben Sie Vor- und Nachnamen an.', errCode: 'Geben Sie die sechs Ziffern des Codes ein.',
-      errRes: 'Senden nicht möglich. Prüfen Sie Ihre Verbindung.', patience: 'Einen Moment…', deja: 'Für diese Adresse besteht bereits eine Anmeldung. Sie werden weitergeleitet.' },
+      errRes: 'Senden nicht möglich. Prüfen Sie Ihre Verbindung.', patience: 'Einen Moment…', a1: 'Der Bestätigungscode wird gesendet…', a2: 'Der Code wird geprüft…', a3: 'Ihre Anmeldung wird gespeichert…', deja: 'Für diese Adresse besteht bereits eine Anmeldung. Sie werden weitergeleitet.' },
     es: { t1: 'Únase a la Société unie des journalistes', deja2: '¿Ya es socio?', connexion: 'Iniciar sesión', google: 'Continuar con Google', fb: 'Continuar con Facebook', ou: 'o', mail: 'Correo electrónico', suite: 'Continuar por correo',
       t2: 'Verifique su dirección', envoye: 'Se acaba de enviar un código de seis cifras a', code: 'Código de verificación', valable: 'El código es válido durante cuatro horas.',
       renvoi: 'Enviar otro código', renvoiDans: 'Nuevo código posible en', modif: 'Cambiar la dirección', verifier: 'Verificar',
@@ -37,7 +37,7 @@
       tel: 'Teléfono móvil (opcional)', telAide: 'Permite que los socios que tienen su número le encuentren.', continuer: 'Continuar',
       cgu: 'Al hacer clic en Continuar, acepto las <a href="charte' + P + '.html" target="_blank" rel="noopener">condiciones generales de uso</a>, que incluyen la Declaración de Múnich, y la <a href="confidentialite' + P + '.html" target="_blank" rel="noopener">política de privacidad</a>.',
       errMail: 'Correo electrónico no válido.', errNom: 'Indique su nombre y apellidos.', errCode: 'Introduzca las seis cifras del código.',
-      errRes: 'Envío imposible. Compruebe su conexión.', patience: 'Un momento…', deja: 'Ya existe una inscripción con esta dirección. Le llevamos a ella.' }
+      errRes: 'Envío imposible. Compruebe su conexión.', patience: 'Un momento…', a1: 'Enviando el código de verificación…', a2: 'Comprobando el código…', a3: 'Guardando su inscripción…', deja: 'Ya existe una inscripción con esta dirección. Le llevamos a ella.' }
   };
   var T = TT[L] || TT.fr;
   var root = document.getElementById('inscription'); if (!root) return;
@@ -52,6 +52,7 @@
     '#inscription .b.p{background:var(--navy,#1D3C6E);color:#fff}#inscription .b.g{height:48px;min-height:48px;padding:0 20px 0 12px;background:#F2F2F2;color:#061F18;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Satoshi,-apple-system,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;font-weight:700;line-height:24px;letter-spacing:normal;border-radius:8px}#inscription .b.g:hover:not(:disabled){background:#E6E6E6}#inscription .b.g+.b.g{margin-top:.75rem}#inscription .b.g svg{width:20px;height:20px;flex:none}#inscription .b:disabled{opacity:.55;cursor:default}' +
     '#inscription .ou{display:flex;align-items:center;gap:.8rem;color:var(--muted,#55627A);font-size:12px;margin:1.4rem 0 .4rem}#inscription .ou:before,#inscription .ou:after{content:"";flex:1;border-top:1px solid var(--line,#D9DEE7)}' +
     '#inscription .aide{font-size:.85rem;color:var(--muted,#55627A);margin:.35rem 0 0}#inscription .lien{background:none;border:0;color:var(--navy,#1D3C6E);text-decoration:underline;cursor:pointer;font:inherit;padding:0;margin-top:.9rem}' +
+    '#inscription .envoi{text-align:center}.envoi{margin:.8rem 0 0;font-weight:600;color:#1D3C6E}.roue{display:inline-block;width:1.1em;height:1.1em;border:3px solid #c9d3e3;border-top-color:#1D3C6E;border-radius:50%;animation:roue .8s linear infinite;vertical-align:-.2em;margin-right:.55em}@keyframes roue{to{transform:rotate(360deg)}}' +
     '#inscription .err{color:#C8102E;font-weight:600;margin:.8rem 0 0}#inscription .cgu{font-size:.85rem;color:var(--muted,#55627A);margin-top:.9rem}';
   document.head.appendChild(css);
 
@@ -60,7 +61,10 @@
   function dots(n) { var s = '<div class="dots" aria-hidden="true">'; for (var i = 1; i <= 3; i++) s += '<i class="' + (i === n ? 'on' : i < n ? 'fait' : '') + '"></i>'; return s + '</div>'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function erreur(t) { var e = root.querySelector('.err'); e.textContent = t || ''; e.hidden = !t; }
-  function occupe(b, oui) { b.disabled = oui; if (oui) { b.dataset.t = b.textContent; b.textContent = T.patience; } else if (b.dataset.t) b.textContent = b.dataset.t; }
+  function occupe(b, oui, m) { b.disabled = oui; if (oui) { b.dataset.t = b.textContent; b.textContent = T.patience; } else if (b.dataset.t) b.textContent = b.dataset.t;
+    // roue d'attente sous le bouton, sur le modèle de carte.html
+    if (b._roue) { b._roue.remove(); b._roue = null; }
+    if (oui) { var p = document.createElement('p'); p.className = 'envoi'; p.setAttribute('role', 'status'); p.innerHTML = '<span class="roue" aria-hidden="true"></span>'; p.appendChild(document.createTextNode(m || T.patience)); b.parentNode.insertBefore(p, b.nextSibling); b._roue = p; } }
   var G = '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
 
   function etape1() {
@@ -74,7 +78,7 @@
     b.onclick = function () {
       var v = m.value.trim().toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return erreur(T.errMail);
-      erreur(''); occupe(b, true);
+      erreur(''); occupe(b, true, T.a1);
       post({ action: 'envoyerCode', email: v }).then(function (r) {
         occupe(b, false); if (!r.ok) return erreur(r.message);
         st.email = v; etape2();
@@ -132,7 +136,7 @@
     c.addEventListener('input', function () { c.value = c.value.replace(/\D/g, '').slice(0, 6); if (c.value.length === 6) b.click(); });
     b.onclick = function () {
       if (c.value.length !== 6) return erreur(T.errCode);
-      erreur(''); occupe(b, true);
+      erreur(''); occupe(b, true, T.a2);
       post({ action: 'verifierCode', email: st.email, code: c.value }).then(function (x) {
         occupe(b, false); if (!x.ok) { c.value = ''; return erreur(x.message); }
         st.verif = x.verif; etape3('', '');
@@ -153,7 +157,7 @@
     b.onclick = function () {
       var p = root.querySelector('#i-p').value.trim(), n = root.querySelector('#i-n').value.trim();
       if (!p || !n) return erreur(T.errNom);
-      erreur(''); occupe(b, true);
+      erreur(''); occupe(b, true, T.a3);
       post({ action: 'inscription', prenom: p, nom: n, telephone: root.querySelector('#i-t').value.trim(), verif: st.verif || undefined, jeton_google: st.jg || undefined, parrains: [] })
         .then(function (x) {
           if (!x.ok) { occupe(b, false); return erreur(x.message); }
