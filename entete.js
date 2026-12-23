@@ -6,8 +6,9 @@
     var old = document.querySelector('body > header:not(.sujh)'); if (!old || document.querySelector('.sujh')) return;
     var lg = (d.lang || 'fr').slice(0, 2); var T = L[lg] || L.fr;
     var here = location.pathname.split('/').pop() || 'index.html';
+    var sec = /^actu-/.test(here) ? 1 : /^mission-/.test(here) ? 0 : -1; /* rubrique : articles → Actualités, missions → Missions */
     var h = document.createElement('div'); h.className = 'sujh'; h.setAttribute('role', 'banner');
-    var lis = T.items.map(function (x) { return '<li><a href="' + x[0] + '"' + (x[0] === here ? ' aria-current="page"' : '') + '>' + x[1] + '</a></li>'; }).join('');
+    var lis = T.items.map(function (x) { return '<li><a href="' + x[0] + '"' + (x[0] === here ? ' aria-current="page"' : (T.items.indexOf(x) === sec ? ' aria-current="true"' : '')) + '>' + x[1] + '</a></li>'; }).join('');
     h.innerHTML = '<div class="sw"><a class="sb" href="' + T.home + '" aria-label="' + T.aria + '"><svg viewBox="0 0 100 100" aria-hidden="true">' + LOGO + '</svg><span>Société unie<br>des journalistes</span></a>' +
       '<nav class="sn" aria-label="' + T.navl + '"><ul>' + lis + '<li><a class="sj" href="' + T.join[0] + '">' + T.join[1] + '</a></li></ul></nav>' +
       '<div class="sr"><a class="sj sjm" href="' + T.join[0] + '">' + T.join[1] + '</a><button class="sbu" type="button" aria-label="' + T.menu + '" aria-expanded="false"><span></span><span></span><span></span></button></div></div>';
@@ -15,7 +16,7 @@
     old.parentNode.replaceChild(h, old);
     var b = h.querySelector('.sbu'), w = h.querySelector('.sw');
     function over() { var c = h.classList.contains('compact'); h.classList.remove('compact'); var r = w.offsetHeight > 90; if (c) h.classList.add('compact'); return r; }
-    function u() { var c = window.innerWidth < 1000 || over(); h.classList.toggle('compact', c); if (!c) { h.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); } }
+    function u() { var c = window.innerWidth < 1000 || over(); h.classList.toggle('compact', c); if (!c) { h.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); } h.classList.remove('tight'); if (w.scrollWidth > w.clientWidth + 1) h.classList.add('tight'); }
     window.addEventListener('resize', u); u();
     b.addEventListener('click', function () { var o = h.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
   }
