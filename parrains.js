@@ -24,9 +24,9 @@
       nom: 'Vor- und Nachname', mail: 'E-Mail-Adresse', del: 'Entfernen', count: function (n) { return n + ' Pate' + (n > 1 ? 'n' : '') + ' ausgewählt (mindestens 3)'; },
       priv: 'Ihre Kontakte bleiben in Ihrem Browser: Nur verschlüsselte Fingerabdrücke werden mit der Mitgliederliste verglichen, nichts wird gespeichert.' },
     es: { g: 'Buscar en mis contactos de Google', f: 'Buscar entre mis amigos de Facebook', w: 'Buscando…',
-      none: 'Ningún miembro de la Société entre estos contactos. Añada sus padrinos a mano más abajo.',
+      none: 'Ningún miembro de la Société entre estos contactos. Añada a sus padrinos a mano más abajo.',
       found: function (n) { return n + (n > 1 ? ' miembros de la Société figuran' : ' miembro de la Société figura') + ' entre sus contactos. Marque a quienes le conocen lo bastante para responder por usted.'; },
-      err: 'La búsqueda no ha dado resultado. Vuelva a intentarlo o añada sus padrinos a mano.', manual: 'Añadir un padrino a mano',
+      err: 'La búsqueda no ha dado resultado. Vuelva a intentarlo o añada a sus padrinos a mano.', manual: 'Añadir un padrino a mano',
       nom: 'Apellidos y nombre', mail: 'Correo electrónico', del: 'Quitar', count: function (n) { return n + ' padrino' + (n > 1 ? 's' : '') + ' elegido' + (n > 1 ? 's' : '') + ' (3 como mínimo)'; },
       priv: 'Sus contactos permanecen en su navegador: solo se comparan huellas cifradas con la lista de miembros, y no se conserva nada.' }
   };

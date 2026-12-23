@@ -26,18 +26,18 @@
       t2: 'Bestätigen Sie Ihre Adresse', envoye: 'Ein sechsstelliger Code wurde gesendet an', code: 'Bestätigungscode', valable: 'Der Code ist vier Stunden gültig.',
       renvoi: 'Neuen Code senden', renvoiDans: 'Neuer Code möglich in', modif: 'Adresse ändern', verifier: 'Bestätigen',
       t3: 'Zu Ihrer Person', t3b: 'Diese Angaben können von der Société überprüft werden.', prenom: 'Vorname', nom: 'Nachname',
-      tel: 'Mobiltelefon (freiwillig)', telAide: 'Damit finden Sie Mitglieder, die Ihre Nummer haben.', continuer: 'Weiter',
+      tel: 'Mobiltelefon (freiwillig)', telAide: 'Damit können Mitglieder, die Ihre Nummer haben, Sie finden.', continuer: 'Weiter',
       cgu: 'Mit Klick auf Weiter akzeptiere ich die <a href="charte' + P + '.html" target="_blank" rel="noopener">Nutzungsbedingungen</a>, einschliesslich der Münchner Erklärung, und die <a href="confidentialite' + P + '.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.',
       errMail: 'Ungültige E-Mail-Adresse.', errNom: 'Geben Sie Vor- und Nachnamen an.', errCode: 'Geben Sie die sechs Ziffern des Codes ein.',
-      errRes: 'Senden nicht möglich. Prüfen Sie Ihre Verbindung.', patience: 'Einen Moment…', a1: 'Der Bestätigungscode wird gesendet…', a2: 'Der Code wird geprüft…', a3: 'Ihre Anmeldung wird gespeichert…', deja: 'Für diese Adresse besteht bereits eine Anmeldung. Sie werden weitergeleitet.' },
-    es: { t1: 'Únase a la Société unie des journalistes', deja2: '¿Ya es socio?', connexion: 'Iniciar sesión', google: 'Continuar con Google', fb: 'Continuar con Facebook', ou: 'o', mail: 'Correo electrónico', suite: 'Continuar por correo',
+      errRes: 'Senden nicht möglich. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.', patience: 'Einen Moment…', a1: 'Der Bestätigungscode wird gesendet…', a2: 'Der Code wird geprüft…', a3: 'Ihre Anmeldung wird gespeichert…', deja: 'Für diese Adresse besteht bereits eine Anmeldung. Sie werden weitergeleitet.' },
+    es: { t1: 'Únase a la Société unie des journalistes', deja2: '¿Ya es miembro?', connexion: 'Iniciar sesión', google: 'Continuar con Google', fb: 'Continuar con Facebook', ou: 'o', mail: 'Correo electrónico', suite: 'Continuar por correo',
       t2: 'Verifique su dirección', envoye: 'Se acaba de enviar un código de seis cifras a', code: 'Código de verificación', valable: 'El código es válido durante cuatro horas.',
       renvoi: 'Enviar otro código', renvoiDans: 'Nuevo código posible en', modif: 'Cambiar la dirección', verifier: 'Verificar',
       t3: 'Sus datos', t3b: 'La Société puede verificar esta información.', prenom: 'Nombre', nom: 'Apellidos',
-      tel: 'Teléfono móvil (opcional)', telAide: 'Permite que los socios que tienen su número le encuentren.', continuer: 'Continuar',
+      tel: 'Teléfono móvil (opcional)', telAide: 'Permite que los miembros que tienen su número le encuentren.', continuer: 'Continuar',
       cgu: 'Al hacer clic en Continuar, acepto las <a href="charte' + P + '.html" target="_blank" rel="noopener">condiciones generales de uso</a>, que incluyen la Declaración de Múnich, y la <a href="confidentialite' + P + '.html" target="_blank" rel="noopener">política de privacidad</a>.',
       errMail: 'Correo electrónico no válido.', errNom: 'Indique su nombre y apellidos.', errCode: 'Introduzca las seis cifras del código.',
-      errRes: 'Envío imposible. Compruebe su conexión.', patience: 'Un momento…', a1: 'Enviando el código de verificación…', a2: 'Comprobando el código…', a3: 'Guardando su inscripción…', deja: 'Ya existe una inscripción con esta dirección. Le llevamos a ella.' }
+      errRes: 'Envío imposible. Compruebe su conexión y vuelva a intentarlo.', patience: 'Un momento…', a1: 'Enviando el código de verificación…', a2: 'Comprobando el código…', a3: 'Guardando su inscripción…', deja: 'Ya existe una inscripción con esta dirección. Le llevamos a ella.' }
   };
   var T = TT[L] || TT.fr;
   var root = document.getElementById('inscription'); if (!root) return;
