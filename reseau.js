@@ -2,7 +2,7 @@
 (function () {
   var API = window.SUJ_API || 'https://script.google.com/macros/s/AKfycbzvDI6yuaWSI1uQ-XBpg7DDcE1FzAHmWC7a_gkuqNCuRkdLADzu0lrwhkWGQqsHch348g/exec';
   var GID = '214757946642-k9tb3natu80id9ea61r5odsf1rcvhaie.apps.googleusercontent.com';
-  var FB_APP = window.SUJ_FB_APP || '';
+  var FB_APP = window.SUJ_FB_APP || '1658471575463843';
   var L = (document.documentElement.lang || 'fr').slice(0, 2);
   var TX = {
     fr: { titre: 'Votre réseau', intro: 'Aidez les confrères qui vous connaissent à vous trouver quand ils demandent leurs parrains.',
