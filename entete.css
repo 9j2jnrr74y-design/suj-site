@@ -9,8 +9,8 @@
 .sujh .sn a{text-decoration:none;color:#16233A;font-weight:500;font-size:1.02rem}
 .sujh .sn a:hover,.sujh .sn a[aria-current]{color:#1D3C6E}
 .sujh .sn a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-.sujh a.sj{display:inline-block;white-space:nowrap;color:#fff!important;background:#2A6FBE;padding:.45rem .9rem;border-radius:4px;font-weight:600;text-decoration:none}
-.sujh a.sj:hover{background:#225C9E}
+.sujh a.sj{display:inline-block;white-space:nowrap;color:#1D3C6E!important;background:none;padding:.45rem .1rem;font-weight:700;font-size:1.02rem;text-decoration:none}
+.sujh a.sj:hover,.sujh a.sj[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .sujh .sr{display:flex;align-items:center;gap:.5rem;margin-left:auto;flex:none}
 .sujh:not(.compact) .sjm,.sujh:not(.compact) .sbu{display:none}
 .sujh .sr details.lang{position:relative;margin:0}
@@ -24,7 +24,7 @@
 .sujh.compact.open .sn ul{flex-direction:column;align-items:stretch;gap:0;padding:.4rem clamp(1rem,4vw,2rem) 1rem;max-width:72rem;margin:0 auto}
 .sujh.compact.open .sn li a{display:block;padding:.75rem 0;border-bottom:1px solid #D9DEE7;font-size:1.08rem}
 .sujh.compact.open .sn li a.sj{display:none}
-@media (max-width:480px){.sujh .sb svg{width:40px;height:40px}.sujh .sb{gap:.45rem}.sujh .sb span{font-size:.82rem;white-space:nowrap}.sujh a.sjm{padding:.45rem .55rem;font-size:.8rem}.sujh .sw{gap:.5rem}}
+@media (max-width:480px){.sujh .sb svg{width:40px;height:40px}.sujh .sb{gap:.45rem}.sujh .sb span{font-size:.82rem;white-space:nowrap}.sujh a.sjm{padding:.45rem .1rem;font-size:.95rem}.sujh .sw{gap:.5rem}}
 @media (max-width:430px){.sujh .sr{gap:.35rem}.sujh .sr details.lang>summary{height:40px;padding:0 6px;gap:4px}.sujh .sr details.lang svg{width:22px;height:15px}.sujh .sr details.lang>summary i{display:none}.sujh .sbu{width:40px;height:40px}.sujh .sb svg{width:38px;height:38px}}
 .sujh.tight .sb span{display:none}
 .sujh:not(.compact) .sr{margin-left:.9rem}
