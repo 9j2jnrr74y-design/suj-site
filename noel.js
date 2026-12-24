@@ -1,0 +1,54 @@
+/* Décor de Noël : bonnet sur le logo, petit sapin près du titre de l'accueil qui fait tomber la neige.
+   Actif du 1er décembre au 6 janvier (ou avec ?noel=1 pour l'essayer). Respecte « réduire les animations ». */
+(function () {
+  var d = new Date(), m = d.getMonth(), j = d.getDate();
+  if (!((m === 11) || (m === 0 && j <= 6) || /[?&]noel=1/.test(location.search))) return;
+  var lg = (document.documentElement.lang || 'fr').slice(0, 2);
+  var LBL = { fr: 'Faire tomber la neige', en: 'Make it snow', es: 'Hacer nevar', de: 'Schnee fallen lassen' }[lg] || 'Faire tomber la neige';
+  var calme = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var css = document.createElement('style');
+  css.textContent =
+    '.noel-bonnet{position:absolute;pointer-events:none;width:40%;right:-16%;top:-8%;transform:rotate(18deg);z-index:2;filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))}' +
+    '.noel-sapin{font-size:inherit;display:inline-flex;vertical-align:bottom;margin-left:.35em;width:1.25em;height:1.5em;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 100%}' +
+    '.noel-sapin svg{width:100%;height:100%;overflow:visible}' +
+    '.noel-sapin:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:4px}' +
+    '@media (prefers-reduced-motion:no-preference){.noel-sapin{animation:noel-apparait .5s ease-out .4s both}.noel-sapin:hover{animation:noel-hoche .6s ease-in-out}}' +
+    '@keyframes noel-apparait{from{opacity:0;transform:translateY(8px) scale(.8)}to{opacity:1;transform:none}}' +
+    '@keyframes noel-hoche{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}' +
+    '.noel-neige{position:fixed;inset:0;pointer-events:none;z-index:9999;transition:opacity 1.2s}';
+  document.head.appendChild(css);
+
+  var BONNET = '<svg class="noel-bonnet" viewBox="0 0 48 40" aria-hidden="true"><path d="M24 22 C16 10 6 12 2 18 C6 18 8 22 6 26 C10 24 14 26 14 30 C18 26 22 26 24 22 Z" fill="#1E7B45"/><path d="M24 22 C32 10 42 12 46 18 C42 18 40 22 42 26 C38 24 34 26 34 30 C30 26 26 26 24 22 Z" fill="#2E8B57"/><circle cx="20" cy="26" r="4.2" fill="#C8102E"/><circle cx="28" cy="26" r="4.2" fill="#C8102E"/><circle cx="24" cy="31" r="4.2" fill="#E0213F"/></svg>';
+  var SAPIN = '<svg viewBox="0 0 40 48" aria-hidden="true"><polygon points="20,4 34,22 27,22 37,34 28,34 38,44 2,44 12,34 3,34 13,22 6,22" fill="#2E8B57"/><rect x="17" y="44" width="6" height="4" fill="#7A4A2A"/><polygon points="20,0 21.6,4.2 26,4.2 22.4,6.8 23.8,11 20,8.4 16.2,11 17.6,6.8 14,4.2 18.4,4.2" fill="#F2C74D"/><circle cx="14" cy="30" r="2.2" fill="#C8102E"/><circle cx="26" cy="27" r="2.2" fill="#F2C74D"/><circle cx="21" cy="38" r="2.2" fill="#fff"/><circle cx="29" cy="40" r="2.2" fill="#C8102E"/><circle cx="11" cy="41" r="2.2" fill="#F2C74D"/></svg>';
+
+  function neige() {
+    if (calme || document.querySelector('.noel-neige')) return;
+    var c = document.createElement('canvas'); c.className = 'noel-neige'; document.body.appendChild(c);
+    var x = c.getContext('2d'), W, H, F = [], t0 = performance.now();
+    function taille() { W = c.width = innerWidth; H = c.height = innerHeight; }
+    taille(); addEventListener('resize', taille);
+    for (var i = 0; i < 140; i++) F.push({ x: Math.random() * W, y: -Math.random() * H, r: 1.5 + Math.random() * 3.5, v: .6 + Math.random() * 1.6, o: Math.random() * 6.28 });
+    (function pas(t) {
+      x.clearRect(0, 0, W, H); x.fillStyle = 'rgba(255,255,255,.92)'; x.shadowColor = 'rgba(29,60,110,.35)'; x.shadowBlur = 2;
+      F.forEach(function (f) { f.y += f.v; f.o += .02; f.x += Math.sin(f.o) * .6; if (f.y > H + 6 && t - t0 < 6000) { f.y = -6; f.x = Math.random() * W; } x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.29); x.fill(); });
+      if (t - t0 < 9500) requestAnimationFrame(pas); else { c.style.opacity = 0; setTimeout(function () { c.remove(); removeEventListener('resize', taille); }, 1300); }
+    })(t0);
+  }
+
+  function pose() {
+    var logo = null; // décor du logo écarté : il masquait le sigle ou le drapeau
+    if (logo && !logo.parentNode.querySelector('.noel-bonnet')) {
+      var p = logo.parentNode; if (getComputedStyle(p).position === 'static') p.style.position = 'relative';
+      var box = document.createElement('span'); var rl = logo.getBoundingClientRect(), rp = p.getBoundingClientRect();
+      box.style.cssText = 'position:absolute;left:' + (rl.left - rp.left) + 'px;top:' + (rl.top - rp.top) + 'px;width:' + rl.width + 'px;height:' + rl.height + 'px;pointer-events:none';
+      box.innerHTML = BONNET; p.appendChild(box);
+    }
+    var h1 = document.querySelector('.hero h1');
+    if (h1 && !h1.querySelector('.noel-sapin')) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'noel-sapin'; b.title = LBL; b.setAttribute('aria-label', LBL); b.innerHTML = SAPIN;
+      b.addEventListener('click', neige); h1.appendChild(b);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(pose, 60); }); else setTimeout(pose, 60);
+})();
