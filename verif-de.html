@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Einen Ausweis prüfen · Société unie des journalistes</title>
+<meta name="description" content="Prüfen Sie mit dem QR-Code, ob ein Presseausweis der Société unie des journalistes echt ist.">
+<meta name="robots" content="noindex">
+<link rel="alternate" hreflang="fr" href="https://suj-presse.ch/verif.html"><link rel="alternate" hreflang="en" href="https://suj-presse.ch/verif-en.html"><link rel="alternate" hreflang="de" href="https://suj-presse.ch/verif-de.html"><link rel="alternate" hreflang="es" href="https://suj-presse.ch/verif-es.html"><link rel="alternate" hreflang="x-default" href="https://suj-presse.ch/verif.html">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--navy:#1D3C6E;--red:#C8102E;--ink:#16233A;--muted:#55627A;--line:#D9DEE7;--soft:#E9EEF6}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Inter",system-ui,sans-serif;color:var(--ink);background:#F5F6F8;line-height:1.55;font-size:1.05rem}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header a{display:flex;align-items:center;gap:.7rem;max-width:44rem;margin:0 auto;padding:.7rem 1.2rem;text-decoration:none;color:var(--ink);font-family:Newsreader,Georgia,serif;font-weight:600}
+main{max-width:44rem;margin:0 auto;padding:2.5rem 1.2rem 3rem;display:grid;gap:1.4rem}
+h1{font-family:Newsreader,Georgia,serif;font-size:2rem;line-height:1.15;margin:0}
+h2{font-family:Newsreader,Georgia,serif;font-size:1.25rem;margin:0}
+p{margin:0}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.box{background:#fff;border:1px solid var(--line);border-top:5px solid var(--navy);border-radius:4px;padding:1.3rem 1.4rem;display:grid;gap:.9rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.45rem 1.2rem;margin:0}
+dt{font-weight:700}dd{margin:0;min-width:0;word-break:break-word}
+code{font-family:"IBM Plex Mono",monospace;background:var(--soft);padding:.15rem .4rem;border-radius:3px}
+.muted{color:var(--muted);font-size:.95rem}
+.btn{justify-self:start;display:inline-block;padding:.65rem 1.1rem;border-radius:4px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none}
+@media (max-width:520px){dl{grid-template-columns:1fr;gap:.1rem}dd{margin-bottom:.5rem}}
+</style>
+
+
+<!--app--><link rel="manifest" href="manifest.webmanifest?v=2"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><meta name="theme-color" content="#1D3C6E"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SUJ"><!--/app--><style>
+details.lang{position:relative;flex:none;margin-left:.6rem}
+details.lang>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 10px;border:1px solid var(--line,#dde3ec);border-radius:4px;background:#fff;cursor:pointer}
+details.lang>summary::-webkit-details-marker{display:none}
+details.lang svg{display:block;width:26px;height:17px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+details.lang>summary i{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #44546E;transition:transform .15s}
+details.lang[open]>summary i{transform:rotate(180deg)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:10.5rem;background:#fff;border:1px solid var(--line,#dde3ec);border-radius:6px;box-shadow:0 12px 24px rgba(22,35,58,.15);padding:.35rem}
+.lang-menu a{display:flex;align-items:center;gap:.6rem;padding:.55rem .6rem;border-radius:4px;color:#16233A;text-decoration:none;font-size:.95rem;font-weight:600}
+.lang-menu a:hover,.lang-menu a:focus{background:#EEF1F6}
+.top .hright{display:flex!important;margin-left:auto}.top:not(.compact) .hright .join-mini,.top:not(.compact) .hright .burger{display:none!important}.hright details.lang{margin-left:0}header.top .wrap{max-width:76rem}
+@media(max-width:480px){details.lang>summary{padding:0 7px;gap:4px}details.lang svg{width:22px;height:15px}.top .hright{gap:.35rem!important}.top .brand{gap:.45rem}.top .brand svg{width:40px;height:40px}}@media(max-width:400px){details.lang>summary i{display:none}.top .join-mini{padding:.5rem .65rem!important;font-size:.9rem!important}.top .brand span{font-size:.92rem}.top .wrap{gap:.5rem}}
+header>details.lang{position:absolute;right:1rem;top:50%;transform:translateY(-50%);margin:0}header{position:relative}header:has(>details.lang){padding-right:5.5rem!important}
+</style>
+<style id="verif-css">#verif .f{margin:0 0 1rem}#verif label{display:block;font-weight:600;margin-bottom:.35rem}#verif input{width:100%;font:inherit;font-size:1.05rem;padding:.75rem .85rem;border:1px solid #C9D2DF;border-radius:6px;background:#fff}#verif .btn{padding:.85rem;font-size:1.05rem}#vr{background:#fff;padding:1rem 1.2rem;border-radius:6px;line-height:1.6}#vf{background:#fff;padding:1.2rem;border-radius:8px;border:1px solid #dde3ec}</style>
+<style id="join-css">.join,.join-mini{white-space:nowrap!important}@media (max-width:480px){.top .join-mini{padding:.45rem .55rem!important;font-size:.8rem!important}.top .brand span{white-space:nowrap;font-size:.82rem!important}}</style>
+<!--seo-->
+<meta property="og:site_name" content="Société unie des journalistes">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Einen Ausweis prüfen · Société unie des journalistes">
+<meta property="og:description" content="Prüfen Sie mit dem QR-Code, ob ein Presseausweis der Société unie des journalistes echt ist.">
+<meta property="og:url" content="https://suj-presse.ch/verif-de.html">
+<meta property="og:image" content="https://suj-presse.ch/partage.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_CH">
+<meta name="twitter:card" content="summary_large_image">
+<!--/seo-->
+<style id="boutons-bleus">.btn.primary,button.btn.primary,a.btn.primary{background:#2A6FBE!important;border-color:#2A6FBE!important;color:#fff!important}.btn.primary:hover{background:#225C9E!important;border-color:#225C9E!important}nav.main a.join,.join-mini,a.join{background:#2A6FBE!important;color:#fff!important;border-color:#2A6FBE!important}nav.main a.join:hover,.join-mini:hover{background:#225C9E!important}</style><style id="roue-css">.envoi{margin:.8rem 0 0;font-weight:600;color:#1D3C6E}.roue{display:inline-block;width:1.1em;height:1.1em;border:3px solid #c9d3e3;border-top-color:#1D3C6E;border-radius:50%;animation:roue .8s linear infinite;vertical-align:-.2em;margin-right:.55em}@keyframes roue{to{transform:rotate(360deg)}}</style>
+<link rel="stylesheet" href="entete.css?v=3"><script src="entete.js?v=4"></script></head>
+<body>
+<header><a href="index-de.html"><img alt="" height="38" src="favicon.svg?v=2" width="38"/>Société unie des journalistes</a><details class="lang"><summary aria-label="Sprache: Deutsch" title="Sprache"><svg viewBox="0 0 5 3" width="24" height="16" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><i aria-hidden="true"></i></summary><div class="lang-menu"><a href="verif.html" hreflang="fr" lang="fr"><svg viewBox="0 0 3 2" width="24" height="16" aria-hidden="true"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg><span>Français</span></a><a href="verif-en.html" hreflang="en" lang="en"><svg viewBox="0 0 60 30" width="24" height="16" preserveAspectRatio="none" aria-hidden="true"><clipPath id="uks"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukt"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uks)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>English</span></a><a href="verif-es.html" hreflang="es" lang="es"><svg viewBox="0 0 3 2" width="24" height="16" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg><span>Español</span></a></div></details></header>
+<main>
+  <section class="block" id="verif">
+    <div class="wrap" style="max-width:36rem">
+      <p class="kicker">Presseausweis</p>
+      <h1 style="font-size:2rem;margin:.2rem 0 1rem">Einen Ausweis prüfen</h1>
+      <p>Scannen Sie den QR-Code auf der Rückseite des Ausweises mit der Kamera eines Telefons.</p>
+      <figure style="margin:1.2rem 0 0"><img src="verif-qr.png" width="640" height="400" alt="Nahaufnahme des QR-Codes auf der Rückseite eines Presseausweises (Muster)" style="width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 8px 24px rgba(22,35,58,.12)"><figcaption style="font-size:.85rem;color:#55627A;margin-top:.4rem">QR-Code auf der Rückseite des Ausweises (Muster)</figcaption></figure>
+      <div id="vr" class="ebox" hidden style="margin-top:1.2rem;font-size:1.1rem"></div>
+      <p style="margin-top:1.5rem;font-size:.92rem;color:#55627A">Die Société unie des journalistes stellt einen Presseausweis aus, der sich von dem der Commission de la carte d'identité des journalistes professionnels unterscheidet. Dieser Ausweis bestätigt, dass sein Inhaber unserem Berufsnetzwerk angehört, das auf Rechten und Pflichten gemäss der <a href="declaration-munich-de.html">Münchner Erklärung</a> (24. November 1971) beruht.</p>
+    </div>
+  </section>
+</main>
+<script>document.addEventListener("click",function(e){document.querySelectorAll("details.lang[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open");});});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang[open]").forEach(function(d){d.removeAttribute("open");});});</script><script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbzvDI6yuaWSI1uQ-XBpg7DDcE1FzAHmWC7a_gkuqNCuRkdLADzu0lrwhkWGQqsHch348g/exec',T={"enCours": "Der Ausweis wird geprüft…", "inconnue": "<strong>Ausweis nicht erkannt.</strong> Dieser QR-Code gehört zu keinem Presseausweis.", "valide": "✓ Gültiger Ausweis", "jusqua": "Gültig bis ", "nom": "Prüfen Sie, ob der Name mit dem Ausweisdokument des Inhabers übereinstimmt.", "num": "Nr. ", "nonValide": "Ausweis nicht gültig", "expiree": "Dieser Ausweis ist abgelaufen oder nicht mehr aktiv.", "impossible": "Die Prüfung ist zurzeit nicht möglich. Versuchen Sie es in einem Moment erneut.", "specimen": "Muster: Vorführung mit einer fiktiven Person.", "incomplet": "<strong>Unvollständiger Link.</strong> Scannen Sie direkt den QR-Code auf der Rückseite des Ausweises."};
+var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.search);
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function show(h,ok){var r=$('vr');r.innerHTML=h;r.hidden=false;r.style.borderLeft='6px solid '+(ok?'#1E7B45':'#C8102E');}
+function verif(n,c){show('<p class="envoi" role="status" style="margin:0"><span class="roue" aria-hidden="true"></span>'+T.enCours+'</p>',true);
+ fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'verifierCarte',n:n,c:c})}).then(function(r){return r.json()}).then(function(r){
+  if(!r||!r.trouvee){show(T.inconnue,false);return;}
+  if(r.valide){show('<strong style="color:#1E7B45">'+T.valide+'</strong><br>'+esc(r.nom)+'<br>'+T.num+esc(r.numero)+(r.jusqua?'<br>'+T.jusqua+esc(r.jusqua):'')+'<br><span style="font-size:.95rem;color:#55627A">'+T.nom+'</span>',true);}
+  else show('<strong style="color:#C8102E">'+T.nonValide+'</strong><br>'+esc(r.nom)+' · '+T.num+esc(r.numero)+'<br><span style="color:#55627A">'+T.expiree+'</span>',false);
+ }).catch(function(){show(T.impossible,false)});}
+if(q.get('n')==='SPECIMEN'){show('<strong style="color:#1E7B45">'+T.valide+'</strong><br>Camille MARTIN<br>'+T.num+'SUJ-K7M4QX<br>'+T.jusqua+'31/12/2028<br><span style="font-size:.95rem;color:#C8102E">'+T.specimen+'</span>',true);}
+else if(q.get('n')&&q.get('c'))verif(q.get('n'),q.get('c'));
+else if(q.get('n'))show(T.incomplet,false);
+})();
+</script><script>document.querySelectorAll("details.lang .lang-menu a").forEach(function(a){if(location.search)a.href=a.getAttribute("href").split("?")[0]+location.search;});</script>
+<!--pied--><footer class="pied"><div class="pw"><div class="pg"><div class="pm"><a class="wm" href="index-de.html"><img alt="" height="52" src="favicon.svg?v=2" width="52"/><span>Société unie<br/>des journalistes</span></a><p>Netzwerk von Journalisten des Vertrauens.</p></div><div><h2>Brauchen Sie Hilfe?</h2><ul><li><a href="verif-de.html">Einen Ausweis prüfen</a></li><li><a href="faq-de.html">Häufige Fragen</a></li></ul></div><div><h2>Rechtliches</h2><ul><li><a href="mentions-legales-de.html">Impressum</a></li><li><a href="charte-de.html">Allgemeine Nutzungsbedingungen</a></li><li><a href="confidentialite-de.html">Datenschutzerklärung</a></li><li><a href="confidentialite-de.html#cookies">Cookies</a></li></ul></div><div><h2>Sprache der Website</h2><ul><li><a href="https://suj-presse.ch/faq.html" hreflang="fr" lang="fr">Français</a></li><li><a href="https://suj-presse.ch/faq-en.html" hreflang="en" lang="en">English</a></li><li><a href="https://suj-presse.ch/faq-de.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="https://suj-presse.ch/faq-es.html" hreflang="es" lang="es">Español</a></li></ul></div></div><div class="pb"><p class="rs" id="reseaux"></p><p>© 2026 Société unie des journalistes · Genf</p></div></div></footer><style id="pied-css">
+footer.pied{background:#16233A;position:relative;isolation:isolate;overflow:hidden;color:#C9D3E3;font-family:"Inter",system-ui,sans-serif;font-size:.95rem;line-height:1.6;padding:3.2rem 0 0;margin-top:0}
+footer.pied::before{content:"";position:absolute;inset:0;background:url(footer.jpg) center 40%/cover no-repeat;z-index:-2}
+footer.pied::after{content:"";position:absolute;inset:0;background:rgba(22,35,58,.68);z-index:-1}
+footer.pied .pw{max-width:68rem;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+footer.pied .pg{display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr;gap:2.2rem 2rem}
+footer.pied .pm a.wm{display:flex;align-items:center;gap:.8rem;color:#fff;text-decoration:none;font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:1.45rem;line-height:1.1}
+footer.pied .pm img{width:52px;height:52px;flex:none}
+footer.pied .pm p{margin:.9rem 0 0;color:#AEBBD0;max-width:20rem}
+footer.pied h2{color:#fff;font-size:1.05rem;font-weight:600;margin:0 0 .8rem;letter-spacing:0}
+footer.pied ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+footer.pied a{color:#E6ECF5;text-decoration:none}
+footer.pied a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+footer.pied .pb{border-top:1px solid rgba(255,255,255,.14);margin-top:2.6rem;padding:1.4rem 0 1.8rem;text-align:center;font-size:.85rem;color:#8E9BB2}
+footer.pied .pb p{margin:.3rem 0}
+footer.pied .rs{display:flex;justify-content:center;gap:1.4rem;margin-bottom:.9rem}
+footer.pied .rs a{display:inline-flex}footer.pied .rs svg{width:26px;height:26px;fill:#fff}
+@media(max-width:860px){footer.pied .pg{grid-template-columns:1fr 1fr}footer.pied .pm{grid-column:1/-1}}
+@media(max-width:520px){footer.pied .pg{grid-template-columns:1fr}footer.pied{font-size:1rem}}
+</style><!--/pied--><!--ck--><div aria-label="Cookies" class="sujck" hidden="" id="ck" role="region"><p class="ck-h">Unsere vertrauenswürdigen Cookies: keine.</p><p class="ck-t">Diese Website setzt keine Cookies, misst keine Reichweite und zeigt keine Werbung. Nur Google oder Facebook können Cookies setzen, wenn Sie sich über sie anmelden.</p><p class="ck-l"><a href="confidentialite-de.html">Datenschutzerklärung</a></p><button class="ck-b" id="ck-b" type="button">Verstanden</button></div><style>.sujck{position:fixed;left:1rem;bottom:1rem;z-index:80;max-width:24rem;background:#fff;border:1px solid #dde3ec;border-radius:8px;box-shadow:0 12px 32px rgba(22,35,58,.18);padding:1.1rem 1.2rem 1rem;font-size:.92rem;color:#44546E}.ck-h{font-weight:700;color:#16233A;font-size:1.02rem;margin:0 0 .35rem}.ck-t{margin:0 0 .4rem;line-height:1.45}.ck-l{margin:0 0 .8rem}.ck-l a{color:#1D3C6E}.ck-b{font:inherit;font-weight:700;width:100%;padding:.65rem;border:0;border-radius:4px;background:#1D3C6E;color:#fff;cursor:pointer}@media(max-width:480px){.sujck{left:.5rem;right:.5rem;bottom:.5rem;max-width:none}}</style><script>(function(){var k="suj_cookies_vu",d=document.getElementById("ck");try{if(localStorage.getItem(k))return;}catch(e){}d.hidden=false;document.getElementById("ck-b").onclick=function(){d.hidden=true;try{localStorage.setItem(k,"1")}catch(e){}};})();</script><!--/ck--></body>
+</html>
