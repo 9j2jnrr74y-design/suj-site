@@ -443,7 +443,7 @@ function store(k,v){try{v===null?sessionStorage.removeItem(k):sessionStorage.set
 function read(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
 function api(o){o.langue=(document.documentElement.lang||'fr').slice(0,2);return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()});}
 function msg(f,t,ok){var p=f.querySelector('.emsg');p.textContent=t;p.className='emsg'+(ok?' ok':'');p.hidden=!t;}
-var ATT={'f-connexion':'Anmeldung läuft…','f-lien':'Wird gesendet…','f-definir':'Das Passwort wird gespeichert…','f-social':'Anmeldung mit Google läuft…'};
+var ATT={'f-connexion':'Anmeldung läuft…','f-lien':'Wird gesendet…','f-definir':'Das Passwort wird gespeichert…','f-social':'Anmeldung läuft…'};
 function busy(f,b){var x=f.querySelector('button[type=submit]')||f.querySelector('button');x.disabled=b;var w=f.querySelector('.envoi');if(b){if(!w){w=document.createElement('p');w.className='envoi';w.setAttribute('role','status');w.innerHTML='<span class="roue" aria-hidden="true"></span>';w.appendChild(document.createTextNode(ATT[f.id]||''));var e=f.querySelector('.emsg');f.insertBefore(w,e);}w.hidden=false;}else if(w)w.hidden=true;}
 function actus(){var box=$('m-contenu'),P=location.pathname.split('/').pop()||'espace-membres-de.html',id=new URLSearchParams(location.search).get('actu');
  var L=[].slice.call(box.querySelectorAll('.esub[id^="actu-"]'));
