@@ -2,10 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>(function(){try{var r=document.referrer;if(r&&r.indexOf(location.host)>-1)return;var l=((navigator.languages&&navigator.languages[0])||navigator.language||"fr").slice(0,2).toLowerCase();if(l==="fr")return;var s={en:"-en",de:"-de",es:"-es"}[l]||"-en";location.replace("verif"+s+".html"+location.search+location.hash);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vérifier une carte · Société unie des journalistes</title>
-<meta name="description" content="Vérifier l&#x27;authenticité d&#x27;une carte de presse de la Société unie des journalistes en scannant son code QR. · Check that a Société unie des journalistes press card is genuine by scanning its QR code.">
+<meta name="description" content="Vérifier l&#x27;authenticité d&#x27;une carte de presse de la Société unie des journalistes en scannant son code QR.">
 <meta name="robots" content="noindex">
+<link rel="alternate" hreflang="fr" href="https://suj-presse.ch/verif.html"><link rel="alternate" hreflang="en" href="https://suj-presse.ch/verif-en.html"><link rel="alternate" hreflang="de" href="https://suj-presse.ch/verif-de.html"><link rel="alternate" hreflang="es" href="https://suj-presse.ch/verif-es.html"><link rel="alternate" hreflang="x-default" href="https://suj-presse.ch/verif.html">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="fonts.css">
 <style>
@@ -44,12 +46,12 @@ details.lang[open]>summary i{transform:rotate(180deg)}
 header>details.lang{position:absolute;right:1rem;top:50%;transform:translateY(-50%);margin:0}header{position:relative}header:has(>details.lang){padding-right:5.5rem!important}
 </style>
 <style id="verif-css">#verif .f{margin:0 0 1rem}#verif label{display:block;font-weight:600;margin-bottom:.35rem}#verif input{width:100%;font:inherit;font-size:1.05rem;padding:.75rem .85rem;border:1px solid #C9D2DF;border-radius:6px;background:#fff}#verif .btn{padding:.85rem;font-size:1.05rem}#vr{background:#fff;padding:1rem 1.2rem;border-radius:6px;line-height:1.6}#vf{background:#fff;padding:1.2rem;border-radius:8px;border:1px solid #dde3ec}</style>
-<style id="join-css">.join,.join-mini{white-space:nowrap!important}@media (max-width:480px){.top .join-mini{padding:.45rem .55rem!important;font-size:.8rem!important}.top .brand span{white-space:nowrap;font-size:.82rem!important}}@media (max-width:430px){.top details.lang{display:none!important}}</style>
+<style id="join-css">.join,.join-mini{white-space:nowrap!important}@media (max-width:480px){.top .join-mini{padding:.45rem .55rem!important;font-size:.8rem!important}.top .brand span{white-space:nowrap;font-size:.82rem!important}}</style>
 <!--seo-->
 <meta property="og:site_name" content="Société unie des journalistes">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vérifier une carte · Société unie des journalistes">
-<meta property="og:description" content="Vérifier l&#x27;authenticité d&#x27;une carte de presse de la Société unie des journalistes en scannant son code QR. · Check that a Société unie des journalistes press card is genuine by scanning its QR code.">
+<meta property="og:description" content="Vérifier l&#x27;authenticité d&#x27;une carte de presse de la Société unie des journalistes en scannant son code QR.">
 <meta property="og:url" content="https://suj-presse.ch/verif.html">
 <meta property="og:image" content="https://suj-presse.ch/partage.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -57,39 +59,39 @@ header>details.lang{position:absolute;right:1rem;top:50%;transform:translateY(-5
 <meta name="twitter:card" content="summary_large_image">
 <!--/seo-->
 <style id="boutons-bleus">.btn.primary,button.btn.primary,a.btn.primary{background:#2A6FBE!important;border-color:#2A6FBE!important;color:#fff!important}.btn.primary:hover{background:#225C9E!important;border-color:#225C9E!important}nav.main a.join,.join-mini,a.join{background:#2A6FBE!important;color:#fff!important;border-color:#2A6FBE!important}nav.main a.join:hover,.join-mini:hover{background:#225C9E!important}</style><style id="roue-css">.envoi{margin:.8rem 0 0;font-weight:600;color:#1D3C6E}.roue{display:inline-block;width:1.1em;height:1.1em;border:3px solid #c9d3e3;border-top-color:#1D3C6E;border-radius:50%;animation:roue .8s linear infinite;vertical-align:-.2em;margin-right:.55em}@keyframes roue{to{transform:rotate(360deg)}}</style>
-<link rel="stylesheet" href="entete.css?v=3"><script src="entete.js?v=3"></script></head>
+<link rel="stylesheet" href="entete.css?v=3"><script src="entete.js?v=4"></script></head>
 <body>
-<header><a href="https://suj-presse.ch/"><img src="favicon.svg?v=2" width="34" height="34" alt="">Société unie des journalistes</a></header>
+<header><a href="https://suj-presse.ch/"><img src="favicon.svg?v=2" width="38" height="38" alt="">Société unie des journalistes</a><details class="lang"><summary aria-label="Langue : Français" title="Langue"><svg viewBox="0 0 3 2" width="24" height="16" aria-hidden="true"><rect width="1" height="2" fill="#002395"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg><i aria-hidden="true"></i></summary><div class="lang-menu"><a href="verif-en.html" hreflang="en" lang="en"><svg viewBox="0 0 60 30" width="24" height="16" preserveAspectRatio="none" aria-hidden="true"><clipPath id="uks"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukt"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uks)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>English</span></a><a href="verif-de.html" hreflang="de" lang="de"><svg viewBox="0 0 5 3" width="24" height="16" preserveAspectRatio="none" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg><span>Deutsch</span></a><a href="verif-es.html" hreflang="es" lang="es"><svg viewBox="0 0 3 2" width="24" height="16" preserveAspectRatio="none" aria-hidden="true"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg><span>Español</span></a></div></details></header>
 <main>
   <section class="block" id="verif">
     <div class="wrap" style="max-width:36rem">
-      <p class="kicker">Carte de presse · Press card</p>
+      <p class="kicker">Carte de presse</p>
       <h1 style="font-size:2rem;margin:.2rem 0 1rem">Vérifier une carte</h1>
-      <p>Scannez le code QR au verso de la carte avec l'appareil photo d'un téléphone.<br><span style="color:#55627A">Scan the QR code on the back of the card with a phone camera.</span></p>
-      <figure style="margin:1.2rem 0 0"><img src="verif-qr.png" width="640" height="400" alt="Gros plan sur le code QR au verso d'une carte de presse (spécimen)" style="width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 8px 24px rgba(22,35,58,.12)"><figcaption style="font-size:.85rem;color:#55627A;margin-top:.4rem">Code QR au verso de la carte (spécimen) · QR code on the back of the card (specimen)</figcaption></figure>
+      <p>Scannez le code QR au verso de la carte avec l&#x27;appareil photo d&#x27;un téléphone.</p>
+      <figure style="margin:1.2rem 0 0"><img src="verif-qr.png" width="640" height="400" alt="Gros plan sur le code QR au verso d&#x27;une carte de presse (spécimen)" style="width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 8px 24px rgba(22,35,58,.12)"><figcaption style="font-size:.85rem;color:#55627A;margin-top:.4rem">Code QR au verso de la carte (spécimen)</figcaption></figure>
       <div id="vr" class="ebox" hidden style="margin-top:1.2rem;font-size:1.1rem"></div>
-      <p style="margin-top:1.5rem;font-size:.92rem;color:#55627A">La Société unie des journalistes délivre une carte de presse différente de celle de la Commission de la carte d'identité des journalistes professionnels. Cette carte confirme l'appartenance de son titulaire à notre réseau professionnel, fondé sur des droits et devoirs conformes à la <a href="declaration-munich.html">Déclaration de Munich</a> (24 novembre 1971). · The Société unie des journalistes issues a press card that differs from the one issued by the Commission de la carte d'identité des journalistes professionnels. This card confirms that its holder belongs to our professional network, founded on rights and duties in line with the <a href="declaration-munich-en.html">Munich Declaration</a> (24 November 1971).</p>
+      <p style="margin-top:1.5rem;font-size:.92rem;color:#55627A">La Société unie des journalistes délivre une carte de presse différente de celle de la Commission de la carte d'identité des journalistes professionnels. Cette carte confirme l'appartenance de son titulaire à notre réseau professionnel, fondé sur des droits et devoirs conformes à la <a href="declaration-munich.html">Déclaration de Munich</a> (24 novembre 1971).</p>
     </div>
   </section>
 </main>
 <script>document.addEventListener("click",function(e){document.querySelectorAll("details.lang[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open");});});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang[open]").forEach(function(d){d.removeAttribute("open");});});</script><script>
 (function(){
-var API='https://script.google.com/macros/s/AKfycbzvDI6yuaWSI1uQ-XBpg7DDcE1FzAHmWC7a_gkuqNCuRkdLADzu0lrwhkWGQqsHch348g/exec';
+var API='https://script.google.com/macros/s/AKfycbzvDI6yuaWSI1uQ-XBpg7DDcE1FzAHmWC7a_gkuqNCuRkdLADzu0lrwhkWGQqsHch348g/exec',T={"enCours": "Vérification de la carte en cours…", "inconnue": "<strong>Carte non reconnue.</strong> Ce code QR ne correspond à aucune carte de presse.", "valide": "✓ Carte valide", "jusqua": "Valable jusqu'au ", "nom": "Vérifiez que le nom correspond à la pièce d'identité du titulaire.", "num": "N° ", "nonValide": "Carte non valide", "expiree": "Cette carte a expiré ou n'est plus active.", "impossible": "Vérification impossible pour le moment. Réessayez dans un instant.", "specimen": "Spécimen : démonstration avec un titulaire fictif.", "incomplet": "<strong>Lien incomplet.</strong> Scannez directement le code QR au verso de la carte."};
 var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.search);
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function show(h,ok){var r=$('vr');r.innerHTML=h;r.hidden=false;r.style.borderLeft='6px solid '+(ok?'#1E7B45':'#C8102E');}
-function verif(n,c){show('<p class="envoi" role="status" style="margin:0"><span class="roue" aria-hidden="true"></span>Vérification de la carte en cours… · Checking the card…</p>',true);
+function verif(n,c){show('<p class="envoi" role="status" style="margin:0"><span class="roue" aria-hidden="true"></span>'+T.enCours+'</p>',true);
  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'verifierCarte',n:n,c:c})}).then(function(r){return r.json()}).then(function(r){
-  if(!r||!r.trouvee){show('<strong>Carte non reconnue.</strong> Ce code QR ne correspond à aucune carte de presse.<br><span style="color:#55627A">Unrecognised card: this QR code does not match any press card.</span>',false);return;}
-  if(r.valide){show('<strong style="color:#1E7B45">✓ Carte valide · Valid card</strong><br>'+esc(r.nom)+'<br>N° '+esc(r.numero)+(r.jusqua?'<br>Valable jusqu\'au · Valid until '+esc(r.jusqua):'')+'<br><span style="font-size:.95rem;color:#55627A">Vérifiez que le nom correspond à la pièce d\'identité du titulaire. · Check that the name matches the holder\'s ID.</span>',true);}
-  else show('<strong style="color:#C8102E">Carte non valide · Card not valid</strong><br>'+esc(r.nom)+' · N° '+esc(r.numero)+'<br><span style="color:#55627A">Cette carte a expiré ou n\'est plus active. · This card has expired or is no longer active.</span>',false);
- }).catch(function(){show('Vérification impossible pour le moment. · Verification unavailable, please try again.',false)});}
-if(q.get('n')==='SPECIMEN'){show('<strong style="color:#1E7B45">✓ Carte valide · Valid card</strong><br>Camille MARTIN<br>N° SUJ-K7M4QX<br>Valable jusqu\'au · Valid until 31/12/2028<br><span style="font-size:.95rem;color:#C8102E">Spécimen : démonstration avec un titulaire fictif. · Specimen: demonstration with a fictitious holder.</span>',true);}
+  if(!r||!r.trouvee){show(T.inconnue,false);return;}
+  if(r.valide){show('<strong style="color:#1E7B45">'+T.valide+'</strong><br>'+esc(r.nom)+'<br>'+T.num+esc(r.numero)+(r.jusqua?'<br>'+T.jusqua+esc(r.jusqua):'')+'<br><span style="font-size:.95rem;color:#55627A">'+T.nom+'</span>',true);}
+  else show('<strong style="color:#C8102E">'+T.nonValide+'</strong><br>'+esc(r.nom)+' · '+T.num+esc(r.numero)+'<br><span style="color:#55627A">'+T.expiree+'</span>',false);
+ }).catch(function(){show(T.impossible,false)});}
+if(q.get('n')==='SPECIMEN'){show('<strong style="color:#1E7B45">'+T.valide+'</strong><br>Camille MARTIN<br>'+T.num+'SUJ-K7M4QX<br>'+T.jusqua+'31/12/2028<br><span style="font-size:.95rem;color:#C8102E">'+T.specimen+'</span>',true);}
 else if(q.get('n')&&q.get('c'))verif(q.get('n'),q.get('c'));
-else if(q.get('n'))show('<strong>Lien incomplet.</strong> Scannez directement le code QR au verso de la carte.<br><span style="color:#55627A">Incomplete link: scan the QR code on the back of the card directly.</span>',false);
+else if(q.get('n'))show(T.incomplet,false);
 })();
-</script>
-<!--pied--><footer class="pied"><div class="pw"><div class="pg"><div class="pm"><a class="wm" href="index.html"><img src="favicon.svg?v=2" alt="" width="52" height="52"><span>Société unie<br>des journalistes</span></a><p>Réseau de journalistes de confiance.</p></div><div><h2>Besoin d'aide ?</h2><ul><li><a href="verif.html">Vérifier une carte</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div><div><h2>Informations légales</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="charte.html">Conditions générales d'utilisation</a></li><li><a href="confidentialite.html">Politique de confidentialité</a></li><li><a href="confidentialite.html#cookies">Cookies</a></li></ul></div></div><div class="pb"><p class="rs" id="reseaux"></p><p>© 2026 Société unie des journalistes · Genève</p></div></div></footer><style id="pied-css">
+</script><script>document.querySelectorAll("details.lang .lang-menu a").forEach(function(a){if(location.search)a.href=a.getAttribute("href").split("?")[0]+location.search;});</script>
+<!--pied--><footer class="pied"><div class="pw"><div class="pg"><div class="pm"><a class="wm" href="index.html"><img src="favicon.svg?v=2" alt="" width="52" height="52"><span>Société unie<br>des journalistes</span></a><p>Réseau de journalistes de confiance.</p></div><div><h2>Besoin d'aide ?</h2><ul><li><a href="verif.html">Vérifier une carte</a></li><li><a href="faq.html">Questions fréquentes</a></li></ul></div><div><h2>Informations légales</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="charte.html">Conditions générales d'utilisation</a></li><li><a href="confidentialite.html">Politique de confidentialité</a></li><li><a href="confidentialite.html#cookies">Cookies</a></li></ul></div><div><h2>Langue du site</h2><ul><li><a href="https://suj-presse.ch/faq.html" hreflang="fr" lang="fr">Français</a></li><li><a href="https://suj-presse.ch/faq-en.html" hreflang="en" lang="en">English</a></li><li><a href="https://suj-presse.ch/faq-de.html" hreflang="de" lang="de">Deutsch</a></li><li><a href="https://suj-presse.ch/faq-es.html" hreflang="es" lang="es">Español</a></li></ul></div></div><div class="pb"><p class="rs" id="reseaux"></p><p>© 2026 Société unie des journalistes · Genève</p></div></div></footer><style id="pied-css">
 footer.pied{background:#16233A;position:relative;isolation:isolate;overflow:hidden;color:#C9D3E3;font-family:"Inter",system-ui,sans-serif;font-size:.95rem;line-height:1.6;padding:3.2rem 0 0;margin-top:0}
 footer.pied::before{content:"";position:absolute;inset:0;background:url(footer.jpg) center 40%/cover no-repeat;z-index:-2}
 footer.pied::after{content:"";position:absolute;inset:0;background:rgba(22,35,58,.68);z-index:-1}

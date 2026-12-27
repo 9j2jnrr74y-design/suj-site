@@ -162,7 +162,7 @@
         .then(function (x) {
           if (!x.ok) { occupe(b, false); return erreur(x.message); }
           if (x.deja) erreur(T.deja);
-          location.href = window.SUJ_ESSAI ? x.lien.replace('https://suj-presse.ch/parrainage.html', window.SUJ_ESSAI) : x.lien;
+          location.href = window.SUJ_ESSAI ? x.lien.replace('https://suj-presse.ch/parrainage.html', window.SUJ_ESSAI) : (P ? String(x.lien).replace('/parrainage.html', '/parrainage' + P + '.html') : x.lien);
         }).catch(function () { occupe(b, false); erreur(T.errRes); });
     };
   }
