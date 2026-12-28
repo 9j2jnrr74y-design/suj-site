@@ -8,11 +8,11 @@
   var L = (document.documentElement.lang || 'fr').slice(0, 2);
   var P = { fr: '', en: '-en', de: '-de', es: '-es' }[L] || '';
   var TT = {
-    fr: { t1: 'Inscrivez-vous à la Société unie des journalistes', deja2: 'Déjà sociétaire ?', connexion: 'Se connecter', google: 'Continuer avec Google', fb: 'Continuer avec Facebook', ou: 'ou', mail: 'Adresse électronique', suite: 'Continuer par e-mail',
+    fr: { t1: 'Inscrivez-vous à la Société unie des journalistes', deja2: 'Déjà membre ?', connexion: 'Se connecter', google: 'Continuer avec Google', fb: 'Continuer avec Facebook', ou: 'ou', mail: 'Adresse électronique', suite: 'Continuer par e-mail',
       t2: 'Vérifiez votre adresse', envoye: 'Un code à six chiffres vient d\'être envoyé à', code: 'Code de vérification', valable: 'Le code est valable quatre heures.',
       renvoi: 'Renvoyer un code', renvoiDans: 'Nouveau code possible dans', modif: 'Modifier l\'adresse', verifier: 'Vérifier',
       t3: 'Votre identité', t3b: 'Ces informations peuvent être vérifiées par la Société.', prenom: 'Prénom', nom: 'Nom',
-      tel: 'Téléphone mobile (facultatif)', telAide: 'Il permet aux sociétaires qui ont votre numéro de vous retrouver.', continuer: 'Continuer',
+      tel: 'Téléphone mobile (facultatif)', telAide: 'Il permet aux membres qui ont votre numéro de vous retrouver.', continuer: 'Continuer',
       cgu: 'En cliquant sur Continuer, j\'accepte les <a href="charte' + P + '.html" target="_blank" rel="noopener">conditions générales d\'utilisation</a>, qui comprennent la Déclaration de Munich, et la <a href="confidentialite' + P + '.html" target="_blank" rel="noopener">politique de confidentialité</a>.',
       errMail: 'Adresse électronique non valable.', errNom: 'Indiquez votre prénom et votre nom.', errCode: 'Saisissez les six chiffres du code.',
       errRes: 'Envoi impossible. Vérifiez votre réseau et réessayez.', patience: 'Un instant…', a1: 'Envoi du code de vérification…', a2: 'Vérification du code…', a3: 'Enregistrement de votre inscription…', deja: 'Une inscription existe déjà pour cette adresse. Vous allez y être conduit.' },

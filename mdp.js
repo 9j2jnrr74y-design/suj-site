@@ -1,5 +1,5 @@
 /* Société unie des journalistes : mot de passe visible ou masqué, et code de vérification à six chiffres
-   (parcours calqué sur Gens de confiance). Se greffe sur l'espace sociétaires. */
+   (parcours calqué sur Gens de confiance). Se greffe sur l'espace membres. */
 (function () {
   var lg = (document.documentElement.lang || 'fr').slice(0, 2);
   var T = {

@@ -1,4 +1,4 @@
-/* Suggestions de parrainages dans l'espace sociétaires (inspiré de Gens de confiance) */
+/* Suggestions de parrainages dans l'espace membres (inspiré de Gens de confiance) */
 (function () {
   var L = (document.documentElement.lang || 'fr').slice(0, 2);
   var T = {

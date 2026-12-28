@@ -22,7 +22,7 @@
       repondu: 'A répondu', envoyee: 'Demande envoyée', demEnv: 'Demandes envoyées', sur3: ' sur 3', ouEn: 'Où en est votre candidature : ',
       pistes: ['vos collègues de rédaction', 'vos camarades d\'école de journalisme', 'vos confrères de terrain', 'votre famille', 'vos amis'],
       avec: 'Recherchez avec : ', piste: 'Suggestion : recherchez parmi ', autre: 'Autre suggestion', astuce: 'Tapez le nom complet de la personne que vous recherchez pour de meilleurs résultats.',
-      rech: 'Recherche en cours…', envoyer: 'Envoyer une demande', aucun: 'Aucun sociétaire ne porte ce nom.', errServ: 'Erreur du service. Réessayez dans un instant.',
+      rech: 'Recherche en cours…', envoyer: 'Envoyer une demande', aucun: 'Aucun membre ne porte ce nom.', errServ: 'Erreur du service. Réessayez dans un instant.',
       dlg: 'Demander le parrainage', dlgT: 'Demander le parrainage de…', fermer: 'Fermer', msg: 'Votre message', unMot: 'Un mot pour ', ecrivez: 'Écrivez un mot à votre parrain.',
       envoi: 'Envoi…', envoiDem: 'Envoi de votre demande de parrainage…', envA: function (n) { return 'Demande envoyée à ' + n + '.'; },
       gKo: 'La connexion à vos contacts Google n\'a pas abouti. Réessayez.', lecture: 'Lecture de vos contacts…', enreg: function (n) { return 'Enregistrement de ' + n + ' contacts…'; },

@@ -4,7 +4,7 @@
 <meta charset="utf-8"><link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com">
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Espace sociétaires · Société unie des journalistes</title>
+<title>Espace membres · Société unie des journalistes</title>
 <meta name="description" content="La Société unie des journalistes est un réseau de journalistes de confiance, cooptés par leurs pairs, avec une carte de presse, une défense juridique et un appui sur le terrain.">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}.vue-actu #m-carte,.vue-actu #m-boutique,.vue-actu #reseau-suj{display:none!important}.retour-actu{margin:0 0 1.2rem;font-weight:600}.retour-actu a{text-decoration:none}#m-actus .actu-titre{color:inherit;text-decoration:none}#m-actus .actu-titre:hover{text-decoration:underline}#c-google{display:flex;align-items:center;justify-content:center;gap:.75rem;background:#fff;border:1px solid #747775;color:#1F1F1F;font-family:Roboto,Arial,sans-serif;font-weight:500}#c-google:hover{background:#F8F9FA}#c-google .g-logo{flex:none}</style>
@@ -30,7 +30,7 @@ header>details.lang{position:absolute;right:1rem;top:50%;transform:translateY(-5
 <link rel="canonical" href="https://suj-presse.ch/espace-membres.html">
 <meta property="og:site_name" content="Société unie des journalistes">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Espace sociétaires · Société unie des journalistes">
+<meta property="og:title" content="Espace membres · Société unie des journalistes">
 <meta property="og:description" content="La Société unie des journalistes est un réseau de journalistes de confiance, cooptés par leurs pairs, avec une carte de presse, une défense juridique et un appui sur le terrain.">
 <meta property="og:url" content="https://suj-presse.ch/espace-membres.html">
 <meta property="og:image" content="https://suj-presse.ch/partage.jpg">
@@ -372,7 +372,7 @@ header.top .wrap{flex-wrap:nowrap}
   <section class="block" id="espace">
     <div class="wrap">
       <p><a href="index.html">← Accueil</a></p>
-      <div class="sec-head"><h1 class="titre-page">Espace sociétaires</h1></div>
+      <div class="sec-head"><h1 class="titre-page">Espace membres</h1></div>
 
       <div id="v-connexion" class="ebox lbox" hidden>
         <form id="f-connexion" novalidate>
@@ -427,7 +427,7 @@ header.top .wrap{flex-wrap:nowrap}
 <div id="m-contenu"></div>
         
         <section id="m-boutique" class="mbloc" hidden>
-          <h2>Boutique des sociétaires</h2>
+          <h2>Boutique des membres</h2>
           <div id="b-produits" class="bgrid"></div>
           <div id="b-panier" class="esub" hidden>
             <h3>Votre commande</h3>
@@ -441,7 +441,7 @@ header.top .wrap{flex-wrap:nowrap}
               <div class="f"><label for="b-pays">Pays</label><select id="b-pays"><option value="CH">Suisse</option><option value="FR">France</option><option value="BE">Belgique</option><option value="LU">Luxembourg</option><option value="DE">Allemagne</option><option value="IT">Italie</option><option value="ES">Espagne</option></select></div>
               <div class="f"><label for="b-devise">Monnaie</label><select id="b-devise"><option value="CHF">CHF</option><option value="EUR">Euros</option></select></div>
             </div>
-            <p class="note" id="b-cgv">Vente réservée aux sociétaires pour leur activité professionnelle. En payant, vous acceptez les <a href="cgv.html" target="_blank" rel="noopener">conditions générales de vente</a>.</p>
+            <p class="note" id="b-cgv">Vente réservée aux membres pour leur activité professionnelle. En payant, vous acceptez les <a href="cgv.html" target="_blank" rel="noopener">conditions générales de vente</a>.</p>
 <button class="btn primary" id="b-payer" type="button">Payer</button>
             <p class="emsg" id="b-msg" hidden></p>
           </div>
@@ -474,7 +474,7 @@ function actus(){var box=$('m-contenu'),P=location.pathname.split('/').pop()||'e
  var d=a.querySelector('details');if(d){var s=d.querySelector('summary');var w=document.createElement('div');while(d.firstChild){if(d.firstChild!==s)w.appendChild(d.firstChild);else d.removeChild(s);}d.parentNode.replaceChild(w,d);}
  document.body.classList.add('vue-actu');window.scrollTo(0,0);
  var t=a.querySelector('h3');if(t)document.title=t.textContent+' · Société unie des journalistes';
- var r=document.createElement('p');r.className='retour-actu';r.innerHTML='<a href="'+P+'">← Toutes les actualités réservées aux sociétaires</a>';a.parentNode.insertBefore(r,a);
+ var r=document.createElement('p');r.className='retour-actu';r.innerHTML='<a href="'+P+'">← Toutes les actualités réservées aux membres</a>';a.parentNode.insertBefore(r,a);
  var r2=r.cloneNode(true);a.parentNode.appendChild(r2);}
 function entrer(r){store('suj_j',r.jeton||read('suj_j'));$('m-nom').textContent=r.nom||'';$('m-contenu').innerHTML=r.html;actus();if(window.SUJ_sugg)SUJ_sugg(api,read('suj_j'));show('v-membre');$('m-carte').hidden=false;window.scrollTo(0,0);chargerBoutique();}
 function prix(c,d){if(d!=='EUR'){var v=(c/100).toFixed(2);return 'CHF '+(v.slice(-3)==='.00'?v.slice(0,-3)+'.–':v);}return (c/100).toFixed(2).replace('.',',').replace(',00','')+' euros';}

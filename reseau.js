@@ -1,4 +1,4 @@
-/* Société unie des journalistes : espace sociétaires, bloc « Votre réseau » (contacts Google, compte Facebook) */
+/* Société unie des journalistes : espace membres, bloc « Votre réseau » (contacts Google, compte Facebook) */
 (function () {
   var API = window.SUJ_API || 'https://script.google.com/macros/s/AKfycbzvDI6yuaWSI1uQ-XBpg7DDcE1FzAHmWC7a_gkuqNCuRkdLADzu0lrwhkWGQqsHch348g/exec';
   var GID = '214757946642-k9tb3natu80id9ea61r5odsf1rcvhaie.apps.googleusercontent.com';
