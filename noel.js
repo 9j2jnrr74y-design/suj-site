@@ -46,8 +46,11 @@
     }
     var h1 = document.querySelector('.hero h1');
     if (h1 && !h1.querySelector('.noel-sapin')) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'noel-sapin'; b.title = LBL; b.setAttribute('aria-label', LBL); b.innerHTML = SAPIN;
-      b.addEventListener('click', neige); h1.appendChild(b);
+      if (!h1.hasAttribute('aria-label')) h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim()); // le titre reste lu sans « Faire tomber la neige »
+      var b;
+      if (calme) { b = document.createElement('span'); b.className = 'noel-sapin'; b.setAttribute('aria-hidden', 'true'); b.style.cursor = 'default'; } // sans animation : simple décor, pas de bouton inactif
+      else { b = document.createElement('button'); b.type = 'button'; b.className = 'noel-sapin'; b.title = LBL; b.setAttribute('aria-label', LBL); b.addEventListener('click', neige); }
+      b.innerHTML = SAPIN; h1.appendChild(b);
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(pose, 60); }); else setTimeout(pose, 60);
