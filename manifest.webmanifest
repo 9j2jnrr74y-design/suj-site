@@ -1,7 +1,7 @@
 {
  "name": "Société unie des journalistes",
  "short_name": "SUJ",
- "description": "Le réseau de professionnels de confiance des journalistes.",
+ "description": "Le réseau de journalistes de confiance des journalistes.",
  "start_url": "/espace-membres.html",
  "scope": "/",
  "display": "standalone",
