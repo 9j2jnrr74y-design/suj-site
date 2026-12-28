@@ -1,4 +1,4 @@
-/* Décor de Noël : petit sapin près du titre principal de la page, qui fait tomber la neige.
+/* Décor de Noël : petit sapin à côté de « À la une » sur l'accueil et du titre principal ailleurs, qui fait tomber la neige.
    Actif du 1er décembre au 6 janvier (ou avec ?noel=1 pour l'essayer). Respecte « réduire les animations ». */
 (function () {
   var d = new Date(), m = d.getMonth(), j = d.getDate();
@@ -10,7 +10,7 @@
   var css = document.createElement('style');
   css.textContent =
     '.noel-bonnet{position:absolute;pointer-events:none;width:40%;right:-16%;top:-8%;transform:rotate(18deg);z-index:2;filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))}' +
-    '.noel-sapin{font-size:inherit;display:inline-flex;vertical-align:bottom;margin-left:.35em;width:1.25em;height:1.5em;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 100%}' +
+    '.noel-sapin{font-size:inherit;display:inline-flex;vertical-align:bottom;margin-left:.35em;width:1.2em;height:1.5em;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 100%}' +
     '.noel-sapin svg{width:100%;height:100%;overflow:visible}' +
     '.noel-sapin:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}' +
     '@media (prefers-reduced-motion:no-preference){.noel-sapin{animation:noel-apparait .5s ease-out .4s both}.noel-sapin:hover{animation:noel-hoche .6s ease-in-out}}' +
@@ -20,7 +20,7 @@
   document.head.appendChild(css);
 
   var BONNET = '<svg class="noel-bonnet" viewBox="0 0 48 40" aria-hidden="true"><path d="M24 22 C16 10 6 12 2 18 C6 18 8 22 6 26 C10 24 14 26 14 30 C18 26 22 26 24 22 Z" fill="#1E7B45"/><path d="M24 22 C32 10 42 12 46 18 C42 18 40 22 42 26 C38 24 34 26 34 30 C30 26 26 26 24 22 Z" fill="#2E8B57"/><circle cx="20" cy="26" r="4.2" fill="#C8102E"/><circle cx="28" cy="26" r="4.2" fill="#C8102E"/><circle cx="24" cy="31" r="4.2" fill="#E0213F"/></svg>';
-  var SAPIN = '<svg viewBox="0 0 40 48" aria-hidden="true"><polygon points="20,4 34,22 27,22 37,34 28,34 38,44 2,44 12,34 3,34 13,22 6,22" fill="#2E8B57"/><rect x="17" y="44" width="6" height="4" fill="#7A4A2A"/><polygon points="20,0 21.6,4.2 26,4.2 22.4,6.8 23.8,11 20,8.4 16.2,11 17.6,6.8 14,4.2 18.4,4.2" fill="#F2C74D"/><circle cx="14" cy="30" r="2.2" fill="#C8102E"/><circle cx="26" cy="27" r="2.2" fill="#F2C74D"/><circle cx="21" cy="38" r="2.2" fill="#fff"/><circle cx="29" cy="40" r="2.2" fill="#C8102E"/><circle cx="11" cy="41" r="2.2" fill="#F2C74D"/></svg>';
+  var SAPIN = '<svg viewBox="0 0 40 50" aria-hidden="true"><defs><linearGradient id="noel-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A9A63"/><stop offset="1" stop-color="#17573A"/></linearGradient></defs><rect x="17.6" y="40" width="4.8" height="6.5" rx="1" fill="#7A4E2D"/><path d="M20 20 L35.5 38.6 Q20 43 4.5 38.6 Z" fill="url(#noel-g)"/><path d="M20 12.5 L31.5 28.6 Q20 32 8.5 28.6 Z" fill="url(#noel-g)"/><path d="M20 6 L27.5 18.4 Q20 20.6 12.5 18.4 Z" fill="url(#noel-g)"/><path d="M10.5 26.2 Q20 30.2 29.5 25.4" stroke="#E8C15A" stroke-width=".9" fill="none" stroke-linecap="round"/><path d="M7.5 36.6 Q20 41 32.6 35.6" stroke="#E8C15A" stroke-width=".9" fill="none" stroke-linecap="round"/><circle cx="16.4" cy="16.2" r="1.3" fill="#fff"/><circle cx="23.6" cy="22.6" r="1.5" fill="#DA291C"/><circle cx="14" cy="31.6" r="1.5" fill="#E8C15A"/><circle cx="26.2" cy="33.4" r="1.5" fill="#fff"/><circle cx="19.4" cy="37.2" r="1.5" fill="#DA291C"/><path d="M20 .6 L21.3 4 L24.9 4.1 L22.1 6.3 L23.1 9.8 L20 7.8 L16.9 9.8 L17.9 6.3 L15.1 4.1 L18.7 4 Z" fill="#E8C15A"/></svg>';
 
   function neige(leger) {
     if (calme || document.querySelector('.noel-neige')) return;
@@ -45,7 +45,7 @@
       box.style.cssText = 'position:absolute;left:' + (rl.left - rp.left) + 'px;top:' + (rl.top - rp.top) + 'px;width:' + rl.width + 'px;height:' + rl.height + 'px;pointer-events:none';
       box.innerHTML = BONNET; p.appendChild(box);
     }
-    var h1 = document.querySelector('.hero h1') || document.querySelector('main h1, .calque h1, header h1, h1'); // titre principal de la page
+    var h1 = document.querySelector('#une .sec-head h2') || document.querySelector('main h1, .calque h1, header h1, h1'); // accueil : à côté de « À la une » ; ailleurs : titre principal
     if (h1 && !h1.querySelector('.noel-sapin')) {
       if (!h1.hasAttribute('aria-label')) h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim()); // le titre reste lu sans « Faire tomber la neige »
       var b;
