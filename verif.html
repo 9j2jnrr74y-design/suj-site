@@ -5,7 +5,7 @@
 <script>(function(){try{var r=document.referrer;if(r&&r.indexOf(location.host)>-1)return;var l=((navigator.languages&&navigator.languages[0])||navigator.language||"fr").slice(0,2).toLowerCase();if(l==="fr")return;var s={en:"-en",de:"-de",es:"-es"}[l]||"-en";location.replace("verif"+s+".html"+location.search+location.hash);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vérifier une carte · Société unie des journalistes</title>
-<meta name="description" content="Vérifier l&#x27;authenticité d&#x27;une carte de presse de la Société unie des journalistes en scannant son code QR.">
+<meta name="description" content="Vérifier l&#x27;authenticité d&#x27;une carte de membre de la Société unie des journalistes en scannant son code QR.">
 <meta name="robots" content="noindex">
 <link rel="alternate" hreflang="fr" href="https://suj-presse.ch/verif.html"><link rel="alternate" hreflang="en" href="https://suj-presse.ch/verif-en.html"><link rel="alternate" hreflang="de" href="https://suj-presse.ch/verif-de.html"><link rel="alternate" hreflang="es" href="https://suj-presse.ch/verif-es.html"><link rel="alternate" hreflang="x-default" href="https://suj-presse.ch/verif.html">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
@@ -58,7 +58,7 @@ header>details.lang{position:absolute;right:1rem;top:50%;transform:translateY(-5
 <meta property="og:site_name" content="Société unie des journalistes">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vérifier une carte · Société unie des journalistes">
-<meta property="og:description" content="Vérifier l&#x27;authenticité d&#x27;une carte de presse de la Société unie des journalistes en scannant son code QR.">
+<meta property="og:description" content="Vérifier l&#x27;authenticité d&#x27;une carte de membre de la Société unie des journalistes en scannant son code QR.">
 <meta property="og:url" content="https://suj-presse.ch/verif.html">
 <meta property="og:image" content="https://suj-presse.ch/partage.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -72,18 +72,18 @@ header>details.lang{position:absolute;right:1rem;top:50%;transform:translateY(-5
 <main>
   <section class="block" id="verif">
     <div class="wrap" style="max-width:36rem">
-      <p class="kicker">Carte de presse</p>
+      <p class="kicker">Carte de membre</p>
       <h1 style="font-size:2rem;margin:.2rem 0 1rem">Vérifier une carte</h1>
       <p>Scannez le code QR au verso de la carte avec l&#x27;appareil photo d&#x27;un téléphone.</p>
-      <figure style="margin:1.2rem 0 0"><img src="verif-qr.jpg" width="640" height="400" alt="Gros plan sur le code QR au verso d&#x27;une carte de presse (spécimen)" style="width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 8px 24px rgba(22,35,58,.12)"><figcaption style="font-size:.85rem;color:#55627A;margin-top:.4rem">Code QR au verso de la carte (spécimen)</figcaption></figure>
+      <figure style="margin:1.2rem 0 0"><img src="verif-qr.jpg" width="640" height="400" alt="Gros plan sur le code QR au verso d&#x27;une carte de membre (spécimen)" style="width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 8px 24px rgba(22,35,58,.12)"><figcaption style="font-size:.85rem;color:#55627A;margin-top:.4rem">Code QR au verso de la carte (spécimen)</figcaption></figure>
       <div id="vr" class="ebox" hidden style="margin-top:1.2rem;font-size:1.1rem"></div>
-      <p style="margin-top:1.5rem;font-size:.92rem;color:#55627A">La Société unie des journalistes délivre une carte de presse différente de celle de la Commission de la carte d'identité des journalistes professionnels. Cette carte confirme l'appartenance de son titulaire à notre réseau professionnel, fondé sur des droits et devoirs conformes à la <a href="declaration-munich.html">Déclaration de Munich</a> (24 novembre 1971).</p>
+      <p style="margin-top:1.5rem;font-size:.92rem;color:#55627A">La Société unie des journalistes délivre une carte de membre différente de celle de la Commission de la carte d'identité des journalistes professionnels. Cette carte confirme l'appartenance de son titulaire à notre réseau professionnel, fondé sur des droits et devoirs conformes à la <a href="declaration-munich.html">Déclaration de Munich</a> (24 novembre 1971).</p>
     </div>
   </section>
 </main>
 <script>document.addEventListener("click",function(e){document.querySelectorAll("details.lang[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open");});});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.lang[open]").forEach(function(d){d.removeAttribute("open");});});</script><script>
 (function(){
-var API='https://script.google.com/macros/s/AKfycbzvDI6yuaWSI1uQ-XBpg7DDcE1FzAHmWC7a_gkuqNCuRkdLADzu0lrwhkWGQqsHch348g/exec',T={"enCours": "Vérification de la carte en cours…", "inconnue": "<strong>Carte non reconnue.</strong> Ce code QR ne correspond à aucune carte de presse.", "valide": "✓ Carte valide", "jusqua": "Valable jusqu'au ", "nom": "Vérifiez que le nom correspond à la pièce d'identité du titulaire.", "num": "N° ", "nonValide": "Carte non valide", "expiree": "Cette carte a expiré ou n'est plus active.", "impossible": "Vérification impossible pour le moment. Réessayez dans un instant.", "specimen": "Spécimen : démonstration avec un titulaire fictif.", "incomplet": "<strong>Lien incomplet.</strong> Scannez directement le code QR au verso de la carte."};try{var ev=+sessionStorage.getItem('suj_eveil')||0;if(Date.now()-ev>300000){sessionStorage.setItem('suj_eveil',String(Date.now()));fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:'{"action":"ping"}'}).catch(function(){})}}catch(e){}
+var API='https://script.google.com/macros/s/AKfycbzvDI6yuaWSI1uQ-XBpg7DDcE1FzAHmWC7a_gkuqNCuRkdLADzu0lrwhkWGQqsHch348g/exec',T={"enCours": "Vérification de la carte en cours…", "inconnue": "<strong>Carte non reconnue.</strong> Ce code QR ne correspond à aucune carte de membre.", "valide": "✓ Carte valide", "jusqua": "Valable jusqu'au ", "nom": "Vérifiez que le nom correspond à la pièce d'identité du titulaire.", "num": "N° ", "nonValide": "Carte non valide", "expiree": "Cette carte a expiré ou n'est plus active.", "impossible": "Vérification impossible pour le moment. Réessayez dans un instant.", "specimen": "Spécimen : démonstration avec un titulaire fictif.", "incomplet": "<strong>Lien incomplet.</strong> Scannez directement le code QR au verso de la carte."};try{var ev=+sessionStorage.getItem('suj_eveil')||0;if(Date.now()-ev>300000){sessionStorage.setItem('suj_eveil',String(Date.now()));fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:'{"action":"ping"}'}).catch(function(){})}}catch(e){}
 var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.search);
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function show(h,ok){var r=$('vr');r.innerHTML=h;r.hidden=false;r.style.borderLeft='6px solid '+(ok?'#1E7B45':'#C8102E');}
