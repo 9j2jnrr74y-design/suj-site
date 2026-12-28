@@ -46,7 +46,12 @@
       box.innerHTML = BONNET; p.appendChild(box);
     }
     var h1 = document.querySelector('#une .sec-head h2') || document.querySelector('main h1, .calque h1, header h1, h1'); // accueil : à côté de « À la une » ; ailleurs : titre principal
-    if (h1 && !h1.querySelector('.noel-sapin')) {
+    function surPhoto(el) { // titre posé sur une photo : pas de sapin
+      for (var p = el; p && p !== document.body; p = p.parentElement) if (/url\(/.test(getComputedStyle(p).backgroundImage)) return true;
+      var r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      return [].some.call(document.images, function (i) { var q = i.getBoundingClientRect(); return q.width > 0 && x >= q.left && x <= q.right && y >= q.top && y <= q.bottom; });
+    }
+    if (h1 && !surPhoto(h1) && !h1.querySelector('.noel-sapin')) {
       if (!h1.hasAttribute('aria-label')) h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim()); // le titre reste lu sans « Faire tomber la neige »
       var b;
       if (calme) { b = document.createElement('span'); b.className = 'noel-sapin'; b.setAttribute('aria-hidden', 'true'); b.style.cursor = 'default'; } // sans animation : simple décor, pas de bouton inactif
