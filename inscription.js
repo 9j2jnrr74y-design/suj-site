@@ -1,6 +1,8 @@
 /* Société unie des journalistes : inscription en étapes (adresse, code, identité) */
 (function () {
   var API = window.SUJ_API || 'https://script.google.com/macros/s/AKfycbzvDI6yuaWSI1uQ-XBpg7DDcE1FzAHmWC7a_gkuqNCuRkdLADzu0lrwhkWGQqsHch348g/exec';
+  /* Réveil du serveur dès l'ouverture de la page : la première vraie demande répond plus vite (au plus une fois toutes les cinq minutes) */
+  try { var ev = +sessionStorage.getItem('suj_eveil') || 0; if (Date.now() - ev > 300000) { sessionStorage.setItem('suj_eveil', String(Date.now())); fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: '{"action":"ping"}' }).catch(function () {}); } } catch (e) {}
   var GID = '214757946642-k9tb3natu80id9ea61r5odsf1rcvhaie.apps.googleusercontent.com';
   var FB_APP = window.SUJ_FB_APP || '1658471575463843';
   var L = (document.documentElement.lang || 'fr').slice(0, 2);

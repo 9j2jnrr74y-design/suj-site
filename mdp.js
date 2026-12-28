@@ -23,6 +23,8 @@
   if (!T) return;
   var $ = function (i) { return document.getElementById(i); };
   var API = window.SUJ_API || 'https://script.google.com/macros/s/AKfycbzvDI6yuaWSI1uQ-XBpg7DDcE1FzAHmWC7a_gkuqNCuRkdLADzu0lrwhkWGQqsHch348g/exec';
+  /* Réveil du serveur dès l'ouverture de la page : la première vraie demande répond plus vite (au plus une fois toutes les cinq minutes) */
+  try { var ev = +sessionStorage.getItem('suj_eveil') || 0; if (Date.now() - ev > 300000) { sessionStorage.setItem('suj_eveil', String(Date.now())); fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: '{"action":"ping"}' }).catch(function () {}); } } catch (e) {}
   function api(o) { return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }).then(function (r) { return r.json(); }); }
 
   var css = document.createElement('style');
