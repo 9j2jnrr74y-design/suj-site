@@ -1,0 +1,128 @@
+/* Pages intérieures : en-tête et pied de l’accueil, puis habillage commun */
+@font-face{font-family:F;src:url(libre-franklin-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--encre:#101A2C;--gris:#47526A;--bleu:#1D3C6E;--nuit:#142C54;--fond:#FFE8DA;--voile:#FBD8C4;--trait:#E7BFA8;--rouge:#C8102E}
+html .haut{position:sticky;top:0;z-index:9;background:var(--fond);border-bottom:1px solid var(--trait)}
+html .haut .l{display:flex;align-items:center;gap:26px;height:68px}
+html .haut .marque{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:700;line-height:1.12;font-size:1rem;letter-spacing:-.01em;margin-right:auto}
+html .haut .marque svg{width:42px;height:42px;flex:none}
+html .haut nav{display:none;gap:26px}
+html .haut nav a,html .haut .cx{text-decoration:none;font-weight:550;font-size:.97rem}
+html .haut nav a:hover,html .haut .cx:hover{text-decoration:underline}
+html .haut .menu summary{list-style:none;cursor:pointer;font-weight:650;padding:11px 0;font-size:.97rem}
+html .haut .menu summary::-webkit-details-marker{display:none}
+html .haut .menu div{position:absolute;left:0;right:0;top:68px;background:var(--fond);border-bottom:1px solid var(--trait);padding:8px 22px 20px;box-shadow:0 18px 30px -22px #14264a88}
+html .haut .menu div a{display:block;padding:14px 0;border-bottom:1px solid var(--trait);text-decoration:none;font-weight:600;font-size:1.1rem}
+html .haut .menu div a:last-child{border:0}
+html footer.bp{background:var(--nuit);color:#fff;padding:56px 0 34px}
+html footer.bp .g{display:grid;gap:34px}
+html footer.bp h3{font-size:1.05rem;letter-spacing:0;margin-bottom:10px}
+html footer.bp .g a{display:block;padding:7px 0;color:#D3DDEE;text-decoration:none}
+html footer.bp .g a:hover{text-decoration:underline}
+html footer.bp .id{font-size:1.35rem;font-weight:750;line-height:1.15;letter-spacing:-.015em}
+html footer.bp .id svg{width:64px;height:64px;display:block;margin-bottom:16px}
+html footer.bp .bas{margin-top:40px;padding-top:24px;border-top:1px solid #39527F;display:flex;flex-wrap:wrap;gap:18px 30px;align-items:center;justify-content:space-between;color:#B9C7DF;font-size:.95rem}
+html footer.bp .rs{display:flex;gap:20px}
+html footer.bp .rs a{color:#fff}
+html footer.bp .rs svg{width:26px;height:26px;display:block}
+html footer.bp .rs svg,html footer.bp .rs svg *{fill:#fff!important}
+@media(min-width:900px){html .haut .l{height:80px}
+html .haut nav{display:flex}
+html .haut .menu{display:none}
+html footer.bp .g{grid-template-columns:2fr 1fr 1.4fr 1fr}}
+@media(max-width:360px){html .haut .l{gap:14px;padding-inline:16px}
+html .haut .marque{font-size:.86rem;gap:8px;white-space:nowrap}
+html .haut .marque svg{width:36px;height:36px}
+html .haut .cx,html .haut .menu summary{font-size:.88rem}}
+@media(min-width:900px) and (max-width:1099px){html footer.bp .g{grid-template-columns:repeat(4,auto)!important}
+html footer.bp .id{grid-column:1/-1}
+html footer.bp .g a{white-space:nowrap}}
+@media(min-width:1100px){html footer.bp .g{grid-template-columns:1.2fr 1.1fr 1.2fr 1.8fr .6fr!important;gap:32px!important}
+html footer.bp .g a{white-space:nowrap}}
+html .haut{padding-top:env(safe-area-inset-top,0px)}
+html .haut .menu div{top:100%}
+html .haut .lg{display:flex;flex-wrap:wrap;gap:6px 22px;padding-top:16px}
+html .haut .menu div .lg a{display:inline;border:0;padding:8px 0;font-size:1rem;font-weight:500}
+html .haut nav.la{display:none;gap:14px;border-left:1px solid var(--trait);padding-left:20px}
+html .haut nav.la a{font-size:.9rem;font-weight:500}
+@media(min-width:1100px){html .haut nav.la{display:flex}}
+html .haut .menu div,html .haut{background:var(--fond)}
+html .haut .marque,html .haut .cx{white-space:nowrap}
+:root:root{--paper:#FFE8DA;--surface:#FFF5EE;--ink:#101A2C;--muted:#47526A;--line:#E7BFA8;--navy:#1D3C6E;--red:#1D3C6E;--navy-soft:#FBD8C4;--display:F,Arial,sans-serif;--body:F,Arial,sans-serif;--mono:F,Arial,sans-serif;--alerte:#B00F28}
+html{-webkit-text-size-adjust:100%}
+html body{margin:0;font-family:F,Arial,sans-serif;color:var(--ink);background:#FFE8DA;font-size:1.0625rem;line-height:1.6}
+html .haut p,html footer.bp p{margin:0}
+html .haut a,html footer.bp a{color:inherit}html footer.bp .g a{color:#D3DDEE}html footer.bp .rs a{color:#fff}
+html .haut a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+html footer.bp h3{color:#fff;font-weight:750;line-height:1.1;margin-top:0}
+html .haut .l,html footer.bp .l{max-width:1120px;margin:auto;padding-inline:22px;box-sizing:border-box}
+html:root main h1,html:root main h2,html:root main h3,html:root main h4,html:root main legend,html:root main .sub{font-family:F,Arial,sans-serif;text-wrap:balance}
+html:root main h1,html main h1.titre-page,html body #inscription .t1{font-size:clamp(2.05rem,1.5rem + 2.6vw,3.3rem);line-height:1.06;letter-spacing:-.03em;font-weight:800;color:var(--ink)}
+html:root main h2{font-size:clamp(1.4rem,1.2rem + .9vw,1.85rem);line-height:1.16;letter-spacing:-.02em;font-weight:750;color:var(--bleu)}
+html:root main h3{font-weight:700;letter-spacing:-.012em;line-height:1.22}
+html main .meta,html main .eyebrow,html main .kicker,html main .wire .kind,html main .esub .how,html main .seat .role,html main .timeline .yr,html main .ucard .ukind{font-family:F,Arial,sans-serif;text-transform:none;letter-spacing:0;font-size:.97rem;font-weight:650;color:var(--bleu)}
+html main .meta time,html main .wire time{font-family:F,Arial,sans-serif;letter-spacing:0;font-size:.97rem;font-weight:400;color:var(--muted)}
+html main .meta time{display:inline-block}
+html main .chapo{font-size:1.2rem;line-height:1.5;color:#33405A}
+html section.block{border-bottom:0}
+html main .btn,html main .btn-mail,html main .btn-r{border-radius:7px;font-weight:650;padding:.85rem 1.5rem}
+html main .btn.primary,html main .btn-mail,html main .btn-r{background:var(--bleu);border-color:var(--bleu);color:#fff!important}
+html main .btn.primary:hover,html main .btn-mail:hover,html main .btn-r:hover{background:var(--nuit);border-color:var(--nuit)}
+html main .btn.primary:disabled{opacity:.6}
+html main .btn.ghost-dark{border:1.5px solid var(--bleu);color:var(--bleu);background:none}html main .btn.ghost-dark:hover{background:var(--bleu);color:#fff}
+html main #adherer h1.titre-page{color:var(--ink)}html main .retour-esp,html main .wrap>p:first-child:has(>a:only-child){margin:0 0 1.1rem;font-weight:600}
+html main .lead{margin-bottom:1.6rem;font-size:1.15rem}html main .l-new a{color:var(--bleu)}
+/* photos de titre */
+html main .calque{border-radius:7px;background-color:#0E1F3E}html main .calque h1,html main .calque h2,html main .calque .meta,html main .calque .chapo{color:#fff}
+html main .calque::before{background:linear-gradient(90deg,#0E1F3Ee6 0,#0E1F3Ea6 50%,#0E1F3E40 100%)}
+html main .cadre img{border:0;border-radius:7px;box-shadow:none}
+/* actualités */
+html main .wire{border-top:4px solid var(--bleu)}html main .wire li{padding-block:1.6rem}html main .wire li:first-child{border-top:0}
+html main .wire h3{font-size:1.4rem;line-height:1.17;margin-top:.3rem}html main .wire h3 a.wl{color:var(--ink);text-decoration:none}html main .wire h3 a.wl:hover{text-decoration:underline;text-decoration-thickness:2px}
+html main .wire p{color:#33405A}html main .wire p a.wl::after{color:var(--bleu)}
+html main .wire li.featured{background:#FBD8C4;border-radius:7px}
+html main .ucard{background:var(--nuit);border-top:0;border-radius:7px}html main .ucard h3,html main .ucard .ukind{color:#fff}
+/* services : liste sobre, sans cadres */
+html main .missions{gap:0;background:none;border:0;border-top:4px solid var(--bleu);grid-template-columns:minmax(0,1fr)}html main .missions article{background:none;border-bottom:1px solid var(--line)}
+html main .missions a.mcard,html main .missions a.mcard:hover{background:none;padding:1.5rem 0;aspect-ratio:auto;max-width:none;box-shadow:none;border-radius:0;overflow:visible;container-type:normal;width:auto}
+html main .missions .btn,html main .missions .more{border:0;padding:0;background:none;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;justify-self:start}html main .missions h3{font-size:1.4rem}html main .missions p{color:var(--muted);font-size:1.05rem;max-width:44rem}
+/* blocs et formulaires */
+html main .box,html main .ebox,html main .esub,html main .bprod,html main #vr,html main #vf,html main .done,html main .dispatch{background:#FFF5EE;border:1px solid var(--line);border-radius:7px;box-shadow:none;color:var(--ink)}
+html main .petition{background:#FBD8C4!important;border:0!important;border-radius:7px!important}html main .petition .btn{padding:.85rem 1.5rem!important;border-radius:7px!important}
+html main .mcarte{background:#FBD8C4;border:0;border-radius:7px}html main .mcarte .esub{background:none;border:0;padding:0;margin:0}
+html main fieldset{background:#FFF5EE;border:1px solid var(--line);border-radius:7px;padding:1.1rem 1.2rem 1.4rem}
+html:root main legend{font-weight:750;font-size:1.15rem;color:var(--bleu);background:none}
+html:root:root main input:not([type=checkbox]):not([type=radio]):not([type=file]),html:root:root main select,html:root:root main textarea,html #tableau .rech input,html #inscription input:not([type=checkbox]):not([type=radio]){background-color:#fff;border:1px solid #B98F79;border-radius:7px;color:var(--ink);font-family:F,Arial,sans-serif}
+html main input:not([type=checkbox]):not([type=radio]):focus,html main select:focus,html main textarea:focus{border-color:var(--bleu);outline:3px solid #6E9BE8;outline-offset:1px}
+html main input.bad,html main select.bad,html main textarea.bad{border-color:var(--alerte)!important}
+html main .err,html main .emsg:not(.ok),html #inscription .err,html #tableau .err,html #pg .res.err h1{color:var(--alerte)}
+html #pg .res.err{border-left-color:var(--alerte)}html #pg .non{color:var(--alerte);border-color:var(--alerte)}html #pg .res{background:#FFF5EE;border-radius:7px}
+html main .subnav a,html main .pw-btn,html #pg .moy{background:#FFF5EE;border-radius:7px}html main .pw-btn:hover{background:var(--bleu)}
+html main .copybox code{border-radius:5px}
+html main .demo-note{border-left-color:var(--bleu)}
+html #inscription .b.g,html main #c-google{background:#fff;border:1px solid #747775;color:#1F1F1F}html #inscription .b,html main .l-social,html #tableau .b{border-radius:7px}
+html #tableau .carnet,html #tableau .panneau,html #tableau .feuille>div,html #tableau .drop,html #m-sugg .s-carte,html main .c-aide{background:#FFF5EE}html #m-sugg .s-carte{box-shadow:none;border:1px solid var(--line);border-radius:7px}
+html #tableau .plus,html #tableau .tag,html #tableau .jauge{background:#F3C7AF}html #tableau .jauge i:not(.ok),html #tableau .chemin i{background:var(--bleu)}
+html #reseau-suj .r-b,html main .c-renv{background:#FFF5EE;border:1px solid var(--line);border-radius:7px}
+html #m-sugg .s-sous,html #m-sugg .s-etat{color:var(--muted)}
+/* pages de texte */
+html main .cgu,html main.cgu{font-size:1rem;line-height:1.62;color:var(--ink)}
+html main.cgu h2,html .cgu h2,html main.faq h2,html .faq h2{font-family:F,Arial,sans-serif;font-size:1.2rem;letter-spacing:-.012em;color:var(--bleu)}html .cgu h3{font-family:F,Arial,sans-serif;font-size:1.05rem}
+html main.cgu h1,html .cgu h1{font-size:clamp(1.9rem,1.4rem + 2.2vw,2.8rem)}html .cgu .source,html .cgu .version{font-size:.92rem}
+html main.faq section:target{background:#FBD8C4}html main.faq p{color:#33405A}
+html main table{border-color:var(--line)}html main th{background:#FBD8C4}
+/* bandeau cookies */
+html .sujck{border-color:var(--line);border-radius:7px}
+@media(min-width:900px){html body{font-size:1.09rem}html main .missions a.mcard{padding:1.9rem 0}}
+@media(min-width:900px){html main .missions a.mcard{display:grid;grid-template-columns:5fr 7fr;gap:.6rem 0}html main .missions a.mcard h3{grid-row:span 2;font-size:1.55rem}}
+:where(html main) a{color:#1D3C6E}
+html main button,html main input,html main select,html main textarea{font-family:F,Arial,sans-serif}
+html main button.btn{border:0;cursor:pointer}
+html main section.sub{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:1.7rem 0;margin:0;scroll-margin-top:90px}html main section.sub h2,html main .esub h3{font-size:1.35rem}html main section.sub h2{margin-bottom:.5rem}html main section.sub p.what{color:#33405A;margin-bottom:.4rem}
+html main ul.subnav+section.sub{border-top:4px solid var(--bleu)}
+html main .sub .how{font-family:F,Arial,sans-serif;text-transform:none;letter-spacing:0;font-size:.97rem;font-weight:650;color:var(--bleu)}
+html main .members{font-family:F,Arial,sans-serif;text-transform:none;letter-spacing:0;font-size:.92rem;font-weight:600;border-radius:5px;padding:.3rem .7rem}
+html main section[id],html main [id].mbloc{scroll-margin-top:90px}
+html main{overflow-wrap:break-word}@media(max-width:480px){html main h1,html main h2,html main h3{hyphens:auto;-webkit-hyphens:auto}}
+html main .calque .members{color:#fff;border-color:#ffffff80}
+html #tableau .etapes i.on{background:var(--bleu)}html main .mcarte h2{margin-bottom:.7rem}html main .ebox .f:first-of-type{margin-top:.6rem}
+html main :is(h1,h2,h3,h4){font-family:F,Arial,sans-serif!important}
