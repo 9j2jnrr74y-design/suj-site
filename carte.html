@@ -36,8 +36,13 @@ img{max-width:100%}
 <style id="titre-page">h1.titre-page{font-size:clamp(1.6rem,3vw,2.1rem)}
 #adherer h1.titre-page{color:var(--red)}</style>
 
+<style>.specimen{display:grid;gap:1.2rem;margin:1.6rem 0 2rem;max-width:56rem}
+.specimen figure{margin:0}
+.specimen img{display:block;width:100%;height:auto;border-radius:3.6%/5.7%;box-shadow:0 10px 28px rgba(22,35,58,.18)}
+.specimen figcaption{margin-top:.55rem;font-size:.95rem}
+@media(min-width:640px){.specimen{grid-template-columns:1fr 1fr}}</style>
 <link rel="preload" href="libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="harmonie.css?v=3">
+<link rel="stylesheet" href="harmonie.css?v=4">
 </head>
 <body>
 <style id="polices">@font-face{font-family:'Newsreader';font-style:normal;font-weight:500;font-display:swap;src:url(newsreader-latin-500-normal.woff2) format('woff2')}
@@ -254,21 +259,15 @@ address{font-style:normal}
       <div class="sec-head">
         <h1 class="titre-page">Commander ma carte de membre</h1>
       </div>
-      <p class="lead">Une carte nominative avec photo, adresse et code QR de vérification, valable deux ans, pour CHF 20.–.</p>
-      <p class="lead" role="status"><strong>Les commandes de cartes de membre sont momentanément suspendues.</strong></p>
+      <p class="lead">Une carte nominative avec photo, signature et code QR de vérification, valable deux ans, pour CHF 20.–.</p>
+      <div class="specimen"><figure><img src="img/recto.webp?v=2" width="1100" height="694" alt="Recto de la carte de membre (spécimen)"><figcaption>Recto</figcaption></figure><figure><img src="img/verso.webp?v=1" width="1100" height="694" alt="Verso de la carte de membre, avec le code QR (spécimen)"><figcaption>Verso</figcaption></figure></div>
+<p class="lead" role="status"><strong>Les commandes de cartes de membre sont momentanément suspendues.</strong></p>
 <div class="join-grid">
         <form id="joinform" novalidate style="display:none">
                     <fieldset>
-            <legend>Identité</legend>
+            <legend>Langues</legend>
             
-            <div class="row">
-              <div class="f"><label for="naissance">Date de naissance</label><input id="naissance" name="naissance" type="date" required></div>
-              <div class="f ac"><label for="lieu">Lieu de naissance</label><input id="lieu" name="lieu" placeholder="Commencez à taper la ville" required autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ac-lieu"><ul id="ac-lieu" class="ac-list" role="listbox" hidden></ul></div>
-            </div>
-            <div class="row">
-              <div class="f"><label for="nationalite">Nationalité</label><select id="nationalite" name="nationalite" required><option value="">Choisir</option><option>Suisse</option><option>Belgique</option><option>France</option><option disabled>──────────</option><option>Afghanistan</option><option>Afrique du Sud</option><option>Albanie</option><option>Algérie</option><option>Allemagne</option><option>Andorre</option><option>Angola</option><option>Anguilla</option><option>Antigua-et-Barbuda</option><option>Arabie saoudite</option><option>Argentine</option><option>Arménie</option><option>Aruba</option><option>Australie</option><option>Autriche</option><option>Azerbaïdjan</option><option>Bahamas</option><option>Bahreïn</option><option>Bangladesh</option><option>Barbade</option><option>Belize</option><option>Bénin</option><option>Bermudes</option><option>Bhoutan</option><option>Biélorussie</option><option>Bolivie</option><option>Bosnie-Herzégovine</option><option>Botswana</option><option>Brésil</option><option>Brunei</option><option>Bulgarie</option><option>Burkina Faso</option><option>Burundi</option><option>Cambodge</option><option>Cameroun</option><option>Canada</option><option>Cap-Vert</option><option>Chili</option><option>Chine</option><option>Chypre</option><option>Colombie</option><option>Comores</option><option>Congo-Brazzaville</option><option>Congo-Kinshasa</option><option>Corée du Nord</option><option>Corée du Sud</option><option>Costa Rica</option><option>Croatie</option><option>Cuba</option><option>Curaçao</option><option>Côte d'Ivoire</option><option>Danemark</option><option>Djibouti</option><option>Dominique</option><option>Égypte</option><option>Émirats arabes unis</option><option>Équateur</option><option>Érythrée</option><option>Espagne</option><option>Estonie</option><option>Eswatini</option><option>État de la Cité du Vatican</option><option>États-Unis</option><option>Éthiopie</option><option>Fidji</option><option>Finlande</option><option>Gabon</option><option>Gambie</option><option>Géorgie</option><option>Ghana</option><option>Gibraltar</option><option>Grenade</option><option>Groenland</option><option>Grèce</option><option>Guadeloupe</option><option>Guam</option><option>Guatemala</option><option>Guernesey</option><option>Guinée</option><option>Guinée équatoriale</option><option>Guinée-Bissau</option><option>Guyana</option><option>Guyane française</option><option>Haïti</option><option>Honduras</option><option>Hongrie</option><option>Île Christmas</option><option>Île de l'Ascension</option><option>Île de Man</option><option>Île Norfolk</option><option>Îles Caïmans</option><option>Îles Cocos</option><option>Îles Cook</option><option>Îles Féroé</option><option>Îles Malouines</option><option>Îles Mariannes du Nord</option><option>Îles Marshall</option><option>Îles Salomon</option><option>Îles Turques-et-Caïques</option><option>Îles Vierges britanniques</option><option>Îles Vierges des États-Unis</option><option>Îles Åland</option><option>Inde</option><option>Indonésie</option><option>Irak</option><option>Iran</option><option>Irlande</option><option>Islande</option><option>Israël</option><option>Italie</option><option>Jamaïque</option><option>Japon</option><option>Jersey</option><option>Jordanie</option><option>Kazakhstan</option><option>Kenya</option><option>Kirghizstan</option><option>Kiribati</option><option>Kosovo</option><option>Koweït</option><option>La Réunion</option><option>Laos</option><option>Lesotho</option><option>Lettonie</option><option>Liban</option><option>Liberia</option><option>Libye</option><option>Liechtenstein</option><option>Lituanie</option><option>Luxembourg</option><option>Macédoine du Nord</option><option>Madagascar</option><option>Malaisie</option><option>Malawi</option><option>Maldives</option><option>Mali</option><option>Malte</option><option>Maroc</option><option>Martinique</option><option>Maurice</option><option>Mauritanie</option><option>Mayotte</option><option>Mexique</option><option>Micronésie</option><option>Moldavie</option><option>Monaco</option><option>Mongolie</option><option>Monténégro</option><option>Montserrat</option><option>Mozambique</option><option>Myanmar (Birmanie)</option><option>Namibie</option><option>Nauru</option><option>Népal</option><option>Nicaragua</option><option>Niger</option><option>Nigeria</option><option>Niue</option><option>Norvège</option><option>Nouvelle-Calédonie</option><option>Nouvelle-Zélande</option><option>Oman</option><option>Ouganda</option><option>Ouzbékistan</option><option>Pakistan</option><option>Palaos</option><option>Panama</option><option>Papouasie-Nouvelle-Guinée</option><option>Paraguay</option><option>Pays-Bas</option><option>Pays-Bas caribéens</option><option>Pérou</option><option>Philippines</option><option>Pologne</option><option>Polynésie française</option><option>Porto Rico</option><option>Portugal</option><option>Qatar</option><option>R.A.S. chinoise de Hong Kong</option><option>R.A.S. chinoise de Macao</option><option>République centrafricaine</option><option>République dominicaine</option><option>Roumanie</option><option>Royaume-Uni</option><option>Russie</option><option>Rwanda</option><option>Sahara occidental</option><option>Saint-Barthélemy</option><option>Saint-Christophe-et-Niévès</option><option>Saint-Marin</option><option>Saint-Martin</option><option>Saint-Martin (partie néerlandaise)</option><option>Saint-Pierre-et-Miquelon</option><option value="Saint-Vincent-et-les Grenadines" data-cc="VC">Saint-Vincent-et-les-Grenadines</option><option>Sainte-Hélène</option><option>Sainte-Lucie</option><option>Salvador</option><option>Samoa</option><option>Samoa américaines</option><option>Sao Tomé-et-Principe</option><option>Sénégal</option><option>Serbie</option><option>Seychelles</option><option>Sierra Leone</option><option>Singapour</option><option>Slovaquie</option><option>Slovénie</option><option>Somalie</option><option>Soudan</option><option>Soudan du Sud</option><option>Sri Lanka</option><option>Suriname</option><option>Suède</option><option>Svalbard et Jan Mayen</option><option>Syrie</option><option>Tadjikistan</option><option>Taïwan</option><option>Tanzanie</option><option>Tchad</option><option>Tchéquie</option><option>Territoire britannique de l'océan Indien</option><option>Territoires palestiniens</option><option>Thaïlande</option><option>Timor oriental</option><option>Togo</option><option>Tokelau</option><option>Tonga</option><option>Trinité-et-Tobago</option><option>Tristan da Cunha</option><option>Tunisie</option><option>Turkménistan</option><option>Turquie</option><option>Tuvalu</option><option>Ukraine</option><option>Uruguay</option><option>Vanuatu</option><option>Venezuela</option><option>Viêt Nam</option><option>Wallis-et-Futuna</option><option>Yémen</option><option>Zambie</option><option>Zimbabwe</option></select></div>
-            </div>
-          <div class="f" id="langues" role="group" aria-labelledby="lab-langues"><span class="lab" id="lab-langues">Langues des cartes</span><div class="lgs"><label class="lg"><input type="checkbox" name="langues" value="fr" checked> <span lang="fr">Français</span></label><label class="lg"><input type="checkbox" name="langues" value="en"> <span lang="en">English</span></label><label class="lg"><input type="checkbox" name="langues" value="es"> <span lang="es">Español</span></label><label class="lg"><input type="checkbox" name="langues" value="de"> <span lang="de">Deutsch</span></label></div><span class="hint">Une carte par langue cochée, toutes dans le même envoi : CHF 20.– la première, CHF 17.50 chaque carte supplémentaire.</span></div>
+            <div class="f" id="langues" role="group" aria-labelledby="lab-langues"><span class="lab" id="lab-langues">Langues des cartes</span><div class="lgs"><label class="lg"><input type="checkbox" name="langues" value="fr" checked> <span lang="fr">Français</span></label><label class="lg"><input type="checkbox" name="langues" value="en"> <span lang="en">English</span></label><label class="lg"><input type="checkbox" name="langues" value="es"> <span lang="es">Español</span></label><label class="lg"><input type="checkbox" name="langues" value="de"> <span lang="de">Deutsch</span></label></div><span class="hint">Une carte par langue cochée, toutes dans le même envoi : CHF 20.– la première, CHF 17.50 chaque carte supplémentaire.</span></div>
 </fieldset>
           <fieldset>
             <legend>Coordonnées</legend>
@@ -312,7 +311,7 @@ address{font-style:normal}
   var f=document.getElementById('joinform'),$=function(i){return document.getElementById(i)};
   
   
-  var m16=new Date();m16.setFullYear(m16.getFullYear()-16);$('naissance').max=m16.toISOString().slice(0,10);
+  var m16=new Date();m16.setFullYear(m16.getFullYear()-16);
   var d=new Date();d.setFullYear(d.getFullYear()+2);
   var API='https://script.google.com/macros/s/AKfycbzvDI6yuaWSI1uQ-XBpg7DDcE1FzAHmWC7a_gkuqNCuRkdLADzu0lrwhkWGQqsHch348g/exec';
   function lgs(){return [].slice.call(document.querySelectorAll('input[name=langues]:checked')).map(function(x){return x.value});}
@@ -331,8 +330,7 @@ function rogner(cv,p){var W=cv.width,H=cv.height,R=new Array(H).fill(0),C=new Ar
     });
     var err=$('err');
     if(!jeton()){err.innerHTML='Connectez-vous d\'abord à votre <a href="espace-membres.html">espace membres</a> pour commander votre carte.';err.hidden=false;return;}
-    if(!bad.length){var nb=new Date($('naissance').value),lim=new Date();lim.setFullYear(lim.getFullYear()-16);
-      if(isNaN(nb)||nb>lim){$('naissance').classList.add('bad');err.textContent="La carte est réservée aux personnes âgées d'au moins 16 ans.";err.hidden=false;$('naissance').focus();return;}}
+    
     if(bad.length){err.textContent='Il manque '+bad.length+(bad.length>1?' informations':' information')+' : les champs concernés sont encadrés en rouge.';err.hidden=false;bad[0].focus();return;}
     if(!lgs().length){err.textContent='Choisissez au moins une langue pour votre carte.';err.hidden=false;$('langues').scrollIntoView({block:'center'});return;}
     err.hidden=true;
@@ -342,8 +340,8 @@ function rogner(cv,p){var W=cv.width,H=cv.height,R=new Array(H).fill(0),C=new Ar
       signature($('signature').files[0],function(sg){
       if(!sg){$('envoi').hidden=true;btn.disabled=false;err.textContent="La signature n'a pas pu être lue. Choisissez un fichier JPEG ou PNG.";err.hidden=false;return;}
       fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'carte',jeton:jeton(),
-        naissance:v('naissance'),lieu:v('lieu'),nationalite:v('nationalite'),pays:v('pays'),adresse:v('adresse'),cp:v('cp'),ville:v('ville'),
-        photo:ph,signature:sg,devise:v('devise'),langue:lgs()[0],langues:lgs(),natloc:loc('nationalite',lgs()[0],1),paysloc:loc('pays',lgs()[0]),natlocs:locs('nationalite',1),payslocs:locs('pays')})})
+        pays:v('pays'),adresse:v('adresse'),cp:v('cp'),ville:v('ville'),
+        photo:ph,signature:sg,devise:v('devise'),langue:lgs()[0],langues:lgs(),paysloc:loc('pays',lgs()[0]),payslocs:locs('pays')})})
       .then(function(r){return r.json();}).then(function(r){if(!(r.ok&&r.url)){$('envoi').hidden=true;btn.disabled=false;}
         if(!r.ok){err.textContent=r.message||'La commande n\'a pas pu être enregistrée.';err.hidden=false;return;}
         if(r.url){location.href=r.url;return;}
@@ -396,28 +394,7 @@ function rogner(cv,p){var W=cv.width,H=cv.height,R=new Array(H).fill(0),C=new Ar
     pays.addEventListener('change',function(){close();});
   })();
 
-  // Lieu de naissance : communes et villes du monde (Photon, données OpenStreetMap)
-  (function(){
-    var inp=$('lieu'),list=$('ac-lieu'),timer=null,items=[],cur=-1,seq=0;
-    function close(){list.hidden=true;inp.setAttribute('aria-expanded','false');cur=-1;}
-    function show(res){items=res;list.innerHTML='';cur=-1;
-      if(!res.length){list.innerHTML='<li class="none">Aucune ville trouvée : saisissez-la à la main.</li>';}
-      res.forEach(function(r,i){var li=document.createElement('li');li.setAttribute('role','option');li.id='acl-'+i;li.textContent=r;
-        li.addEventListener('mousedown',function(e){e.preventDefault();inp.value=r;inp.classList.remove('bad');close();});list.appendChild(li);});
-      list.hidden=false;inp.setAttribute('aria-expanded','true');}
-    inp.addEventListener('input',function(){clearTimeout(timer);var q=inp.value.trim();if(q.length<3){close();return;}
-      timer=setTimeout(function(){var my=++seq;
-        fetch('https://photon.komoot.io/api/?limit=10&lang=fr&osm_tag=place:city&osm_tag=place:town&osm_tag=place:village&q='+encodeURIComponent(q)).then(function(r){return r.json();}).then(function(j){
-          var seen={},out=[];(j.features||[]).forEach(function(f){var p=f.properties;var parts=[p.name,p.county||p.state,p.country].filter(Boolean);
-            var l=parts.filter(function(x,i){return parts.indexOf(x)===i;}).join(', ');if(!seen[l]){seen[l]=1;out.push(l);}});
-          if(my===seq&&document.activeElement===inp)show(out.slice(0,6));}).catch(close);},300);});
-    inp.addEventListener('keydown',function(e){if(list.hidden)return;var n=items.length;
-      if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!n)return;cur=(cur+(e.key==='ArrowDown'?1:-1)+n)%n;
-        Array.prototype.forEach.call(list.children,function(li,i){li.setAttribute('aria-selected',i===cur);});}
-      else if(e.key==='Enter'&&cur>=0){e.preventDefault();inp.value=items[cur];close();}
-      else if(e.key==='Escape'){close();}});
-    inp.addEventListener('blur',function(){setTimeout(close,150);});
-  })();
+  
 })();
 </script>
 
