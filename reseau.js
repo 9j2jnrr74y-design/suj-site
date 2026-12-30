@@ -6,29 +6,29 @@
   var L = (document.documentElement.lang || 'fr').slice(0, 2);
   var TX = {
     fr: { titre: 'Votre réseau', intro: 'Aidez les confrères qui vous connaissent à vous trouver quand ils demandent leurs parrains.',
-      g: 'Synchroniser vos contacts Google', gs: 'Vos contacts sont enregistrés par la Société pour retrouver les candidats que vous connaissez.',
+      g: 'Comparer vos contacts Google', gs: 'Vos contacts sont comparés aux membres et aux candidats inscrits, puis effacés. Recommencez de temps en temps pour retrouver les nouveaux inscrits.',
       f: 'Relier votre compte Facebook', fs: 'Vos amis Facebook qui s\'inscrivent vous verront parmi leurs suggestions.',
-      fok: 'Compte Facebook relié', fdel: 'Délier', gok: 'contacts enregistrés le', gdel: 'Supprimer mes contacts',
-      lecture: 'Lecture de vos contacts…', enr: 'Enregistrement de vos contacts…', errG: 'Vos contacts Google n\'ont pas pu être enregistrés. Réessayez.', errF: 'La connexion à Facebook n\'a pas abouti. Réessayez.', vide: 'Aucun contact n\'a été lu. Avez-vous coché les deux accès aux contacts dans la fenêtre Google ?',
-      supprimes: 'Vos contacts ont été supprimés.', fdelok: 'Votre compte Facebook n\'est plus relié.' },
+      fok: 'Compte Facebook relié', fdel: 'Délier', gok: function (n) { return n + (n > 1 ? ' membres ou candidats retrouvés le' : ' membre ou candidat retrouvé le'); }, g0: 'Comparaison terminée : aucun membre ni candidat parmi vos contacts. Rien n\'a été conservé.', gdel: 'Supprimer',
+      lecture: 'Lecture de vos contacts…', enr: 'Comparaison en cours…', errG: 'La comparaison n\'a pas abouti. Réessayez.', errF: 'La connexion à Facebook n\'a pas abouti. Réessayez.', vide: 'Aucun contact n\'a été lu. Avez-vous coché les deux accès aux contacts dans la fenêtre Google ?',
+      supprimes: 'Ces correspondances ont été supprimées.', fdelok: 'Votre compte Facebook n\'est plus relié.' },
     en: { titre: 'Your network', intro: 'Help colleagues who know you find you when they look for sponsors.',
-      g: 'Sync your Google contacts', gs: 'Your contacts are stored by the Société to find candidates you know.',
+      g: 'Compare your Google contacts', gs: 'Your contacts are compared with registered members and applicants, then deleted. Repeat from time to time to find new applicants.',
       f: 'Link your Facebook account', fs: 'Facebook friends who sign up will see you among their suggestions.',
-      fok: 'Facebook account linked', fdel: 'Unlink', gok: 'contacts saved on', gdel: 'Delete my contacts',
-      lecture: 'Reading your contacts…', enr: 'Saving your contacts…', errG: 'Your Google contacts could not be saved. Please try again.', errF: 'The connection to Facebook failed. Please try again.', vide: 'No contacts were read. Did you tick both contact permissions in the Google window?',
-      supprimes: 'Your contacts have been deleted.', fdelok: 'Your Facebook account is no longer linked.' },
+      fok: 'Facebook account linked', fdel: 'Unlink', gok: function (n) { return n + (n > 1 ? ' members or applicants found on' : ' member or applicant found on'); }, g0: 'Comparison complete: no member or applicant among your contacts. Nothing has been kept.', gdel: 'Delete',
+      lecture: 'Reading your contacts…', enr: 'Comparing…', errG: 'The comparison did not go through. Please try again.', errF: 'The connection to Facebook failed. Please try again.', vide: 'No contacts were read. Did you tick both contact permissions in the Google window?',
+      supprimes: 'These matches have been deleted.', fdelok: 'Your Facebook account is no longer linked.' },
     de: { titre: 'Ihr Netzwerk', intro: 'Helfen Sie Berufskollegen, die Sie kennen, Sie bei der Suche nach Paten zu finden.',
-      g: 'Google-Kontakte synchronisieren', gs: 'Ihre Kontakte werden von der Société gespeichert, um Bewerber zu finden, die Sie kennen.',
+      g: 'Google-Kontakte vergleichen', gs: 'Ihre Kontakte werden mit den angemeldeten Mitgliedern und Bewerbern verglichen und danach gelöscht. Wiederholen Sie dies ab und zu, um neue Bewerber zu finden.',
       f: 'Facebook-Konto verknüpfen', fs: 'Facebook-Freunde, die sich anmelden, sehen Sie unter ihren Vorschlägen.',
-      fok: 'Facebook-Konto verknüpft', fdel: 'Trennen', gok: 'Kontakte gespeichert am', gdel: 'Meine Kontakte löschen',
-      lecture: 'Kontakte werden gelesen…', enr: 'Kontakte werden gespeichert…', errG: 'Ihre Google-Kontakte konnten nicht gespeichert werden. Bitte erneut versuchen.', errF: 'Die Verbindung mit Facebook ist fehlgeschlagen. Bitte erneut versuchen.', vide: 'Es wurden keine Kontakte gelesen. Haben Sie im Google-Fenster beide Kontaktzugriffe angekreuzt?',
-      supprimes: 'Ihre Kontakte wurden gelöscht.', fdelok: 'Ihr Facebook-Konto ist nicht mehr verknüpft.' },
+      fok: 'Facebook-Konto verknüpft', fdel: 'Trennen', gok: function (n) { return n + (n > 1 ? ' Mitglieder oder Bewerber gefunden am' : ' Mitglied oder Bewerber gefunden am'); }, g0: 'Vergleich abgeschlossen: kein Mitglied und kein Bewerber unter Ihren Kontakten. Es wurde nichts gespeichert.', gdel: 'Löschen',
+      lecture: 'Kontakte werden gelesen…', enr: 'Vergleich läuft…', errG: 'Der Vergleich ist fehlgeschlagen. Bitte erneut versuchen.', errF: 'Die Verbindung mit Facebook ist fehlgeschlagen. Bitte erneut versuchen.', vide: 'Es wurden keine Kontakte gelesen. Haben Sie im Google-Fenster beide Kontaktzugriffe angekreuzt?',
+      supprimes: 'Diese Übereinstimmungen wurden gelöscht.', fdelok: 'Ihr Facebook-Konto ist nicht mehr verknüpft.' },
     es: { titre: 'Su red', intro: 'Ayude a los colegas que le conocen a encontrarle cuando buscan padrinos.',
-      g: 'Sincronizar sus contactos de Google', gs: 'La Société guarda sus contactos para encontrar a los candidatos que usted conoce.',
+      g: 'Comparar sus contactos de Google', gs: 'Sus contactos se comparan con los miembros y los candidatos inscritos y después se borran. Repítalo de vez en cuando para encontrar a los nuevos inscritos.',
       f: 'Vincular su cuenta de Facebook', fs: 'Sus amigos de Facebook que se inscriban le verán entre sus sugerencias.',
-      fok: 'Cuenta de Facebook vinculada', fdel: 'Desvincular', gok: 'contactos guardados el', gdel: 'Borrar mis contactos',
-      lecture: 'Leyendo sus contactos…', enr: 'Guardando sus contactos…', errG: 'No se han podido guardar sus contactos de Google. Inténtelo de nuevo.', errF: 'La conexión con Facebook no se ha completado. Inténtelo de nuevo.', vide: 'No se ha leído ningún contacto. ¿Marcó los dos accesos a los contactos en la ventana de Google?',
-      supprimes: 'Sus contactos han sido borrados.', fdelok: 'Su cuenta de Facebook ya no está vinculada.' }
+      fok: 'Cuenta de Facebook vinculada', fdel: 'Desvincular', gok: function (n) { return n + (n > 1 ? ' miembros o candidatos encontrados el' : ' miembro o candidato encontrado el'); }, g0: 'Comparación terminada: ningún miembro ni candidato entre sus contactos. No se ha conservado nada.', gdel: 'Borrar',
+      lecture: 'Leyendo sus contactos…', enr: 'Comparación en curso…', errG: 'La comparación no se ha completado. Inténtelo de nuevo.', errF: 'La conexión con Facebook no se ha completado. Inténtelo de nuevo.', vide: 'No se ha leído ningún contacto. ¿Marcó los dos accesos a los contactos en la ventana de Google?',
+      supprimes: 'Estas coincidencias han sido borradas.', fdelok: 'Su cuenta de Facebook ya no está vinculada.' }
   };
   var T = TX[L] || TX.fr;
   function jeton() { try { return sessionStorage.getItem('suj_j'); } catch (e) { return null; } }
@@ -75,7 +75,8 @@
   }
   function etatG(n, quand) {
     var e = bloc.querySelector('#r-ge');
-    e.innerHTML = '✓ ' + n + ' ' + T.gok + ' ' + esc(quand) + '<button type="button">' + T.gdel + '</button>'; e.hidden = false;
+    if (!n) { e.textContent = '✓ ' + T.g0; e.hidden = false; return; }
+    e.innerHTML = '✓ ' + T.gok(n) + ' ' + esc(quand) + '.<button type="button">' + T.gdel + '</button>'; e.hidden = false;
     e.querySelector('button').onclick = function () {
       post({ action: 'carnetMembre', supprimer: 1 }).then(function (r) { if (r.ok) e.textContent = T.supprimes; });
     };
@@ -84,6 +85,7 @@
   function google() {
     var b = bloc.querySelector('#r-g'), e = bloc.querySelector('#r-ge');
     function ko(m) { b.disabled = false; e.hidden = true; e.textContent = ''; erreur('g', m || T.errG); }
+    var lus = 0;
     function go() {
       window.google.accounts.oauth2.initTokenClient({ client_id: GID,
         scope: 'https://www.googleapis.com/auth/contacts.readonly https://www.googleapis.com/auth/contacts.other.readonly',
@@ -93,11 +95,14 @@
           lire(tok.access_token).then(function (contacts) {
             window.google.accounts.oauth2.revoke(tok.access_token, function () {});
             e.innerHTML = '<span class="roue" aria-hidden="true"></span>' + esc(T.enr);
-            return post({ action: 'carnetMembre', contacts: contacts });
+            return empreintes(contacts);
+          }).then(function (e2) {
+            lus = e2.length;
+            return lus ? post({ action: 'carnetMembre', empreintes: e2 }) : { ok: true, n: 0 };
           }).then(function (r) {
             b.disabled = false;
             if (!r.ok) return ko(r.message);
-            if (!r.n) return ko(T.vide);
+            if (!lus) return ko(T.vide);
             etatG(r.n, r.quand);
           }).catch(function () { ko(); });
         }, error_callback: function () { ko(); } }).requestAccessToken();
@@ -125,6 +130,20 @@
     window.fbAsyncInit = function () { FB.init({ appId: FB_APP, version: 'v19.0' }); go(); };
     var loc = { en: 'en_GB', de: 'de_DE', es: 'es_ES' }[L] || 'fr_FR';
     var x = document.createElement('script'); x.src = 'https://connect.facebook.net/' + loc + '/sdk.js'; x.async = true; x.onerror = function () { ko(); }; document.head.appendChild(x);
+  }
+
+  /* Empreintes SHA-256 des adresses et des numéros : aucun nom, aucune adresse en clair ne quitte le navigateur */
+  function empreintes(contacts) {
+    var cles = {}, enc = new TextEncoder();
+    contacts.forEach(function (c) {
+      (c.m || []).forEach(function (m) { m = String(m).trim().toLowerCase(); if (m.indexOf('@') >= 0) cles['m:' + m] = 1; });
+      (c.t || []).forEach(function (t) { t = String(t).replace(/\D/g, ''); if (t.length >= 9) cles['t:' + t.slice(-9)] = 1; });
+    });
+    return Promise.all(Object.keys(cles).map(function (k) {
+      return crypto.subtle.digest('SHA-256', enc.encode(k)).then(function (b) {
+        return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+      });
+    }));
   }
 
   function lire(token) {
