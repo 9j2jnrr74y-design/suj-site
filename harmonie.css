@@ -126,3 +126,4 @@ html main{overflow-wrap:break-word}@media(max-width:480px){html main h1,html mai
 html main .calque .members{color:#fff;border-color:#ffffff80}
 html #tableau .etapes i.on{background:var(--bleu)}html main .mcarte h2{margin-bottom:.7rem}html main .ebox .f:first-of-type{margin-top:.6rem}
 html main :is(h1,h2,h3,h4){font-family:F,Arial,sans-serif!important}
+html main .mbloc>p,html main .mbloc>h2{margin-bottom:.9rem}html main .mbloc>h2:has(+p){margin-bottom:.3rem}
