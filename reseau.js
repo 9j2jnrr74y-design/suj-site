@@ -9,25 +9,25 @@
       g: 'Synchroniser vos contacts Google', gs: 'Vos contacts sont enregistrés par la Société pour retrouver les candidats que vous connaissez.',
       f: 'Relier votre compte Facebook', fs: 'Vos amis Facebook qui s\'inscrivent vous verront parmi leurs suggestions.',
       fok: 'Compte Facebook relié', fdel: 'Délier', gok: 'contacts enregistrés le', gdel: 'Supprimer mes contacts',
-      lecture: 'Lecture de vos contacts…', err: 'La connexion n\'a pas abouti. Réessayez.', vide: 'Aucun contact n\'a été lu. Avez-vous coché les deux accès aux contacts dans la fenêtre Google ?',
+      lecture: 'Lecture de vos contacts…', enr: 'Enregistrement de vos contacts…', errG: 'Vos contacts Google n\'ont pas pu être enregistrés. Réessayez.', errF: 'La connexion à Facebook n\'a pas abouti. Réessayez.', vide: 'Aucun contact n\'a été lu. Avez-vous coché les deux accès aux contacts dans la fenêtre Google ?',
       supprimes: 'Vos contacts ont été supprimés.', fdelok: 'Votre compte Facebook n\'est plus relié.' },
     en: { titre: 'Your network', intro: 'Help colleagues who know you find you when they look for sponsors.',
       g: 'Sync your Google contacts', gs: 'Your contacts are stored by the Société to find candidates you know.',
       f: 'Link your Facebook account', fs: 'Facebook friends who sign up will see you among their suggestions.',
       fok: 'Facebook account linked', fdel: 'Unlink', gok: 'contacts saved on', gdel: 'Delete my contacts',
-      lecture: 'Reading your contacts…', err: 'The connection failed. Please try again.', vide: 'No contacts were read. Did you tick both contact permissions in the Google window?',
+      lecture: 'Reading your contacts…', enr: 'Saving your contacts…', errG: 'Your Google contacts could not be saved. Please try again.', errF: 'The connection to Facebook failed. Please try again.', vide: 'No contacts were read. Did you tick both contact permissions in the Google window?',
       supprimes: 'Your contacts have been deleted.', fdelok: 'Your Facebook account is no longer linked.' },
     de: { titre: 'Ihr Netzwerk', intro: 'Helfen Sie Berufskollegen, die Sie kennen, Sie bei der Suche nach Paten zu finden.',
       g: 'Google-Kontakte synchronisieren', gs: 'Ihre Kontakte werden von der Société gespeichert, um Bewerber zu finden, die Sie kennen.',
       f: 'Facebook-Konto verknüpfen', fs: 'Facebook-Freunde, die sich anmelden, sehen Sie unter ihren Vorschlägen.',
       fok: 'Facebook-Konto verknüpft', fdel: 'Trennen', gok: 'Kontakte gespeichert am', gdel: 'Meine Kontakte löschen',
-      lecture: 'Kontakte werden gelesen…', err: 'Die Verbindung ist fehlgeschlagen. Bitte erneut versuchen.', vide: 'Es wurden keine Kontakte gelesen. Haben Sie im Google-Fenster beide Kontaktzugriffe angekreuzt?',
+      lecture: 'Kontakte werden gelesen…', enr: 'Kontakte werden gespeichert…', errG: 'Ihre Google-Kontakte konnten nicht gespeichert werden. Bitte erneut versuchen.', errF: 'Die Verbindung mit Facebook ist fehlgeschlagen. Bitte erneut versuchen.', vide: 'Es wurden keine Kontakte gelesen. Haben Sie im Google-Fenster beide Kontaktzugriffe angekreuzt?',
       supprimes: 'Ihre Kontakte wurden gelöscht.', fdelok: 'Ihr Facebook-Konto ist nicht mehr verknüpft.' },
     es: { titre: 'Su red', intro: 'Ayude a los colegas que le conocen a encontrarle cuando buscan padrinos.',
       g: 'Sincronizar sus contactos de Google', gs: 'La Société guarda sus contactos para encontrar a los candidatos que usted conoce.',
       f: 'Vincular su cuenta de Facebook', fs: 'Sus amigos de Facebook que se inscriban le verán entre sus sugerencias.',
       fok: 'Cuenta de Facebook vinculada', fdel: 'Desvincular', gok: 'contactos guardados el', gdel: 'Borrar mis contactos',
-      lecture: 'Leyendo sus contactos…', err: 'La conexión no se ha completado. Inténtelo de nuevo.', vide: 'No se ha leído ningún contacto. ¿Marcó los dos accesos a los contactos en la ventana de Google?',
+      lecture: 'Leyendo sus contactos…', enr: 'Guardando sus contactos…', errG: 'No se han podido guardar sus contactos de Google. Inténtelo de nuevo.', errF: 'La conexión con Facebook no se ha completado. Inténtelo de nuevo.', vide: 'No se ha leído ningún contacto. ¿Marcó los dos accesos a los contactos en la ventana de Google?',
       supprimes: 'Sus contactos han sido borrados.', fdelok: 'Su cuenta de Facebook ya no está vinculada.' }
   };
   var T = TX[L] || TX.fr;
@@ -53,9 +53,8 @@
     if (bloc && document.body.contains(bloc)) return;
     bloc = document.createElement('section'); bloc.id = 'reseau-suj';
     bloc.innerHTML = '<h2>' + T.titre + '</h2><p>' + T.intro + '</p>' +
-      '<button type="button" class="r-b" id="r-g">' + G + '<span><b>' + T.g + '</b><small>' + T.gs + '</small></span></button><p class="r-etat" id="r-ge" hidden></p>' +
-      (FB_APP ? '<button type="button" class="r-b" id="r-f">' + F + '<span><b>' + T.f + '</b><small>' + T.fs + '</small></span></button><p class="r-etat" id="r-fe" hidden></p>' : '') +
-      '<p class="r-err" role="alert" hidden></p>';
+      '<button type="button" class="r-b" id="r-g">' + G + '<span><b>' + T.g + '</b><small>' + T.gs + '</small></span></button><p class="r-etat" id="r-ge" hidden></p><p class="r-err" id="r-gx" role="alert" hidden></p>' +
+      (FB_APP ? '<button type="button" class="r-b" id="r-f">' + F + '<span><b>' + T.f + '</b><small>' + T.fs + '</small></span></button><p class="r-etat" id="r-fe" hidden></p><p class="r-err" id="r-fx" role="alert" hidden></p>' : '');
     c.parentNode.insertBefore(bloc, c.nextSibling);
     bloc.querySelector('#r-g').onclick = google;
     if (FB_APP) {
@@ -63,13 +62,15 @@
       post({ action: 'facebookMembre', etat: 1 }).then(function (r) { if (r.ok) etatFB(r.relie); }).catch(function () {});
     }
   }
-  function erreur(m) { var e = bloc.querySelector('.r-err'); e.textContent = m || ''; e.hidden = !m; }
+  function erreur(q, m) { var e = bloc.querySelector(q === 'g' ? '#r-gx' : '#r-fx'); if (!e) return; e.textContent = m || ''; e.hidden = !m; }
   function etatFB(relie) {
     var e = bloc.querySelector('#r-fe'); if (!e) return;
+    bloc.querySelector('#r-f').hidden = !!relie; // une fois relié, on ne propose plus de relier
     if (!relie) { e.hidden = true; return; }
+    erreur('f', '');
     e.innerHTML = '✓ ' + T.fok + '<button type="button">' + T.fdel + '</button>'; e.hidden = false;
     e.querySelector('button').onclick = function () {
-      post({ action: 'facebookMembre', supprimer: 1 }).then(function (r) { if (r.ok) { etatFB(false); erreur(''); e.hidden = false; e.textContent = T.fdelok; } });
+      post({ action: 'facebookMembre', supprimer: 1 }).then(function (r) { if (r.ok) { etatFB(false); erreur('f', ''); e.hidden = false; e.textContent = T.fdelok; } });
     };
   }
   function etatG(n, quand) {
@@ -82,7 +83,7 @@
 
   function google() {
     var b = bloc.querySelector('#r-g'), e = bloc.querySelector('#r-ge');
-    function ko(m) { b.disabled = false; erreur(m || T.err); }
+    function ko(m) { b.disabled = false; e.hidden = true; e.textContent = ''; erreur('g', m || T.errG); }
     function go() {
       window.google.accounts.oauth2.initTokenClient({ client_id: GID,
         scope: 'https://www.googleapis.com/auth/contacts.readonly https://www.googleapis.com/auth/contacts.other.readonly',
@@ -91,23 +92,24 @@
           e.innerHTML = '<span class="roue" aria-hidden="true"></span>' + esc(T.lecture); e.setAttribute('role', 'status'); e.hidden = false;
           lire(tok.access_token).then(function (contacts) {
             window.google.accounts.oauth2.revoke(tok.access_token, function () {});
+            e.innerHTML = '<span class="roue" aria-hidden="true"></span>' + esc(T.enr);
             return post({ action: 'carnetMembre', contacts: contacts });
           }).then(function (r) {
             b.disabled = false;
             if (!r.ok) return ko(r.message);
-            if (!r.n) { e.hidden = true; return ko(T.vide); }
+            if (!r.n) return ko(T.vide);
             etatG(r.n, r.quand);
           }).catch(function () { ko(); });
         }, error_callback: function () { ko(); } }).requestAccessToken();
     }
-    b.disabled = true; erreur('');
+    b.disabled = true; erreur('g', '');
     if (window.google && window.google.accounts && window.google.accounts.oauth2) return go();
     var x = document.createElement('script'); x.src = 'https://accounts.google.com/gsi/client'; x.async = true; x.onload = go; x.onerror = function () { ko(); }; document.head.appendChild(x);
   }
 
   function facebook() {
     var b = bloc.querySelector('#r-f');
-    function ko(m) { b.disabled = false; erreur(m || T.err); }
+    function ko(m) { b.disabled = false; erreur('f', m || T.errF); }
     function go() {
       FB.login(function (r) {
         if (!r || !r.authResponse) return ko();
@@ -118,7 +120,7 @@
         }).catch(function () { ko(); });
       }, { scope: 'public_profile,user_friends' });
     }
-    b.disabled = true; erreur('');
+    b.disabled = true; erreur('f', '');
     if (window.FB) return go();
     window.fbAsyncInit = function () { FB.init({ appId: FB_APP, version: 'v19.0' }); go(); };
     var loc = { en: 'en_GB', de: 'de_DE', es: 'es_ES' }[L] || 'fr_FR';
