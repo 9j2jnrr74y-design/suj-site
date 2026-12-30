@@ -81,7 +81,7 @@
     x.addEventListener('keydown', function (e) { if (e.key === 'Backspace' && !x.value && k > 0) { ins[k - 1].value = ''; ins[k - 1].focus(); } });
   });
   function envoyer(f, apres) {
-    return api({ action: 'code', email: email }).then(function (r) { if (apres) apres(r); }).catch(function () { if (f) { var p = f.querySelector('.emsg'); p.textContent = T.reseau; p.hidden = false; } });
+    return api({ action: 'code', email: email, invitation: window.SUJ_invitation || '' }).then(function (r) { if (apres) apres(r); }).catch(function () { if (f) { var p = f.querySelector('.emsg'); p.textContent = T.reseau; p.hidden = false; } });
   }
   fl.onsubmit = function (e) {
     e.preventDefault(); var f = this, p = f.querySelector('.emsg'); p.hidden = true;
