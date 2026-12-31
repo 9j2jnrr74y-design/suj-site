@@ -448,7 +448,7 @@ $('b-payer').onclick=function(){var m=$('b-msg'),b=this;m.hidden=true;b.disabled
 
 var lien=new URLSearchParams(location.search).get('lien');
 if(lien){history.replaceState(null,'',location.pathname);show('v-definir');}
-else if(read('suj_j')){api({action:'contenu',jeton:read('suj_j')}).then(function(r){if(r.ok)entrer(r);else{store('suj_j',null);show('v-connexion');}}).catch(function(){show('v-connexion')});}
+else if(read('suj_j')){window.SUJ_avance=api({action:'monNumero',jeton:read('suj_j')}).catch(function(){return null});api({action:'contenu',jeton:read('suj_j')}).then(function(r){if(r.ok)entrer(r);else{store('suj_j',null);show('v-connexion');}}).catch(function(){show('v-connexion')});}
 else show('v-connexion');
 var GID='214757946642-k9tb3natu80id9ea61r5odsf1rcvhaie.apps.googleusercontent.com';
 function gload(cb){if(window.google&&google.accounts&&google.accounts.oauth2)return cb();var x=document.createElement('script');x.src='https://accounts.google.com/gsi/client';x.async=true;x.onload=cb;x.onerror=function(){gerr()};document.head.appendChild(x);}
@@ -493,7 +493,7 @@ $('f-definir').onsubmit=function(e){e.preventDefault();var f=this;msg(f,'');
 .ck-h{flex:1 1 0;margin:0;font-size:.92rem}
 .ck-t{display:none}
 .ck-b{order:2;flex:none;width:auto;padding:.5rem 1.1rem}
-.ck-l{order:3;flex-basis:100%;margin:0;font-size:.82rem}}</style><script>(function(){var k="suj_cookies_vu",d=document.getElementById("ck");try{if(localStorage.getItem(k))return;}catch(e){}d.hidden=false;document.getElementById("ck-b").onclick=function(){d.hidden=true;try{localStorage.setItem(k,"1")}catch(e){}};})();</script><!--/ck--><script src="reseau.js?v=6"></script><script src="numero.js?v=3"></script>
+.ck-l{order:3;flex-basis:100%;margin:0;font-size:.82rem}}</style><script>(function(){var k="suj_cookies_vu",d=document.getElementById("ck");try{if(localStorage.getItem(k))return;}catch(e){}d.hidden=false;document.getElementById("ck-b").onclick=function(){d.hidden=true;try{localStorage.setItem(k,"1")}catch(e){}};})();</script><!--/ck--><script src="reseau.js?v=6"></script><script src="numero.js?v=4"></script>
 <script src="comite.js?v=4"></script>
 <script src="suggestions.js?v=2" defer></script>
 <script src="mdp.js?v=6"></script><script src="attente.js?v=1" defer></script></body>

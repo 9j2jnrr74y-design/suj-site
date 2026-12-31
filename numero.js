@@ -11,7 +11,8 @@
   window.SUJ_numero = function (api, jeton) {
     var vieux = document.getElementById('m-numero'); if (vieux) vieux.remove();
     if (new URLSearchParams(location.search).get('actu')) return;
-    api({ action: 'monNumero', jeton: jeton }).then(function (r) {
+    var av = window.SUJ_avance; window.SUJ_avance = null; function lire() { return api({ action: 'monNumero', jeton: jeton }); }
+    (av ? av.then(function (r) { return r && r.ok ? r : lire(); }) : lire()).then(function (r) {
       if (!r || !r.ok || !r.numero || document.getElementById('m-numero')) return;
       var s = el('section', '', 'mbloc'); s.id = 'm-numero'; s.appendChild(el('h2', T.t));
       var b = el('div', '', 'esub'), n = el('p', r.numero); n.style.cssText = 'font-size:1.7rem;font-weight:800;letter-spacing:.03em;margin:0 0 .6rem'; b.appendChild(n);
@@ -26,7 +27,7 @@
         b.appendChild(z); b.appendChild(c);
       }
       s.appendChild(b); var k = document.getElementById('m-carte'); k.parentNode.insertBefore(s, k);
-      if (r.actif) SUJ_avis(api, jeton, r.numero, s);
+      if (r.actif) SUJ_avis(api, jeton, r.numero, s, r.avis);
     }).catch(function () {});
   };
 })();
@@ -42,7 +43,7 @@
   }[l]; if (!T) return;
   function el(n, t, c) { var x = document.createElement(n); if (t) x.textContent = t; if (c) x.className = c; return x; }
   function bouton(t, c) { var b = el('button', t, c); b.type = 'button'; b.style.margin = '.7rem .6rem 0 0'; if (c === 'btn') b.style.color = 'inherit'; return b; }
-  window.SUJ_avis = function (api, jeton, numero, apres) {
+  window.SUJ_avis = function (api, jeton, numero, apres, deja) {
     var vieux = document.getElementById('m-avis'); if (vieux) vieux.remove();
     var s = el('section', '', 'mbloc'), z = el('div'), er = el('p', '', 'note'); s.id = 'm-avis'; s.appendChild(el('h2', T.t)); s.appendChild(z); er.setAttribute('role', 'alert'); er.style.color = '#B00F28'; er.hidden = true; s.appendChild(er);
     function dessine(r) {
@@ -55,7 +56,7 @@
         z.appendChild(b);
       });
     }
-    api({ action: 'avisMiens', jeton: jeton }).then(function (r) {
+    (deja ? Promise.resolve({ ok: true, avis: deja }) : api({ action: 'avisMiens', jeton: jeton })).then(function (r) {
       if (!r || !r.ok || document.getElementById('m-avis')) return; dessine(r);
       var b = el('div', '', 'esub'), h = el('h3', T.d), m = T.m.replace('{u}', 'https://suj-presse.ch/avis' + P + '.html?n=' + numero.replace(/^SUJ-/, '')), x = el('p', m), k = bouton(T.k, 'btn'), p = el('p', '', 'note'), a = el('a', T.co);
       x.style.cssText = 'overflow-wrap:anywhere;margin:.9rem 0 0;padding-left:.9rem;border-left:3px solid #E7BFA8'; a.href = 'charte' + P + '.html#recommandations'; p.style.marginTop = '.9rem'; p.appendChild(a); h.style.marginTop = '0';
