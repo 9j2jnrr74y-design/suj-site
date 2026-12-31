@@ -49,6 +49,11 @@ img{max-width:100%}
 #c-facebook:hover{background:#166FE5}
 #c-facebook[disabled]{opacity:.6}</style>
 
+<style id="sp-css">#m-carte .specimen{display:grid;gap:1rem;margin:0 0 1.2rem}
+#m-carte .specimen figure{margin:0}
+#m-carte .specimen img{display:block;width:100%;height:auto;border-radius:3.6%/5.7%;box-shadow:0 8px 24px rgba(22,35,58,.16)}
+#m-carte .specimen figcaption{font-size:.94rem;margin-top:.45rem;color:#47526A}
+@media(min-width:640px){#m-carte .specimen{grid-template-columns:1fr 1fr}}</style>
 <link rel="preload" href="libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="harmonie.css?v=5">
 </head>
@@ -341,9 +346,9 @@ address{font-style:normal}
 <section class="mbloc mcarte" hidden="" id="m-carte">
 <h2>My membership card</h2>
 <p id="m-validite"></p>
-<div class="esub"><img src="img/carte-recto-en.png?v=2" alt="" class="mc-img" width="240" height="152">
+<div class="esub"><div class="specimen"><figure><img src="img/recto-en.webp?v=3" width="1100" height="694" alt="Front of the membership card (specimen)"><figcaption>Front</figcaption></figure><figure><img src="img/verso-en.webp?v=3" width="1100" height="694" alt="Back of the membership card, with the QR code (specimen)"><figcaption>Back</figcaption></figure></div>
 <p class="what">A personal card with photo, signature and verification QR code, valid for two years, for CHF 20.–.</p>
-<p class="what"><strong>Orders for membership cards are temporarily suspended.</strong></p>
+<p><a class="btn primary" href="carte-en.html">Order my membership card</a></p>
 <p hidden="" id="ren-choix"></p>
 <p class="emsg" hidden="" id="ren-msg"></p>
 <p class="note" id="ren-cgv">Orders and renewals: <a href="cgv-en.html" target="_blank" rel="noopener">general terms of sale</a>, sales reserved for journalist members.</p>
@@ -481,7 +486,7 @@ $('f-definir').onsubmit=function(e){e.preventDefault();var f=this;msg(f,'');
 .ck-h{flex:1 1 0;margin:0;font-size:.92rem}
 .ck-t{display:none}
 .ck-b{order:2;flex:none;width:auto;padding:.5rem 1.1rem}
-.ck-l{order:3;flex-basis:100%;margin:0;font-size:.82rem}}</style><script>(function(){var k="suj_cookies_vu",d=document.getElementById("ck");try{if(localStorage.getItem(k))return;}catch(e){}d.hidden=false;document.getElementById("ck-b").onclick=function(){d.hidden=true;try{localStorage.setItem(k,"1")}catch(e){}};})();</script><!--/ck--><script src="reseau.js?v=6"></script><script src="numero.js?v=1"></script>
+.ck-l{order:3;flex-basis:100%;margin:0;font-size:.82rem}}</style><script>(function(){var k="suj_cookies_vu",d=document.getElementById("ck");try{if(localStorage.getItem(k))return;}catch(e){}d.hidden=false;document.getElementById("ck-b").onclick=function(){d.hidden=true;try{localStorage.setItem(k,"1")}catch(e){}};})();</script><!--/ck--><script src="reseau.js?v=6"></script><script src="numero.js?v=2"></script>
 <script src="comite.js?v=4"></script>
 <script src="suggestions.js?v=2" defer></script>
 <script src="mdp.js?v=6"></script><script src="attente.js?v=1" defer></script></body>

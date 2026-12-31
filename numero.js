@@ -18,7 +18,7 @@
       if (!r.actif) b.appendChild(el('p', T.i));
       else {
         b.appendChild(el('p', T.p)); b.appendChild(el('p', T.s, 'note'));
-        var x = T.x.replace('{n}', r.numero), z = el('p', x), c = el('button', T.c, 'btn'); z.style.cssText = 'overflow-wrap:anywhere;margin:.2rem 0 .9rem'; c.type = 'button';
+        var x = T.x.replace('{n}', r.numero), z = el('p', x), c = el('button', T.c, 'btn'); z.style.cssText = 'overflow-wrap:anywhere;margin:.2rem 0 .9rem'; c.type = 'button'; c.style.color = 'inherit';
         c.onclick = function () {
           function autre() { var a = document.createElement('textarea'); a.value = x; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); }
           (navigator.clipboard ? navigator.clipboard.writeText(x) : Promise.reject()).catch(autre).then(function () { c.textContent = T.k; setTimeout(function () { c.textContent = T.c; }, 2500); });
